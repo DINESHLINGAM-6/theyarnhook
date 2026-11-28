@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" fill="none">
+  <defs>
+    <radialGradient id="tyh-lockup-ball" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#EAA0A8" />
+      <stop offset="55%" stop-color="#D96977" />
+      <stop offset="100%" stop-color="#A64451" />
+    </radialGradient>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Plus+Jakarta+Sans:ital,wght@1,700&amp;display=swap');
+    </style>
+  </defs>
+  <!-- Clearspace: outer viewBox gives >= 4x ring thickness (10px+) on every side -->
+  <circle cx="180" cy="176" r="154" stroke="#BC9DA3" stroke-width="2.5" />
+  <!-- 3 burst rays left of yarn ball -->
+  <path d="M122 106L107 97M119 121L103 121M123 135L110 144" stroke="#1E1712" stroke-width="2.6" stroke-linecap="round" />
+  <!-- Espresso crochet hook top-right -->
+  <path d="M196 112L231 61C234 57 239 60 237 64C235 67 231 67 229 65" stroke="#1E1712" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Watercolour coral yarn ball -->
+  <circle cx="178" cy="126" r="46" fill="url(#tyh-lockup-ball)" stroke="#7A232E" stroke-width="1.4" />
+  <path d="M141 103C161 92 193 95 215 111M134 119C160 107 196 110 222 127M135 136C160 126 196 129 220 144M145 153C167 144 193 146 210 157" stroke="#7A232E" stroke-width="1.8" stroke-linecap="round" opacity="0.65" />
+  <path d="M161 84C149 109 151 142 164 167M178 80C168 108 169 144 181 171M195 84C187 109 188 140 198 165" stroke="#FFF6F8" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
+  <!-- Trailing heart-ended thread right of ball -->
+  <path d="M214 156C228 163 243 160 247 151C250 144 244 139 239 144C236 147 234 141 239 138C245 134 254 140 250 150C247 160 237 167 228 170C240 172 254 168 271 174" stroke="#7A232E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Hand-lettered wordmark -->
+  <text x="108" y="180" fill="#1E1712" font-family="'Caveat', 'Brush Script MT', cursive" font-size="38" font-weight="700" transform="rotate(-8 108 180)">The</text>
+  <text x="180" y="236" text-anchor="middle" fill="#1E1712" font-family="'Caveat', 'Brush Script MT', cursive" font-size="68" font-weight="700" letter-spacing="-1">Yarn Hook</text>
+  <!-- Swash underline with second small heart -->
+  <path d="M104 252C145 245 202 246 244 256C258 260 264 271 255 278C247 284 234 281 232 271C230 263 238 259 242 264C246 259 253 263 250 271C247 279 239 284 233 287C222 291 208 286 196 280" stroke="#BC9DA3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Bold crimson tagline -->
+  <text x="180" y="366" text-anchor="middle" fill="#7A232E" font-family="'Plus Jakarta Sans', 'Manrope', sans-serif" font-size="25" font-weight="700" font-style="italic" letter-spacing="0.3">Premium Crochet Yarn</text>
+</svg>

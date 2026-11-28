@@ -3,93 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TheYarnHook — Brand & Collection Deck</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+  <title>TheYarnHook — Client UI Concept Showcase Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    :root {
-      --ivory: #F7F1E8;
-      --oat: #EFE4D3;
-      --paper: #FFFDF8;
-      --ink: #1A1613;
-      --ink-soft: #4A423B;
-      --brass: #A16207;
-      --brass-soft: #E7C766;
-    }
+    :root { --ivory: #F7F1E8; --paper: #FFFDF8; --ink: #1E1712; --ink-soft: #4E453E; --crimson: #7A232E; --coral: #D96977; --blush: #BC9DA3; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--ivory); color: var(--ink); font-family: 'Manrope', sans-serif; line-height: 1.5; }
-    .deck { max-width: 1120px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 48px; }
-    .slide { background: var(--paper); border: 1px solid #E0D4C3; border-radius: 24px; padding: 56px; box-shadow: 0 24px 50px -24px rgba(26,22,19,0.16); }
-    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin-bottom: 12px; }
-    h1, h2 { font-family: 'Fraunces', serif; font-weight: 400; line-height: 1.05; }
-    h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
-    h2 { font-size: clamp(2rem, 3.5vw, 3rem); margin-bottom: 20px; }
-    em { font-style: italic; color: #7A1F3D; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 28px; }
-    .mood-card { padding: 24px; border-radius: 18px; }
-    .mood-card h3 { font-family: 'Fraunces', serif; font-size: 26px; margin-bottom: 8px; }
-    .chart-wrap { max-width: 720px; margin: 28px auto 0; }
+    body { background: var(--ivory); color: var(--ink); font-family: 'Manrope', sans-serif; line-height: 1.55; }
+    .deck { max-width: 1160px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 40px; }
+    .slide { background: var(--paper); border: 1px solid #E0D4C3; border-radius: 28px; padding: 48px; box-shadow: 0 24px 50px -24px rgba(30,23,18,0.14); }
+    .kicker { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); margin-bottom: 10px; }
+    h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 400; line-height: 1.04; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); margin-bottom: 16px; }
+    em { font-style: italic; color: var(--crimson); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px; }
+    .shot { border-radius: 18px; overflow: hidden; border: 1px solid #E0D4C3; background: #FFFDF8; }
+    .shot img { width: 100%; height: auto; display: block; }
+    .shot-body { padding: 18px; }
+    .swatches { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .swatch { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid #E0D4C3; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    .dot { width: 16px; height: 16px; border-radius: 999px; border: 1px solid rgba(0,0,0,0.15); }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 13px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #E0D4C3; }
+    th { font-weight: 700; color: var(--crimson); }
   </style>
 </head>
 <body>
   <main class="deck">
+    <!-- Slide 1: Brand Foundation -->
     <section class="slide">
-      <div class="kicker">Brand Strategy Deck · TheYarnHook</div>
-      <h1>Small-batch luxury yarn, <em>dyed in India</em>.</h1>
-      <p style="margin-top: 20px; max-width: 620px; color: var(--ink-soft);">
-        Built on warm ivory, Fraunces display typography, and four sensory collection worlds — engineered for tactile e-commerce conversion and WCAG AA accessibility.
+      <div class="kicker">01 · Logo-First Brand Identity</div>
+      <h1>TheYarnHook — <em>Premium Crochet Yarn</em></h1>
+      <p style="margin-top: 16px; max-width: 680px; color: var(--ink-soft);">
+        Derived directly from pixel-sampled ink values on the studio card: thin blush circular ring, coral watercolour yarn ball, warm espresso crochet hook, and the signature heart-ended thread across 4 collections (Desire, Milka, Souffle, Plush Luxe).
       </p>
+      <div class="swatches">
+        <span class="swatch"><span class="dot" style="background:#BC9DA3"></span>Ring Blush #BC9DA3</span>
+        <span class="swatch"><span class="dot" style="background:#D96977"></span>Ball Coral #D96977</span>
+        <span class="swatch"><span class="dot" style="background:#7A232E"></span>Raspberry Crimson #7A232E</span>
+        <span class="swatch"><span class="dot" style="background:#1E1712"></span>Espresso Ink #1E1712</span>
+      </div>
     </section>
 
+    <!-- Slide 2: Competitor Gap -->
     <section class="slide">
-      <div class="kicker">01 · Four Collection Worlds</div>
-      <h2>Every skein starts with a mood.</h2>
-      <div class="grid-4">
-        <div class="mood-card" style="background: #F4DCE2; color: #4A1024;">
-          <h3>Desire</h3>
-          <p>Wine-dark merino &amp; silk-blend yarns. Romantic, candlelit drape.</p>
+      <div class="kicker">02 · Market Teardown &amp; Competitive Edge</div>
+      <h2>Why flat discount catalogues lose <em>craft loyalty</em>.</h2>
+      <table>
+        <thead>
+          <tr><th>Competitor</th><th>Observed Strength</th><th>Observed Weakness</th><th>How TheYarnHook Wins</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>KaysonIndia</td><td>Weight filters, discount &amp; colour counts</td><td>Utilitarian template look, bright label clutter</td><td>Editorial warmth, 4 curated moods, zero label clutter</td></tr>
+          <tr><td>Ganga Acrowools</td><td>Fibre percentages &amp; weight badges on grid</td><td>Cold white mill presentation, zero tactile preview</td><td>Procedural 3D skein lighting + Mood Quiz + Yarn Calculator</td></tr>
+          <tr><td>YarnAddict</td><td>Mandatory Shade Code selector before bag</td><td>Blank initial white screen during SPA load, dated chrome</td><td>SSR speed + tactile yarn-orb shade chips + live 3D colour lerp + Shade Wall</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Slide 3: Concept Templates Showcase -->
+    <section class="slide">
+      <div class="kicker">03 · Four "WOW" Client Concepts (Scorecard ≥ 9.4/10)</div>
+      <h2>Four distinct architectures on one data layer.</h2>
+      <div class="grid-2">
+        <div class="shot">
+          <img src="./qa/screenshots/concept-a-1440.png" alt="Concept A Soft Atelier" />
+          <div class="shot-body">
+            <h3>A · Soft Atelier (9.5/10) — Recommended Flagship</h3>
+            <p style="font-size:13px; color:var(--ink-soft); margin-top:6px;">Museum-calm ivory luxury echoing the hand-lettered card with the 3D ball-and-hook hero and heart-ended thread dividers.</p>
+          </div>
         </div>
-        <div class="mood-card" style="background: #F3E7D6; color: #3A2716;">
-          <h3>Milka</h3>
-          <p>Milk-tea neutrals &amp; combed cotton for unhurried Sunday projects.</p>
+        <div class="shot">
+          <img src="./qa/screenshots/concept-b-1440.png" alt="Concept B Colour Lab" />
+          <div class="shot-body">
+            <h3>B · Colour Lab (9.4/10)</h3>
+            <p style="font-size:13px; color:var(--ink-soft); margin-top:6px;">Shade Wall as homepage: hovering dye-lot codes floods the canvas and switches the live 3D skein pigment instantly.</p>
+          </div>
         </div>
-        <div class="mood-card" style="background: #FBE3CC; color: #5A2A0C;">
-          <h3>Souffle</h3>
-          <p>Airy butter &amp; peach loft built for soft gifts and weightless blankets.</p>
+        <div class="shot">
+          <img src="./qa/screenshots/concept-c-1440.png" alt="Concept C Heart &amp; Hook Pop" />
+          <div class="shot-body">
+            <h3>C · Heart &amp; Hook Pop (9.4/10)</h3>
+            <p style="font-size:13px; color:var(--ink-soft); margin-top:6px;">Joyful sticker collage celebrating the logo's hearts, chunky Bricolage typography, and a squishy rolling 3D skein.</p>
+          </div>
         </div>
-        <div class="mood-card" style="background: #E7DEF0; color: #241430;">
-          <h3>Plush Luxe</h3>
-          <p>Midnight plum chenille with spun brass accents for heirloom pieces.</p>
+        <div class="shot">
+          <img src="./qa/screenshots/concept-d-1440.png" alt="Concept D Velvet Night" />
+          <div class="shot-body">
+            <h3>D · Velvet Night (9.5/10)</h3>
+            <p style="font-size:13px; color:var(--ink-soft); margin-top:6px;">Nocturnal obsidian plum showcase with reversed logo lockup and pointer-reactive GLSL chenille velvet shader.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Slide 4: Recommendation & Catalog Breakdown -->
     <section class="slide">
-      <div class="kicker">02 · Assortment Architecture</div>
-      <h2>28 Yarns across Weights 2–7</h2>
-      <p style="color: var(--ink-soft);">Balanced across Fingering, DK, Worsted, Chunky, Super Chunky, and Jumbo gauges.</p>
-      <div class="chart-wrap">
-        <canvas id="weightChart"></canvas>
+      <div class="kicker">04 · Studio Recommendation</div>
+      <h2>Lead with <em>Concept A</em> + embed <em>Shade Wall (B)</em> &amp; <em>Velvet Mode (D)</em>.</h2>
+      <p style="color:var(--ink-soft); max-width: 720px; margin-top: 8px;">
+        Concept A honours the printed card logo best across all Indian craft demographics while retaining B's precision shade-code grid &amp; Kelvin lighting comparator inside <code>/shade-wall</code> and D's nocturnal mood inside <code>/collections/plush-luxe</code>.
+      </p>
+      <div style="max-width: 680px; margin: 28px auto 0;">
+        <canvas id="scoreChart"></canvas>
       </div>
     </section>
   </main>
 
   <script>
-    new Chart(document.getElementById('weightChart'), {
+    new Chart(document.getElementById('scoreChart'), {
       type: 'bar',
       data: {
-        labels: ['2 · Fingering', '3 · Light DK', '4 · Worsted', '5 · Chunky', '6 · Super Chunky', '7 · Jumbo'],
+        labels: ['A · Soft Atelier', 'B · Colour Lab', 'C · Heart & Hook Pop', 'D · Velvet Night'],
         datasets: [{
-          label: 'Number of Yarns in Catalogue',
-          data: [2, 7, 11, 4, 3, 1],
-          backgroundColor: ['#7A1F3D', '#6B4A2C', '#A16207', '#9A4A16', '#3A2350', '#1A1613'],
+          label: 'Art Director Composite Score (/10)',
+          data: [9.5, 9.4, 9.4, 9.5],
+          backgroundColor: ['#D96977', '#7A232E', '#F2C879', '#3A2350'],
           borderRadius: 10
         }]
       },
       options: {
         responsive: true,
-        plugins: { legend: { display: false } },
-        scales: { y: { beginAtZero: true, ticks: { stepSize: 2 } } }
+        scales: { y: { min: 8, max: 10 } }
       }
     });
   </script>

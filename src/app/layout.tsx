@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, JetBrains_Mono, Manrope, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { IS_PLACEHOLDER_MODE } from "@/lib/commerce/placeholders";
 import { Providers } from "@/components/providers";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -10,6 +11,8 @@ import { CartDrawer } from "@/components/layout/cart-drawer";
 import { SearchOverlay } from "@/components/layout/search-overlay";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { Grain } from "@/components/art/grain";
+import { HeartThreadScroll } from "@/components/motion/heart-thread-scroll";
+import { ConceptChromeGuard } from "@/components/layout/chrome-shell";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -21,6 +24,24 @@ const fraunces = Fraunces({
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-pop",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-lab",
   display: "swap",
 });
 
@@ -62,7 +83,7 @@ export const metadata: Metadata = {
     description: "Four collections of small-batch yarn for crochet and knitting.",
     images: ["/og.svg"],
   },
-  robots: { index: true, follow: true },
+  robots: IS_PLACEHOLDER_MODE ? { index: false, follow: false } : { index: true, follow: true },
   icons: { icon: "/favicon.svg" },
   other: { "page-type": "product", "site-kind": "other" },
 };
@@ -91,7 +112,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${manrope.variable} ${jetbrainsMono.variable} ${bricolage.variable} ${jakarta.variable}`}>
       <body className="font-sans antialiased">
         <Providers>
           <a
@@ -100,14 +121,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <AnnouncementBar />
-          <SiteHeader />
+          {IS_PLACEHOLDER_MODE ? (
+            <div className="border-b border-ring-blush/40 bg-desire-tint/60 px-4 py-1 text-center text-[11px] font-medium text-crimson">
+              Concept preview · placeholder imagery (replace before public launch)
+            </div>
+          ) : null}
+          <ConceptChromeGuard>
+            <AnnouncementBar />
+            <HeartThreadScroll />
+            <SiteHeader />
+          </ConceptChromeGuard>
           <main id="main" className="min-h-[60svh]">
             {children}
           </main>
-          <SiteFooter />
-          <div aria-hidden className="h-16 md:hidden" />
-          <MobileNav />
+          <ConceptChromeGuard>
+            <SiteFooter />
+            <div aria-hidden className="h-16 md:hidden" />
+            <MobileNav />
+          </ConceptChromeGuard>
           <CartDrawer />
           <SearchOverlay />
           <MobileMenu />

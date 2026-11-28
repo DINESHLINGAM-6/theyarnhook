@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Collection } from "@/lib/commerce/types";
 import { getCollectionCount } from "@/lib/commerce/provider";
 import { CollectionMark } from "@/components/art/collection-mark";
@@ -13,9 +13,9 @@ interface CollectionCardProps {
 }
 
 const heights: Record<NonNullable<CollectionCardProps["variant"]>, string> = {
-  tall: "min-h-[440px] sm:min-h-[520px] lg:min-h-[640px]",
-  wide: "min-h-[260px] sm:min-h-[320px]",
-  compact: "min-h-[260px] sm:min-h-[320px]",
+  tall: "min-h-[420px] sm:min-h-[500px] lg:min-h-[600px]",
+  wide: "min-h-[260px] sm:min-h-[300px]",
+  compact: "min-h-[260px] sm:min-h-[300px]",
 };
 
 export function CollectionCard({ collection, variant = "compact", className }: CollectionCardProps) {
@@ -24,69 +24,57 @@ export function CollectionCard({ collection, variant = "compact", className }: C
     <Link
       href={`/collections/${collection.slug}`}
       className={cn(
-        "group relative overflow-hidden rounded-xl border border-line/70 p-6 transition-all duration-500 ease-smooth hover:-translate-y-1 hover:shadow-card sm:p-8",
+        "group relative flex flex-col justify-between overflow-hidden rounded-xl border border-line/70 p-6 transition-all duration-500 ease-smooth hover:-translate-y-1 hover:shadow-card sm:p-8",
         heights[variant],
         className,
       )}
       style={{
         backgroundColor: collection.accent.tint,
         color: collection.accent.ink,
-        backgroundImage: `linear-gradient(135deg, ${collection.accent.tint} 0%, transparent 60%)`,
       }}
     >
-      {collection.image && (
-        <div
-          className="absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-smooth"
-          style={{ backgroundImage: `url(${collection.image})`, backgroundSize: "cover", backgroundPosition: "center" }}
-        />
-      )}
       <div
-        className="pointer-events-none absolute inset-0 opacity-60 transition-transform duration-700 ease-smooth group-hover:scale-[1.06]"
+        className="pointer-events-none absolute inset-0 opacity-55 transition-transform duration-700 ease-smooth group-hover:scale-[1.04]"
         style={{
-          background: `radial-gradient(120% 90% at 78% 18%, ${collection.palette[1]}44 0%, transparent 58%)`,
+          background: `radial-gradient(110% 85% at 85% 20%, ${collection.palette[1]}33 0%, transparent 62%)`,
         }}
       />
-      <div className="pointer-events-none absolute -right-8 bottom-[-10%] h-[80%] w-[60%] opacity-95 transition-transform duration-700 ease-smooth group-hover:scale-[1.08] sm:-right-4">
-        {collection.image ? (
+
+      {collection.image ? (
+        <div className="pointer-events-none absolute -right-6 -bottom-6 h-[56%] w-[52%] overflow-hidden rounded-[28px] border border-white/40 shadow-soft transition-transform duration-700 ease-smooth group-hover:scale-[1.06] sm:h-[62%] sm:w-[46%]">
           <Image
             src={collection.image}
             alt=""
             fill
-            className="object-cover object-center rounded-[30%] opacity-90"
-            style={{ transform: "rotate(-6deg)" }}
+            sizes="(max-width: 768px) 55vw, 30vw"
+            className="object-cover object-center"
             loading="lazy"
           />
-        ) : (
-          <div className="h-full w-full" />
-        )}
-      </div>
+        </div>
+      ) : null}
 
-      <div className="relative flex items-center justify-between gap-4 z-10">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-current/25 text-[10px] font-semibold tracking-wide opacity-90">
+      <div className="relative z-10 flex items-center justify-between gap-4">
+        <span className="inline-flex items-center gap-2 rounded-full border border-current/25 bg-paper/65 px-2.5 py-1 text-[10px] font-semibold tracking-wide backdrop-blur-sm">
           <CollectionMark symbol={collection.symbol} className="h-3.5 w-3.5" />
           {count} yarns
-        </div>
-        <div className="grid h-9 w-9 place-items-center rounded-full border border-current/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:shadow-lift">
+        </span>
+        <span className="grid h-9 w-9 place-items-center rounded-full border border-current/25 bg-paper/65 backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:shadow-lift">
           <ArrowUpRight size={16} aria-hidden />
-        </div>
+        </span>
       </div>
 
-      <div className="relative max-w-[85%] z-10">
+      <div className="relative z-10 max-w-[66%] pt-10">
         <h3
           className={cn(
             "display",
-            variant === "tall" ? "text-6xl sm:text-7xl lg:text-8xl" : "text-4xl sm:text-5xl",
-            "gradient-text",
+            variant === "tall" ? "text-5xl sm:text-6xl lg:text-7xl" : "text-4xl sm:text-5xl",
           )}
         >
           {collection.name}
         </h3>
         <p className="mt-3 max-w-xs text-sm leading-relaxed opacity-85">{collection.tagline}</p>
-        <div className="mt-5 flex items-center gap-1.5">
-          <span className="text-[11px] font-semibold tracking-wide underline-draw">
-            Explore the collection
-          </span>
-          <Sparkles size={12} className="text-current opacity-70 animate-[pulse-ring_2s_ease-out_infinite]" aria-hidden />
+        <div className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide underline decoration-current/40 underline-offset-4 group-hover:decoration-current">
+          Explore collection
         </div>
       </div>
     </Link>

@@ -2,16 +2,12 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { Colour, MediaKind, Product } from "@/lib/commerce/types";
+import { Box, ImageIcon } from "lucide-react";
+import type { Colour, Product } from "@/lib/commerce/types";
 import { productPlaceholders } from "@/lib/commerce/placeholder";
 import { Tilt3D } from "@/components/motion/tilt-3d";
+import { Yarn3D } from "@/components/three/yarn-3d";
 import { cn } from "@/lib/utils";
-
-const VIEWS: { kind: MediaKind; label: string }[] = [
-  { kind: "skein", label: "Skein" },
-  { kind: "ball", label: "Ball" },
-  { kind: "texture", label: "Texture" },
-];
 
 interface ProductGalleryProps {
   product: Product;
@@ -20,74 +16,128 @@ interface ProductGalleryProps {
 }
 
 export function ProductGallery({ product, colour, className }: ProductGalleryProps) {
-  const [view, setView] = useState<MediaKind>("skein");
+  const [mode, setMode] = useState<"3d" | "photo">("3d");
   const mainImage =
     product.image ??
     productPlaceholders[product.collectionId as keyof typeof productPlaceholders] ??
     productPlaceholders.desire;
 
+  const finish =
+    product.collectionId === "plush-luxe"
+      ? "chenille"
+      : product.collectionId === "souffle"
+        ? "chunky-puff"
+        : product.collectionId === "milka"
+          ? "cotton"
+          : "merino-silk";
+
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      <Tilt3D intensity={8} className="group rounded-xl">
+      <Tilt3D intensity={7} className="group rounded-2xl">
         <div
-          className="relative aspect-square overflow-hidden rounded-xl border border-line/70 bg-paper/40 shadow-soft transition-all duration-400 ease-smooth group-hover:border-current/60 group-hover:shadow-lift"
+          className="relative aspect-square overflow-hidden rounded-2xl border border-line/80 bg-paper shadow-soft transition-all duration-300 group-hover:shadow-lift"
           style={{
-            background: `linear-gradient(150deg, #F7F1E8 0%, #FFFFFF 60%, #F7F1E8 100%)`,
+            background: `radial-gradient(circle at 42% 35%, ${colour.hex}22 0%, #FFFDF8 62%, #EFE4D3 100%)`,
           }}
         >
-          <div className="absolute inset-0 p-6 transition-transform duration-700 ease-smooth group-hover:scale-[1.04] sm:p-14">
-            <Image
-              src={mainImage}
-              alt={`${product.name} in ${colour.name}`}
-              fill
-              className="object-cover rounded-lg"
-              loading="lazy"
-            />
-          </div>
+          {mode === "3d" ? (
+            <div className="h-full w-full p-2 sm:p-4">
+              <Yarn3D
+                colorHex={colour.hex}
+                secondaryHex={product.colours[1]?.hex ?? "#F4DCE2"}
+                variant="skein"
+                finish={finish}
+                label={`Interactive 3D skein of ${product.name} in shade ${colour.code ?? colour.name}`}
+              />
+            </div>
+          ) : (
+            <div className="absolute inset-0 p-6 transition-transform duration-700 ease-smooth group-hover:scale-[1.03] sm:p-10">
+              <Image
+                src={mainImage}
+                alt={`${product.name} macro yarn texture`}
+                fill
+                sizes="(max-width: 1024px) 92vw, 480px"
+                className="rounded-xl object-cover"
+                loading="lazy"
+              />
+            </div>
+          )}
+
+          {/* Live Shade Readout Pill */}
           <div
-            style={{ transform: "translateZ(24px)" }}
-            className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-line/80 bg-paper/95 px-3 py-1.5 text-xs font-medium text-ink shadow-card backdrop-blur"
+            style={{ transform: "translateZ(20px)" }}
+            className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-line bg-paper/95 px-3 py-1.5 text-xs font-medium text-ink shadow-card backdrop-blur"
           >
             <span
-              className="h-3.5 w-3.5 rounded-full border border-ink/20 shadow-inner"
+              className="h-3.5 w-3.5 rounded-full border border-black/20"
               style={{ backgroundColor: colour.hex }}
               aria-hidden
             />
-            <span className="tabular-nums font-semibold">{colour.code ?? colour.id.toUpperCase()}</span>
+            <span className="font-mono font-semibold">{colour.code ?? colour.id.toUpperCase()}</span>
             <span className="text-ink-soft">· {colour.name}</span>
           </div>
+
+          {/* 3D / Texture Toggle */}
+          <div className="absolute right-4 top-4 z-20 flex items-center gap-1 rounded-full border border-line bg-paper/90 p-1 shadow-soft backdrop-blur">
+            <button
+              type="button"
+              onClick={() => setMode("3d")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                mode === "3d" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink",
+              )}
+            >
+              <Box size={12} aria-hidden /> 3D Skein
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("photo")}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                mode === "photo" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink",
+              )}
+            >
+              <ImageIcon size={12} aria-hidden /> Texture
+            </button>
+          </div>
+
           {!colour.inStock ? (
-            <span className="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1.5 text-xs font-medium text-sale shadow-card backdrop-blur ring-1 ring-current/10">
+            <span className="absolute left-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full bg-paper/95 px-3 py-1.5 text-xs font-medium text-sale shadow-card backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-sale" aria-hidden />
               Out of stock
             </span>
           ) : null}
         </div>
       </Tilt3D>
-      <div className="flex gap-2" role="group" aria-label="Product views">
-        {VIEWS.map((item) => (
-          <button
-            key={item.kind}
-            type="button"
-            aria-pressed={view === item.kind}
-            aria-label={`View ${item.label.toLowerCase()}`}
-            onClick={() => setView(item.kind)}
-            className={cn(
-              "relative h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg border bg-paper p-1 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-soft",
-              view === item.kind
-                ? "border-ink bg-ink/10 ring-2 ring-inset ring-current"
-                : "border-line hover:border-ink/40",
-            )}
-          >
-            <Image
-              src={mainImage}
-              alt=""
-              fill
-              className="object-cover"
-              loading="lazy"
-            />
-          </button>
-        ))}
+
+      <div className="grid grid-cols-3 gap-2">
+        <button
+          type="button"
+          onClick={() => setMode("3d")}
+          className={cn(
+            "flex h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border text-xs font-medium transition-all",
+            mode === "3d" ? "border-crimson bg-desire-tint/50 text-ink" : "border-line bg-paper text-ink-soft",
+          )}
+        >
+          <span className="h-4 w-4 rounded-full border border-black/15" style={{ backgroundColor: colour.hex }} />
+          Live 3D Shade
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode("photo")}
+          className={cn(
+            "relative h-14 cursor-pointer overflow-hidden rounded-xl border transition-all",
+            mode === "photo" ? "border-crimson ring-2 ring-crimson/20" : "border-line",
+          )}
+        >
+          <Image src={mainImage} alt="Macro texture" fill sizes="120px" className="object-cover" />
+        </button>
+        <div
+          className="flex h-14 items-center justify-center rounded-xl border border-line px-2 text-center font-mono text-[10px] font-semibold text-ink-soft"
+          style={{ backgroundColor: `${colour.hex}18` }}
+        >
+          {colour.code ?? "SHADE"}
+        </div>
       </div>
     </div>
   );

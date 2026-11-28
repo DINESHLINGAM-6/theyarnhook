@@ -9,14 +9,14 @@ import { cartCount, useCartStore } from "@/lib/store/cart";
 import { useWishlistStore } from "@/lib/store/wishlist";
 import { useUIStore } from "@/lib/store/ui";
 import { useMounted } from "@/lib/hooks/use-mounted";
-import { LogoMark } from "./logo";
+import { BrandLockup } from "./logo";
 import { cn } from "@/lib/utils";
 
 const iconButton =
   "relative grid h-10 w-10 cursor-pointer place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink";
 
 const navLink =
-  "rounded-full px-3 py-2 text-sm text-ink-soft transition-colors hover:bg-ink/[0.04] hover:text-ink";
+  "whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] text-ink-soft transition-colors hover:bg-ink/[0.04] hover:text-ink";
 
 function Count({ value }: { value: number }) {
   if (value <= 0) return null;
@@ -46,14 +46,31 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
-        <Link href="/" className="inline-flex shrink-0 items-center gap-2" aria-label="TheYarnHook home">
-          <LogoMark className="h-7 w-7 text-ink" />
-          <span className="font-display text-[1.35rem] leading-none tracking-tight">TheYarnHook</span>
+        <Link href="/" className="inline-flex shrink-0 items-center" aria-label="TheYarnHook home">
+          <BrandLockup showTagline={false} />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-0.5 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
           <Link href="/shop" className={navLink}>
             Shop
+          </Link>
+          <Link href="/collections/desire" className={navLink}>
+            Desire
+          </Link>
+          <Link href="/collections/milka" className={navLink}>
+            Milka
+          </Link>
+          <Link href="/collections/souffle" className={navLink}>
+            Souffle
+          </Link>
+          <Link href="/collections/plush-luxe" className={navLink}>
+            Plush Luxe
+          </Link>
+          <Link href="/shade-wall" className={navLink}>
+            Shade Wall
+          </Link>
+          <Link href="/about" className={navLink}>
+            Our story
           </Link>
 
           <div className="group relative" onKeyDown={handleMegaKeyDown}>
@@ -66,7 +83,7 @@ export function SiteHeader() {
               onClick={() => setMegaOpen((v) => !v)}
               className={cn(navLink, "inline-flex items-center gap-1 cursor-pointer")}
             >
-              Collections
+              Browse
               <ChevronDown size={13} aria-hidden className={cn("transition-transform duration-300", megaOpen && "rotate-180")} />
             </button>
 
@@ -150,16 +167,15 @@ export function SiteHeader() {
               </div>
             </div>
           </div>
-
-          <Link href="/shop?tags=new" className={navLink}>
-            New in
-          </Link>
-          <Link href="/about" className={navLink}>
-            Our story
-          </Link>
         </nav>
 
-        <div className="flex items-center gap-0.5">
+        <div className="flex shrink-0 items-center gap-0.5">
+          <Link
+            href="/concepts"
+            className="hidden sm:inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-crimson/25 bg-desire-tint/60 px-3 py-1.5 text-[11px] font-semibold text-crimson transition-colors hover:bg-crimson hover:text-ivory mr-1"
+          >
+            4 Concepts
+          </Link>
           <button type="button" onClick={openSearch} className={iconButton} aria-label="Search">
             <Search size={18} />
           </button>
@@ -174,7 +190,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={openMenu}
-            className={cn(iconButton, "md:hidden")}
+            className={cn(iconButton, "lg:hidden")}
             aria-label="Open menu"
           >
             <Menu size={19} />

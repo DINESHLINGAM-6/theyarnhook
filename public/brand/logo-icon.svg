@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <radialGradient id="tyh-ball" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#EAA0A8" />
+      <stop offset="55%" stop-color="#D96977" />
+      <stop offset="100%" stop-color="#A64451" />
+    </radialGradient>
+  </defs>
+  <!-- Clearspace ring -->
+  <circle cx="60" cy="60" r="52" stroke="#BC9DA3" stroke-width="2" opacity="0.7" />
+  <!-- Burst ticks top-left -->
+  <path d="M23 39L16 35M21 48L13 48M25 57L18 61" stroke="#1E1712" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Crochet hook top-right -->
+  <path d="M62 46L87 19C89 17 92 18 91 21C90 23 87.5 23.5 86 22" stroke="#1E1712" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Watercolour yarn ball -->
+  <circle cx="56" cy="59" r="27" fill="url(#tyh-ball)" stroke="#7A232E" stroke-width="1.2" />
+  <!-- Wound yarn strands -->
+  <path d="M34 45C45 38 64 40 76 50M31 54C46 47 67 49 81 59M31 64C46 58 67 60 80 69M37 74C50 69 65 70 75 76" stroke="#7A232E" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
+  <path d="M46 34C39 48 40 68 48 83M56 32C50 48 51 69 58 85M66 34C61 48 62 67 68 82" stroke="#FFF6F8" stroke-width="1.3" stroke-linecap="round" opacity="0.48" />
+  <!-- Trailing thread ending in a subtle heart -->
+  <path d="M77 77C84 82 92 78 96 71C99 66 94 61 90 65C87 68 85 63 89 60C93 57 99 61 97 68C95 76 89 83 84 86C88 87 95 85 101 88" stroke="#7A232E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

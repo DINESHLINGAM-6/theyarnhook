@@ -12,6 +12,10 @@ const config: Config = {
         muted: "var(--muted)",
         line: "var(--line)",
         brass: { DEFAULT: "var(--brass)", soft: "var(--brass-soft)" },
+        "ring-blush": "var(--ring-blush)",
+        "ball-coral": "var(--ball-coral)",
+        crimson: "var(--crimson)",
+        espresso: "var(--espresso)",
         sale: "var(--sale)",
         success: { DEFAULT: "var(--success)", solid: "#2f6b4f", tint: "#E3F0EA", ink: "#1E4533", on: "#F2F9F4" },
         desire: { solid: "#7A1F3D", tint: "#F4DCE2", ink: "#4A1024", on: "#FFF6F8" },
@@ -22,6 +26,9 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        pop: ["var(--font-pop)", "var(--font-sans)", "sans-serif"],
+        lab: ["var(--font-lab)", "var(--font-sans)", "sans-serif"],
       },
       borderRadius: { sm: "8px", md: "14px", lg: "22px", xl: "32px", "4xl": "2.5rem" },
       boxShadow: {

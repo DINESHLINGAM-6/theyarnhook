@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { projects } from "@/lib/commerce/data";
+import { getPlaceholderProjectImage } from "@/lib/commerce/placeholders";
 
 const PROJECT_TINTS: Record<string, string> = {
   amigurumi: "#F4DCE2",
@@ -13,12 +14,12 @@ const PROJECT_TINTS: Record<string, string> = {
 };
 
 const PROJECT_IMAGES: Record<string, string> = {
-  amigurumi: "/images/products/yarn-mousse-peach.webp",
-  garments: "/images/products/lifestyle-knit.jpg",
-  blankets: "/images/products/yarn-arm-knit.webp",
-  socks: "/images/products/yarn-mousse-majenta.webp",
-  bags: "/images/products/yarn-cotton-plus.webp",
-  home: "/images/products/yarn-blankie.webp",
+  amigurumi: getPlaceholderProjectImage("amigurumi"),
+  garments: getPlaceholderProjectImage("garments"),
+  blankets: getPlaceholderProjectImage("blankets"),
+  socks: getPlaceholderProjectImage("socks"),
+  bags: getPlaceholderProjectImage("bags"),
+  home: getPlaceholderProjectImage("home"),
 };
 
 const ICONS = {

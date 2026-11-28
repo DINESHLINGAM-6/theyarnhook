@@ -2,19 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 
 export const metadata: Metadata = {
   title: "Page not found",
 };
 
 export default function NotFound() {
+  const heroBg = getPlaceholderCollectionImage("desire");
   return (
     <section className="container-x flex min-h-[70svh] flex-col items-center justify-center py-20 text-center">
       <div className="relative mb-8 h-40 w-40 opacity-90 rounded-full overflow-hidden border border-line bg-desire-solid/10">
         <div
           className="h-full w-full"
           style={{
-            backgroundImage: "url('/images/products/yarn-starlite.webp')",
+            backgroundImage: `url('${heroBg}')`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}

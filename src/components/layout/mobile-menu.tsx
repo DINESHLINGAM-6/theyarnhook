@@ -87,6 +87,8 @@ export function MobileMenu() {
 
         <section className="border-t border-line pt-5">
           <ul className="space-y-2.5 text-sm">
+            <li><Link href="/concepts" onClick={close} className="flex items-center justify-between font-semibold text-crimson">4 UI Concepts <ArrowUpRight size={14} aria-hidden /></Link></li>
+            <li><Link href="/shade-wall" onClick={close} className="flex items-center justify-between text-ink">Shade Wall <ArrowUpRight size={14} aria-hidden /></Link></li>
             <li><Link href="/shop" onClick={close} className="flex items-center justify-between text-ink">All yarns <ArrowUpRight size={14} aria-hidden /></Link></li>
             <li><Link href="/shop?tags=sale" onClick={close} className="flex items-center justify-between text-sale">Sale <ArrowUpRight size={14} aria-hidden /></Link></li>
             <li><Link href="/about" onClick={close} className="flex items-center justify-between text-ink-soft">Our story <ArrowUpRight size={14} aria-hidden /></Link></li>

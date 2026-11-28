@@ -10,12 +10,20 @@ import { Newsletter } from "@/components/home/newsletter";
 import { Lookbook } from "@/components/home/lookbook";
 import { InstagramGrid } from "@/components/home/instagram-grid";
 import { TrustBadges } from "@/components/layout/trust-badges";
+import { HeartThreadDivider } from "@/components/layout/logo";
+import { MatchMyMoodQuiz } from "@/components/commerce/mood-quiz";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <CollectionsGrid />
+      <div className="container-x py-6">
+        <HeartThreadDivider />
+        <div className="mt-8">
+          <MatchMyMoodQuiz />
+        </div>
+      </div>
       <ShopByWeight />
       <ShopByProject />
       <TrustBadges />

@@ -1,0 +1,62 @@
+{
+  "warning": "PRIVATE CONCEPT PREVIEW ONLY — Placeholder yarn texture crops isolated in /public/placeholders/. Replace every file and update this manifest before public launch.",
+  "placeholderMode": true,
+  "collections": {
+    "desire": "/placeholders/desire-wine.webp",
+    "milka": "/placeholders/milka-caramel.webp",
+    "souffle": "/placeholders/souffle-butter.webp",
+    "plush-luxe": "/placeholders/plush-midnight.webp"
+  },
+  "lookbook": {
+    "throws": "/placeholders/souffle-airy.webp",
+    "garments": "/placeholders/lifestyle-knit.webp",
+    "amigurumi": "/placeholders/desire-rose.webp",
+    "home": "/placeholders/plush-plum.webp"
+  },
+  "projects": {
+    "amigurumi": "/placeholders/desire-rose.webp",
+    "garments": "/placeholders/lifestyle-knit.webp",
+    "blankets": "/placeholders/souffle-airy.webp",
+    "socks": "/placeholders/desire-plum.webp",
+    "bags": "/placeholders/milka-biscuit.webp",
+    "home": "/placeholders/plush-plum.webp"
+  },
+  "instagram": [
+    "/placeholders/desire-wine.webp",
+    "/placeholders/milka-oat.webp",
+    "/placeholders/souffle-peach.webp",
+    "/placeholders/plush-midnight.webp",
+    "/placeholders/milka-caramel.webp",
+    "/placeholders/souffle-butter.webp"
+  ],
+  "products": [
+    { "id": "p01", "standsInFor": "Velvet Ember", "collection": "desire", "file": "/placeholders/desire-wine.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-majenta.webp" },
+    { "id": "p02", "standsInFor": "Rouge Silk", "collection": "desire", "file": "/placeholders/desire-rose.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-starlite.webp" },
+    { "id": "p03", "standsInFor": "Wine Cellar", "collection": "desire", "file": "/placeholders/desire-plum.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-lavender.webp" },
+    { "id": "p04", "standsInFor": "Petal & Thorn", "collection": "desire", "file": "/placeholders/desire-blush.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-arm-knit.webp" },
+    { "id": "p05", "standsInFor": "Candlelight Silk", "collection": "desire", "file": "/placeholders/desire-rose.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-starlite.webp" },
+    { "id": "p06", "standsInFor": "Mulberry Ribbon", "collection": "desire", "file": "/placeholders/desire-wine.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-majenta.webp" },
+    { "id": "p07", "standsInFor": "After Hours", "collection": "desire", "file": "/placeholders/desire-plum.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-lavender.webp" },
+    { "id": "p08", "standsInFor": "Milk Tea", "collection": "milka", "file": "/placeholders/milka-caramel.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-caramel.webp" },
+    { "id": "p09", "standsInFor": "Oat Milk", "collection": "milka", "file": "/placeholders/milka-oat.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" },
+    { "id": "p10", "standsInFor": "Cardamom Cream", "collection": "milka", "file": "/placeholders/milka-oat.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" },
+    { "id": "p11", "standsInFor": "Toffee Drape", "collection": "milka", "file": "/placeholders/milka-biscuit.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-cotton-plus.webp" },
+    { "id": "p12", "standsInFor": "Sunday Knit", "collection": "milka", "file": "/placeholders/milka-caramel.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-caramel.webp" },
+    { "id": "p13", "standsInFor": "Biscuit Bamboo", "collection": "milka", "file": "/placeholders/milka-biscuit.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-cotton-plus.webp" },
+    { "id": "p14", "standsInFor": "Chai Latte", "collection": "milka", "file": "/placeholders/milka-caramel.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-caramel.webp" },
+    { "id": "p15", "standsInFor": "Butter Puff", "collection": "souffle", "file": "/placeholders/souffle-butter.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-yellow.webp" },
+    { "id": "p16", "standsInFor": "Peach Whisk", "collection": "souffle", "file": "/placeholders/souffle-peach.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-peach.webp" },
+    { "id": "p17", "standsInFor": "Cloud Nine", "collection": "souffle", "file": "/placeholders/souffle-airy.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-arm-knit.webp" },
+    { "id": "p18", "standsInFor": "Honeycomb", "collection": "souffle", "file": "/placeholders/souffle-butter.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-yellow.webp" },
+    { "id": "p19", "standsInFor": "Apricot Meringue", "collection": "souffle", "file": "/placeholders/souffle-peach.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-peach.webp" },
+    { "id": "p20", "standsInFor": "Lemon Curd", "collection": "souffle", "file": "/placeholders/souffle-butter.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-yellow.webp" },
+    { "id": "p21", "standsInFor": "Sugar Feather", "collection": "souffle", "file": "/placeholders/souffle-airy.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-arm-knit.webp" },
+    { "id": "p22", "standsInFor": "Midnight Velvet", "collection": "plush-luxe", "file": "/placeholders/plush-midnight.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" },
+    { "id": "p23", "standsInFor": "Plum Noir", "collection": "plush-luxe", "file": "/placeholders/plush-plum.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-blankie.webp" },
+    { "id": "p24", "standsInFor": "Brass Thread", "collection": "plush-luxe", "file": "/placeholders/plush-brass.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-velvet-green.webp" },
+    { "id": "p25", "standsInFor": "Deep Slate", "collection": "plush-luxe", "file": "/placeholders/plush-plum.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-blankie.webp" },
+    { "id": "p26", "standsInFor": "Velvet Night", "collection": "plush-luxe", "file": "/placeholders/plush-midnight.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" },
+    { "id": "p27", "standsInFor": "Amethyst Cloud", "collection": "plush-luxe", "file": "/placeholders/plush-brass.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-velvet-green.webp" },
+    { "id": "p28", "standsInFor": "Royal Chenille", "collection": "plush-luxe", "file": "/placeholders/plush-midnight.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" }
+  ]
+}

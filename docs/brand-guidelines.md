@@ -19,6 +19,14 @@
 
 ## 2. Visual Identity & Color System
 
+### Logo-Sampled Brand Tokens (Pixel Analysis of `/public/brand/logo-source.png`)
+| Token | Hex | Role |
+|---|---|---|
+| `--ring-blush` | `#BC9DA3` | Circular brand ring & soft thread dividers |
+| `--ball-coral` | `#D96977` | Coral watercolour yarn ball & heart accents |
+| `--crimson` | `#7A232E` | "Premium Crochet Yarn" tagline & active highlights |
+| `--espresso` | `#1E1712` | Hand-lettered script ink & crochet hook |
+
 ### Core Neutrals
 | Token | Hex | Role |
 |---|---|---|

@@ -1,0 +1,10 @@
+# Milestone Plan — TheYarnHook: 4 "WOW" UI Concept Templates
+
+**Source of Truth:** `docs/MASTER_BRIEF.md` & `/public/brand/logo-source.png`
+
+| Milestone | Scope | Acceptance Criteria |
+|---|---|---|
+| **M1 — Brand, Audit & Placeholder Guard** | Clean logo lockup/icon/reversed SVGs; exact pixel-sampled tokens (`#BC9DA3`, `#D96977`, `#7A232E`, `#1E1712`); fix 5 Section 1 audit defects; isolate tight cropped textures in `/public/placeholders/placeholders.json` with `NEXT_PUBLIC_PLACEHOLDER_MODE=true`. | Zero doubled card text; `/products/[slug]` uses `.container-x` padding; tight crops hide all competitor labels; robots disallow + preview badge visible. |
+| **M2 — Procedural 3D Yarn & Signature UX** | `three` WebGL procedural wound skein + GLSL fibre-noise shader + ball-and-hook hero mesh with SSR-safe dynamic import, ErrorBoundary, and SVG fallback; Shade-Code-First purchasing validation (`?shade=` URL sync, shake validation, multi-shade queue); `/shade-wall` with Daylight/Warm/Cool comparator; Mood Quiz + Pincode estimator. | 60fps smooth colour lerp on shade change; WebGL failure/reduced-motion falls back cleanly with zero black screens; Add to bag blocks without shade and shows friendly prompt. |
+| **M3 — 4 Distinct Showcase Concepts (`/concepts`)** | Build `/concepts` switcher + `/concepts/a` (*Soft Atelier*), `/concepts/b` (*Colour Lab*), `/concepts/c` (*Heart & Hook Pop*), `/concepts/d` (*Velvet Night*). Each shares one commerce store and offers Home, Desire Collection, Product + 3D Skein + Shade Validation, Shade Wall, and Cart Drawer. | Distinct typography, colour tokens, layout architecture, and logo treatment per concept; Art Director scorecard ≥ 9/10 on every axis. |
+| **M4 — QA, Banners, Deck & Handover** | Capture `375 / 768 / 1440` screenshots across concepts and shared site (`agent-browser`), update client showcase presentation deck (`docs/brand-deck.html`) with concept stories, competitor gap, and scorecards, verify clean `typecheck`, `lint`, and `build`. | 0 console errors, 0 broken images, 0 build errors, clear replacement checklist in final report. |

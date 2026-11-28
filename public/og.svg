@@ -1,28 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F7F1E8"/>
-      <stop offset="0.55" stop-color="#EFE4D3"/>
-      <stop offset="1" stop-color="#F4DCE2"/>
-    </linearGradient>
-    <linearGradient id="yarn" x1="720" y1="150" x2="1060" y2="520" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7A1F3D"/>
-      <stop offset="0.5" stop-color="#B24A66"/>
-      <stop offset="1" stop-color="#3A2350"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <ellipse cx="900" cy="520" rx="230" ry="28" fill="#1A1613" opacity="0.1"/>
-  <path d="M690 240C660 320 670 420 720 470C770 520 860 535 930 515C1010 492 1060 430 1060 360C1060 285 1010 215 930 190C850 165 720 175 690 240Z" fill="url(#yarn)"/>
-  <g opacity="0.35" stroke="#FFFDF8" stroke-width="2" fill="none">
-    <path d="M670 280C780 240 940 240 1080 290"/>
-    <path d="M665 330C785 290 945 292 1085 340"/>
-    <path d="M668 380C790 345 948 348 1080 392"/>
-    <path d="M700 430C810 400 940 408 1050 445"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#F7F1E8" />
+  <circle cx="980" cy="140" r="260" fill="#F4DCE2" opacity="0.65" />
+  <circle cx="220" cy="540" r="220" fill="#E7DEF0" opacity="0.55" />
+  <!-- Left: Clean Circular Logo Lockup -->
+  <g transform="translate(110, 120)">
+    <circle cx="195" cy="195" r="175" stroke="#BC9DA3" stroke-width="3" />
+    <path d="M130 112L112 102M126 130L106 130M131 146L114 156" stroke="#1E1712" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M214 118L258 58C262 52 268 56 265 62C263 66 258 66 255 63" stroke="#1E1712" stroke-width="6" stroke-linecap="round" />
+    <circle cx="192" cy="136" r="54" fill="#D96977" stroke="#7A232E" stroke-width="1.6" />
+    <path d="M148 109C172 95 210 99 236 118M140 128C171 114 214 118 244 137M141 148C171 136 214 140 242 158" stroke="#7A232E" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+    <path d="M234 172C250 180 268 176 273 165C277 156 269 150 263 156C259 160 257 153 263 149C270 144 281 151 277 163C273 175 261 183 250 187C264 190 282 185 302 192" stroke="#7A232E" stroke-width="2.4" stroke-linecap="round" />
+    <text x="195" y="266" text-anchor="middle" fill="#1E1712" font-family="Georgia, serif" font-style="italic" font-size="58">The Yarn Hook</text>
+    <text x="195" y="318" text-anchor="middle" fill="#7A232E" font-family="sans-serif" font-style="italic" font-weight="700" font-size="22">Premium Crochet Yarn</text>
   </g>
-  <text x="80" y="250" font-family="Georgia, serif" font-size="86" fill="#1A1613">TheYarnHook</text>
-  <text x="84" y="310" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#7A1F3D">Yarn, but make it a feeling.</text>
-  <text x="84" y="370" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#4A423B">Desire · Milka · Souffle · Plush Luxe</text>
-  <rect x="84" y="420" width="180" height="2" fill="#A16207"/>
-  <text x="84" y="470" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="2" fill="#6B6157">SMALL-BATCH YARN, DYED IN INDIA</text>
+  <!-- Right: Editorial Showcase Copy -->
+  <g transform="translate(550, 200)">
+    <text x="0" y="0" fill="#7A232E" font-family="sans-serif" font-size="18" font-weight="700" letter-spacing="2">BENGALURU · SMALL-BATCH STUDIO</text>
+    <text x="0" y="76" fill="#1E1712" font-family="Georgia, serif" font-size="68">Yarn, stitched</text>
+    <text x="0" y="150" fill="#1E1712" font-family="Georgia, serif" font-style="italic" font-size="68">with feeling.</text>
+    <text x="0" y="218" fill="#4E453E" font-family="sans-serif" font-size="24">Desire · Milka · Souffle · Plush Luxe</text>
+  </g>
 </svg>

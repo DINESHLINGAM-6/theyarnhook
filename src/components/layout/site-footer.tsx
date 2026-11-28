@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Instagram, Youtube } from "lucide-react";
 import { collections } from "@/lib/commerce/data";
 import { Newsletter } from "./newsletter";
-import { LogoMark } from "./logo";
+import { BrandLockup } from "./logo";
 
 const shopLinks = [
   { label: "All yarns", href: "/shop" },
@@ -29,9 +29,8 @@ export function SiteFooter() {
       <div className="container-x py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-2" aria-label="TheYarnHook home">
-              <LogoMark className="h-7 w-7 text-ink" />
-              <span className="font-display text-2xl tracking-tight">TheYarnHook</span>
+            <Link href="/" className="inline-flex items-center" aria-label="TheYarnHook home">
+              <BrandLockup />
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
               Small-batch yarn for crochet and knitting, dyed slowly in India. Four collections, one

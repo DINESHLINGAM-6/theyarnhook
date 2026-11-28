@@ -1,14 +1,17 @@
 import { Instagram } from "lucide-react";
 import Image from "next/image";
 import { collections } from "@/lib/commerce/data";
+import { getPlaceholderInstagramImages } from "@/lib/commerce/placeholders";
+
+const IG_IMAGES = getPlaceholderInstagramImages();
 
 const TILES: { palette: string[]; image: string }[] = [
-  { palette: collections[0].palette, image: "/images/products/yarn-starlite.webp" },
-  { palette: collections[1].palette, image: "/images/products/yarn-caramel.webp" },
-  { palette: collections[2].palette, image: "/images/products/yarn-mousse-yellow.webp" },
-  { palette: collections[3].palette, image: "/images/products/yarn-plush.webp" },
-  { palette: ["#B98A5E", "#E7D8BF", "#6B4A2C"], image: "/images/products/yarn-cotton-plus.webp" },
-  { palette: ["#F2C879", "#E8A87C", "#D98A5A"], image: "/images/products/yarn-v-peach.webp" },
+  { palette: collections[0].palette, image: IG_IMAGES[0] },
+  { palette: collections[1].palette, image: IG_IMAGES[1] },
+  { palette: collections[2].palette, image: IG_IMAGES[2] },
+  { palette: collections[3].palette, image: IG_IMAGES[3] },
+  { palette: ["#B98A5E", "#E7D8BF", "#6B4A2C"], image: IG_IMAGES[4] },
+  { palette: ["#F2C879", "#E8A87C", "#D98A5A"], image: IG_IMAGES[5] },
 ];
 
 export function InstagramGrid() {

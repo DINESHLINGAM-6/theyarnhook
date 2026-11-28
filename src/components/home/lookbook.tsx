@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { lookbookPlaceholders } from "@/lib/commerce/placeholder";
+import { getPlaceholderLookbookImage } from "@/lib/commerce/placeholders";
 
 const LOOKBOOK = [
   {
@@ -9,7 +9,7 @@ const LOOKBOOK = [
     title: "Throws that hug back",
     blurb: "Chunky merino and alpaca blankets for winter evenings.",
     href: "/shop?project=blankets",
-    image: "/images/products/yarn-arm-knit.webp",
+    image: getPlaceholderLookbookImage("throws"),
     colour: "#F4DCE2",
   },
   {
@@ -17,7 +17,7 @@ const LOOKBOOK = [
     title: "Drape for every day",
     blurb: "Silk-merino blends that move with you, not against you.",
     href: "/shop?project=garments",
-    image: "/images/products/lifestyle-knit.jpg",
+    image: getPlaceholderLookbookImage("garments"),
     colour: "#F3E7D6",
   },
   {
@@ -25,7 +25,7 @@ const LOOKBOOK = [
     title: "Small makes, big joy",
     blurb: "Fine cotton for amigurumi, booties and first toys.",
     href: "/shop?project=amigurumi",
-    image: "/images/products/yarn-mousse-peach.webp",
+    image: getPlaceholderLookbookImage("amigurumi"),
     colour: "#FBE3CC",
   },
   {
@@ -33,7 +33,7 @@ const LOOKBOOK = [
     title: "Soft things for the home",
     blurb: "Cushions, baskets and throws in midnight and brass.",
     href: "/shop?project=home",
-    image: "/images/products/yarn-blankie.webp",
+    image: getPlaceholderLookbookImage("home"),
     colour: "#E7DEF0",
   },
 ];
@@ -68,7 +68,7 @@ export function Lookbook() {
             <article key={item.id} className="group lookbook-frame life-card relative overflow-hidden rounded-xl">
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
-                  src={item.image ?? lookbookPlaceholders[item.id]}
+                  src={item.image}
                   alt={item.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
