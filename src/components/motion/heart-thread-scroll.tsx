@@ -1,21 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 /**
  * Unspooling blush/crimson signature thread ending in a small subtle heart
- * anchored along the top edge below the sticky bar.
+ * anchored along the top edge below the sticky bar (100% compositor-driven).
  */
 export function HeartThreadScroll() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
-  const [pct, setPct] = useState(0);
-
-  useEffect(() => {
-    return smoothProgress.on("change", (v) => setPct(Math.round(v * 100)));
-  }, [smoothProgress]);
+  const heartOpacity = useTransform(smoothProgress, [0, 0.025, 1], [0, 0.9, 0.95]);
 
   if (reduce) return null;
 
@@ -26,14 +21,14 @@ export function HeartThreadScroll() {
     >
       <motion.div
         style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
-        className="relative h-full w-full bg-gradient-to-r from-ring-blush via-ball-coral to-crimson"
+        className="relative h-full w-full bg-gradient-to-r from-ring-blush via-ball-coral to-crimson will-change-transform"
       >
-        <span
-          className="absolute -right-2 -top-1.5 text-[10px] leading-none text-crimson transition-opacity"
-          style={{ opacity: pct > 2 ? 0.9 : 0 }}
+        <motion.span
+          className="absolute -right-2 -top-1.5 text-[10px] leading-none text-crimson"
+          style={{ opacity: heartOpacity }}
         >
           ♡
-        </span>
+        </motion.span>
       </motion.div>
     </div>
   );

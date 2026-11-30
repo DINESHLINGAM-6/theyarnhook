@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Clock, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { collections } from "@/lib/commerce/data";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 import { ContactForm } from "@/components/commerce/contact-form";
 
 export const metadata: Metadata = {
@@ -78,6 +81,31 @@ export default function ContactPage() {
               </Link>
               .
             </p>
+          </div>
+
+          <div className="mt-6">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-muted">Studio yarn shelves</p>
+            <div className="mt-2.5 grid grid-cols-4 gap-2.5">
+              {collections.map((col) => (
+                <Link
+                  key={col.id}
+                  href={`/collections/${col.slug}`}
+                  className="group overflow-hidden rounded-lg border border-line/70 bg-paper p-1.5 text-center transition-all hover:-translate-y-0.5 hover:shadow-xs"
+                >
+                  <div className="relative aspect-square overflow-hidden rounded-md bg-[#FCF9F4]">
+                    <Image
+                      src={col.image ?? getPlaceholderCollectionImage(col.id)}
+                      alt={col.name}
+                      fill
+                      sizes="88px"
+                      className="object-contain p-1 transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span className="mt-1.5 block truncate text-[11px] font-medium text-ink">{col.name}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 

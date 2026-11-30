@@ -5,7 +5,7 @@ import { getFeaturedCollection, getProductsByCollection } from "@/lib/commerce/p
 import { formatINR } from "@/lib/commerce/format";
 import { ButtonLink } from "@/components/ui/button-link";
 import { CollectionMark } from "@/components/art/collection-mark";
-import { productPlaceholders } from "@/lib/commerce/placeholder";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 
 export function CollectionSpotlight() {
   const collection = getFeaturedCollection();
@@ -48,24 +48,35 @@ export function CollectionSpotlight() {
         <div className="grid grid-cols-3 gap-3">
           {items.map((product) => {
             const colour = product.colours[0];
+            const shadeCode = (colour.code ?? colour.id).replace(/\s+/g, "");
             return (
               <Link
                 key={product.id}
-                href={`/products/${product.slug}`}
+                href={`/products/${product.slug}?shade=${encodeURIComponent(shadeCode)}`}
                 className="group rounded-lg bg-plush-tint p-2 text-plush-ink transition-transform duration-300 hover:-translate-y-0.5"
               >
-                <div className="relative aspect-square overflow-hidden rounded-md bg-plush-tint">
+                <div className="relative aspect-square overflow-hidden rounded-md bg-[#FCF9F4]">
                   <Image
-                    src={product.image ?? productPlaceholders["plush-luxe"]}
-                    alt=""
+                    src={colour.image ?? product.image ?? getPlaceholderCollectionImage(product.collectionId)}
+                    alt={`${product.name} — ${colour.name}`}
                     fill
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 30vw, 180px"
+                    className="object-contain p-2 pb-6 transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
+                  {colour.code ? (
+                    <span className="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-full bg-paper/90 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-ink shadow-xs backdrop-blur-sm">
+                      <span
+                        className="h-2 w-2 rounded-full border border-black/15"
+                        style={{ backgroundColor: colour.hex }}
+                        aria-hidden
+                      />
+                      {colour.code}
+                    </span>
+                  ) : null}
                 </div>
                 <p className="mt-2 truncate text-[11px] font-medium leading-tight">{product.name}</p>
                 <p className="text-[11px] opacity-70">{formatINR(product.price)}</p>
-                <span className="sr-only">Colour: {colour.name}</span>
               </Link>
             );
           })}

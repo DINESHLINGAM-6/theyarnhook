@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { collections, fibres, projects, weights } from "@/lib/commerce/data";
 import { getCollectionCount } from "@/lib/commerce/provider";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 import { useUIStore } from "@/lib/store/ui";
 import { Drawer } from "@/components/ui/drawer";
-import { CollectionMark } from "@/components/art/collection-mark";
 
 export function MobileMenu() {
   const overlay = useUIStore((state) => state.overlay);
@@ -26,8 +27,16 @@ export function MobileMenu() {
                   onClick={close}
                   className="flex items-center justify-between gap-3 rounded-md py-2.5 transition-colors hover:bg-ink/[0.03]"
                 >
-                  <span className="flex items-center gap-2.5">
-                    <CollectionMark symbol={collection.symbol} className="h-5 w-5" />
+                  <span className="flex items-center gap-3">
+                    <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md border border-line/60 bg-[#FCF9F4]">
+                      <Image
+                        src={collection.image ?? getPlaceholderCollectionImage(collection.id)}
+                        alt=""
+                        fill
+                        sizes="40px"
+                        className="object-contain p-0.5"
+                      />
+                    </span>
                     <span>
                       <span className="block font-display text-lg leading-tight">{collection.name}</span>
                       <span className="block text-[11px] text-muted">{collection.tagline}</span>

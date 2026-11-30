@@ -66,13 +66,13 @@ export function Lookbook() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {LOOKBOOK.map((item) => (
             <article key={item.id} className="group lookbook-frame life-card relative overflow-hidden rounded-xl">
-              <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#FCF9F4] p-3">
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 ease-smooth group-hover:scale-105"
+                  className="object-contain p-3 transition-transform duration-700 ease-smooth group-hover:scale-105"
                   loading="lazy"
                 />
               </div>

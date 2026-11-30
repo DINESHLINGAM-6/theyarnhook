@@ -38,7 +38,7 @@ export function QuantityStepper({
         disabled={value <= min}
         aria-label="Decrease quantity"
         className={cn(
-          "grid cursor-pointer place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink disabled:cursor-not-allowed disabled:opacity-35",
+          "grid cursor-pointer place-items-center rounded-full text-ink-soft transition-all duration-150 hover:bg-ink/5 hover:text-ink active:scale-90 disabled:cursor-not-allowed disabled:opacity-35",
           dimension,
         )}
       >
@@ -53,7 +53,7 @@ export function QuantityStepper({
         disabled={value >= max}
         aria-label="Increase quantity"
         className={cn(
-          "grid cursor-pointer place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink disabled:cursor-not-allowed disabled:opacity-35",
+          "grid cursor-pointer place-items-center rounded-full text-ink-soft transition-all duration-150 hover:bg-ink/5 hover:text-ink active:scale-90 disabled:cursor-not-allowed disabled:opacity-35",
           dimension,
         )}
       >

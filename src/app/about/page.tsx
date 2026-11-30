@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { collections } from "@/lib/commerce/data";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 import { ButtonLink } from "@/components/ui/button-link";
 import { CollectionMark } from "@/components/art/collection-mark";
 import { HFLogoReveal } from "@/components/motion/hyperframes/hf-logo-reveal";
@@ -45,42 +46,35 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[420px]">
-          <div className="absolute left-0 top-[6%] h-[68%] w-[58%] -rotate-6 overflow-hidden rounded-[18px] border border-line bg-paper p-4 shadow-lift">
-            {collections[0].image && (
-              <Image
-                src={collections[0].image}
-                alt=""
-                fill
-                className="object-cover object-center rounded-[18px]"
-                loading="lazy"
-              />
-            )}
-          </div>
-          <div className="absolute right-0 top-0 h-[58%] w-[54%] rotate-3 overflow-hidden rounded-[18px] border border-line bg-paper p-4 shadow-soft">
-            {collections[1].image && (
-              <Image
-                src={collections[1].image}
-                alt=""
-                fill
-                className="object-cover object-center rounded-[18px]"
-                loading="lazy"
-                style={{ transform: "rotate(3deg)" }}
-              />
-            )}
-          </div>
-          <div className="absolute bottom-0 right-[6%] h-[54%] w-[52%] rotate-6 overflow-hidden rounded-[18px] border border-line bg-paper p-4 shadow-lift">
-            {collections[3].image && (
-              <Image
-                src={collections[3].image}
-                alt=""
-                fill
-                className="object-cover object-center rounded-[18px]"
-                loading="lazy"
-                style={{ transform: "rotate(-6deg)" }}
-              />
-            )}
-          </div>
+        <div className="grid grid-cols-2 gap-4 sm:gap-5">
+          {collections.map((col, idx) => {
+            const tilts = ["-rotate-2", "rotate-2 mt-4", "rotate-1 -mt-2", "-rotate-2 mt-2"];
+            return (
+              <Link
+                key={col.id}
+                href={`/collections/${col.slug}`}
+                className={`group rounded-2xl border border-line bg-paper p-2.5 shadow-card transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 ${tilts[idx % tilts.length]}`}
+              >
+                <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#FCF9F4]">
+                  <Image
+                    src={col.image ?? getPlaceholderCollectionImage(col.id)}
+                    alt={`${col.name} yarn skein`}
+                    fill
+                    sizes="(max-width: 1024px) 44vw, 220px"
+                    className="object-contain p-2.5 transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="mt-2 flex items-center justify-between px-1">
+                  <span className="font-display text-base leading-tight">{col.name}</span>
+                  <span
+                    className="h-2.5 w-2.5 rounded-full border border-black/15"
+                    style={{ backgroundColor: col.accent.solid }}
+                    aria-hidden
+                  />
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
@@ -155,10 +149,22 @@ export default function AboutPage() {
                 <Link
                   key={collection.id}
                   href={`/collections/${collection.slug}`}
-                  className="group rounded-lg bg-plush-tint p-4 text-plush-ink transition-transform hover:-translate-y-0.5"
+                  className="group rounded-lg bg-plush-tint p-3.5 text-plush-ink transition-transform hover:-translate-y-0.5"
                 >
-                  <CollectionMark symbol={collection.symbol} className="h-5 w-5 opacity-70" />
-                  <p className="mt-6 font-display text-2xl leading-tight">{collection.name}</p>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="relative h-12 w-12 overflow-hidden rounded-md border border-plush-ink/15 bg-[#FCF9F4]">
+                      <Image
+                        src={collection.image ?? getPlaceholderCollectionImage(collection.id)}
+                        alt={collection.name}
+                        fill
+                        sizes="48px"
+                        className="object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    </div>
+                    <CollectionMark symbol={collection.symbol} className="h-5 w-5 opacity-70" />
+                  </div>
+                  <p className="mt-4 font-display text-2xl leading-tight">{collection.name}</p>
                   <p className="mt-1 text-[11px] opacity-70">{collection.tagline}</p>
                 </Link>
               ))}

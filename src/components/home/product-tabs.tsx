@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { getBestsellers, getNewArrivals, getSaleProducts } from "@/lib/commerce/provider";
 import { ProductGrid } from "@/components/commerce/product-grid";
@@ -17,6 +18,7 @@ type TabId = (typeof TABS)[number]["id"];
 
 export function ProductTabs() {
   const [active, setActive] = useState<TabId>("bestsellers");
+  const reduce = useReducedMotion();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeProducts = TABS.find((tab) => tab.id === active)?.products ?? [];
 
@@ -44,30 +46,44 @@ export function ProductTabs() {
           </h2>
         </div>
         <div className="flex flex-col items-start gap-3 sm:items-end">
-          <div role="tablist" aria-label="Product collections" onKeyDown={onKeyDown} className="flex flex-wrap gap-1.5">
-            {TABS.map((tab, index) => (
-              <button
-                key={tab.id}
-                ref={(element) => {
-                  refs.current[index] = element;
-                }}
-                type="button"
-                role="tab"
-                id={`tab-${tab.id}`}
-                aria-selected={active === tab.id}
-                aria-controls={`panel-${tab.id}`}
-                tabIndex={active === tab.id ? 0 : -1}
-                onClick={() => setActive(tab.id)}
-                className={cn(
-                  "cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-colors",
-                  active === tab.id
-                    ? "border-ink bg-ink text-ivory"
-                    : "border-line bg-paper text-ink-soft hover:border-ink/40 hover:text-ink",
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div
+            role="tablist"
+            aria-label="Product collections"
+            onKeyDown={onKeyDown}
+            className="inline-flex flex-wrap gap-1 rounded-full border border-line bg-paper p-1 shadow-soft"
+          >
+            {TABS.map((tab, index) => {
+              const selected = active === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  ref={(element) => {
+                    refs.current[index] = element;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`tab-${tab.id}`}
+                  aria-selected={selected}
+                  aria-controls={`panel-${tab.id}`}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => setActive(tab.id)}
+                  className={cn(
+                    "relative cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-colors",
+                    selected ? "text-ivory" : "text-ink-soft hover:text-ink",
+                  )}
+                >
+                  {selected ? (
+                    <motion.span
+                      layoutId="home-tab-pill"
+                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-espresso"
+                      aria-hidden
+                    />
+                  ) : null}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
           <Link href="/shop" className="inline-flex items-center gap-1.5 text-sm text-ink-soft transition-colors hover:text-ink">
             View all yarns
@@ -76,9 +92,20 @@ export function ProductTabs() {
         </div>
       </div>
 
-      <div role="tabpanel" id={`panel-${active}`} aria-labelledby={`tab-${active}`}>
-        <ProductGrid products={activeProducts} />
-      </div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={active}
+          role="tabpanel"
+          id={`panel-${active}`}
+          aria-labelledby={`tab-${active}`}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <ProductGrid products={activeProducts} />
+        </motion.div>
+      </AnimatePresence>
     </section>
   );
 }

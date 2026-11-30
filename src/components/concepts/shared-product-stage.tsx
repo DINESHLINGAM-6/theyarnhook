@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Sparkles } from "lucide-react";
+import { Box, Check, ImageIcon, Sparkles } from "lucide-react";
 import { collections, products } from "@/lib/commerce/data";
 import { formatINR } from "@/lib/commerce/format";
 import { useCartStore } from "@/lib/store/cart";
@@ -28,6 +29,7 @@ export function ConceptProductStage({
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<"texture" | "3d">("texture");
   const [quantity, setQuantity] = useState(1);
   const [shake, setShake] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -56,6 +58,8 @@ export function ConceptProductStage({
     }, 360);
   };
 
+  const visualTexture = activeColour.image ?? product.image;
+
   return (
     <div
       className={cn(
@@ -67,18 +71,64 @@ export function ConceptProductStage({
             : "border-line bg-paper shadow-card",
       )}
     >
-      <div className="relative aspect-square overflow-hidden rounded-2xl border border-current/10 bg-black/5">
-        <Yarn3D
-          colorHex={activeColour.hex}
-          secondaryHex={collection.palette[2] ?? "#F4DCE2"}
-          variant={concept === "c" ? "squishy-roll" : "skein"}
-          finish={product.collectionId === "plush-luxe" ? "chenille" : "merino-silk"}
-          label={`Live 3D ${product.name} in ${activeColour.code}`}
-        />
+      <div className={cn("relative aspect-square w-full min-w-0 overflow-hidden rounded-2xl border border-current/10", dark ? "bg-white/[0.06]" : "bg-[#FCF9F4]")}>
+        {viewMode === "texture" && visualTexture ? (
+          <Image
+            src={visualTexture}
+            alt={`${product.name} shade ${activeColour.code} full skein`}
+            fill
+            sizes="(max-width: 1024px) 92vw, 480px"
+            className="object-contain p-6"
+          />
+        ) : (
+          <Yarn3D
+            colorHex={activeColour.hex}
+            secondaryHex={collection.palette[2] ?? "#F4DCE2"}
+            variant={concept === "c" ? "squishy-roll" : "skein"}
+            finish={
+              product.collectionId === "plush-luxe"
+                ? "chenille"
+                : product.collectionId === "souffle"
+                  ? "chunky-puff"
+                  : product.collectionId === "milka"
+                    ? "cotton"
+                    : "merino-silk"
+            }
+            collectionName={collection.name}
+            shadeCode={activeColour.code}
+            label={`Live 3D ${product.name} in ${activeColour.code}`}
+          />
+        )}
+
+        {visualTexture ? (
+          <div className="absolute right-4 top-4 z-20 flex items-center gap-1 rounded-full border border-line bg-paper/90 p-1 text-ink shadow-soft backdrop-blur">
+            <button
+              type="button"
+              onClick={() => setViewMode("texture")}
+              className={cn(
+                "inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                viewMode === "texture" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink",
+              )}
+            >
+              <ImageIcon size={11} aria-hidden /> Skein Photo
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("3d")}
+              className={cn(
+                "inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                viewMode === "3d" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink",
+              )}
+            >
+              <Box size={11} aria-hidden /> 3D
+            </button>
+          </div>
+        ) : null}
+
         <div
           className={cn(
             "absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold shadow-soft backdrop-blur",
-            dark ? "bg-[#120B18]/85 text-[#FAF3EB] border border-white/15" : "bg-paper/95 text-ink border border-line",
+            dark ? "border border-white/15 bg-[#120B18]/85 text-[#FAF3EB]" : "border border-line bg-paper/95 text-ink",
           )}
         >
           <span className="h-3.5 w-3.5 rounded-full border border-black/20" style={{ backgroundColor: activeColour.hex }} />
@@ -87,7 +137,7 @@ export function ConceptProductStage({
         </div>
       </div>
 
-      <div>
+      <div className="min-w-0">
         <span className={cn("inline-flex items-center gap-1.5 text-xs font-semibold", dark ? "text-[#E7C766]" : "text-crimson")}>
           <Sparkles size={13} aria-hidden />
           Shade-Code-First Studio Preview
@@ -142,7 +192,7 @@ export function ConceptProductStage({
             type="button"
             onClick={handleAdd}
             className={cn(
-              "inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all",
+              "inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all active:scale-[0.98]",
               dark
                 ? "bg-[#E7C766] text-[#120B18] hover:bg-[#F6B8C0]"
                 : concept === "c"
@@ -152,7 +202,7 @@ export function ConceptProductStage({
           >
             {addedHeart ? (
               <>
-                <Check size={16} aria-hidden /> Added with ♡
+                <Check size={16} aria-hidden /> Added {chosenColour?.code} ♡
               </>
             ) : !chosenColour ? (
               "Pick a shade code first"

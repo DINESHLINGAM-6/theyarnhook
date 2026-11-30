@@ -2,125 +2,171 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Box, ImageIcon } from "lucide-react";
 import type { Collection } from "@/lib/commerce/types";
-import { Reveal } from "@/components/motion/reveal";
 import { Parallax } from "@/components/motion/parallax";
 import { Magnetic } from "@/components/motion/magnetic";
 import { CollectionMark } from "@/components/art/collection-mark";
 import { ButtonLink } from "@/components/ui/button-link";
-import { cn } from "@/lib/utils";
+import { Yarn3D } from "@/components/three/yarn-3d";
 
 interface CollectionHeroProps {
   collection: Collection;
   count: number;
 }
 
+const fadeUp = (delay: number, reduce: boolean | null) =>
+  reduce
+    ? {}
+    : {
+        initial: { opacity: 0, y: 14 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] as const },
+      };
+
 export function CollectionHero({ collection, count }: CollectionHeroProps) {
+  const [heroMode, setHeroMode] = useState<"photo" | "3d">(collection.image ? "photo" : "3d");
   const reduce = useReducedMotion();
+  const finish =
+    collection.id === "plush-luxe"
+      ? "chenille"
+      : collection.id === "souffle"
+        ? "chunky-puff"
+        : collection.id === "milka"
+          ? "cotton"
+          : "merino-silk";
 
   return (
-    <section style={{ backgroundColor: collection.accent.tint, color: collection.accent.ink }}>
+    <section
+      className="relative overflow-hidden"
+      style={{ backgroundColor: collection.accent.tint, color: collection.accent.ink }}
+    >
       <div className="container-x py-12 sm:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="relative z-10">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1.5 text-xs opacity-70 transition-opacity hover:opacity-100"
+              className="inline-flex items-center gap-1.5 text-xs font-medium opacity-75 transition-opacity hover:opacity-100"
             >
               <ArrowLeft size={13} aria-hidden />
               All yarns
             </Link>
 
-            <Reveal delay={60} once={!reduce}>
-              <p className="mt-8 inline-flex items-center gap-2 text-[11px] font-medium tracking-wide">
-                <CollectionMark symbol={collection.symbol} className="h-4 w-4" />
-                {collection.mood}
-              </p>
-            </Reveal>
+            <motion.p
+              {...fadeUp(0.04, reduce)}
+              className="mt-7 inline-flex items-center gap-2 text-[11px] font-semibold tracking-wide"
+            >
+              <CollectionMark symbol={collection.symbol} className="h-4 w-4" />
+              {collection.mood}
+            </motion.p>
 
-            <Reveal delay={140} once={!reduce}>
-              <h1 className="display mt-3 max-w-[48ch] text-6xl sm:text-7xl lg:text-8xl leading-[0.9]">
-                {collection.name}
-              </h1>
-            </Reveal>
+            <motion.h1
+              {...fadeUp(0.1, reduce)}
+              className="display mt-3 max-w-[14ch] text-6xl leading-[0.9] sm:text-7xl lg:text-8xl"
+            >
+              {collection.name}
+            </motion.h1>
 
-            <Reveal delay={220} once={!reduce}>
-              <p className="mt-4 font-display text-xl italic opacity-90">{collection.tagline}</p>
-            </Reveal>
+            <motion.p {...fadeUp(0.16, reduce)} className="mt-4 font-display text-xl italic opacity-90">
+              {collection.tagline}
+            </motion.p>
 
-            <Reveal delay={300} once={!reduce}>
-              <p className="mt-5 max-w-lg text-sm leading-relaxed opacity-80">{collection.description}</p>
-            </Reveal>
+            <motion.p
+              {...fadeUp(0.22, reduce)}
+              className="mt-4 max-w-lg text-sm leading-relaxed opacity-85"
+            >
+              {collection.description}
+            </motion.p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[11px]">
-              <Reveal delay={380} once={!reduce}>
-                <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-current" aria-hidden />
-                  {count} yarns in this collection
-                </span>
-              </Reveal>
-              <Reveal delay={440} once={!reduce}>
-                <span className="opacity-70">
-                  Signature: {collection.signature}
-                </span>
-              </Reveal>
-            </div>
+            <motion.div
+              {...fadeUp(0.28, reduce)}
+              className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs"
+            >
+              <span className="inline-flex items-center gap-2 font-semibold">
+                <span className="h-2 w-2 rounded-full bg-current" aria-hidden />
+                {count} yarns in this collection
+              </span>
+              <span className="opacity-75">Signature: {collection.signature}</span>
+            </motion.div>
 
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Reveal delay={520} once={!reduce}>
-                <Magnetic>
-                  <ButtonLink
-                    href={`/shop?collection=${collection.id}`}
-                    size="lg"
-                    style={{ backgroundColor: collection.accent.solid, color: collection.accent.on }}
-                  >
-                    Shop this collection
-                    <ArrowRight size={16} aria-hidden />
-                  </ButtonLink>
-                </Magnetic>
-              </Reveal>
-              <Reveal delay={600} once={!reduce}>
-                <ButtonLink href="/collections" variant="outline" size="lg">
-                  All collections
+            <motion.div {...fadeUp(0.34, reduce)} className="mt-9 flex flex-wrap gap-3">
+              <Magnetic>
+                <ButtonLink
+                  href={`/shop?collection=${collection.id}`}
+                  size="lg"
+                  style={{ backgroundColor: collection.accent.solid, color: collection.accent.on }}
+                >
+                  Shop {collection.name}
                   <ArrowRight size={16} aria-hidden />
                 </ButtonLink>
-              </Reveal>
-            </div>
+              </Magnetic>
+              <ButtonLink href="/shade-wall" variant="outline" size="lg">
+                Inspect Shades
+                <ArrowRight size={16} aria-hidden />
+              </ButtonLink>
+            </motion.div>
           </div>
 
           <div className="relative z-10">
-            <Parallax distance={28}>
-              <div className="relative mx-auto aspect-square w-full max-w-[460px] sm:max-w-[520px]">
-                <div className="absolute inset-0 rounded-full border border-current/10 animate-[pulse_4s_ease-in-out_infinite]" />
-                <div className="absolute inset-[6%] rotate-3 transition-transform duration-1000 ease-in-out">
-                  <div className="relative h-full w-full overflow-hidden rounded-full shadow-2xl">
-                    <video
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      poster={`/media/${collection.id}-hero-poster.svg`}
-                      className="h-full w-full object-cover transition-transform duration-1000 hover:scale-105"
-                      aria-label={`${collection.name} collection ambient motion loop`}
-                    >
-                      <source src={`/media/${collection.id}-hero.mp4`} type="video/mp4" />
-                      {/* Fallback image when video isn't loaded or supported */}
+            <Parallax distance={24}>
+              <div className="relative mx-auto aspect-square w-full max-w-[440px] sm:max-w-[500px]">
+                <div className="absolute inset-0 rounded-full border border-current/15" />
+                <div className="absolute inset-[5%] overflow-hidden rounded-full border border-white/70 bg-white shadow-2xl">
+                  {heroMode === "photo" && collection.image ? (
+                    <div className="relative h-full w-full p-6 sm:p-10">
                       <Image
-                        src={`/media/${collection.id}-hero-poster.svg`}
-                        alt={`${collection.name} yarn mood visual`}
+                        src={collection.image}
+                        alt={`${collection.name} signature yarn skein`}
                         fill
-                        className="object-cover object-center"
-                        loading="lazy"
+                        sizes="(max-width: 1024px) 85vw, 440px"
+                        className="object-contain p-6 sm:p-8"
+                        priority
                       />
-                    </video>
-                  </div>
+                    </div>
+                  ) : (
+                    <Yarn3D
+                      variant="skein"
+                      colorHex={collection.accent.solid}
+                      secondaryHex={collection.palette[2] ?? collection.accent.tint}
+                      finish={finish}
+                      collectionName={collection.name}
+                      label={`${collection.name} interactive 3D yarn showcase`}
+                    />
+                  )}
                 </div>
-                <div className="absolute -right-6 bottom-6 hidden sm:block rounded-full border border-current/20 bg-paper/80 backdrop-blur-md p-6 shadow-lift">
-                  <p className="text-[10px] uppercase tracking-widest text-current font-bold">
-                    {collection.symbol}
-                  </p>
+
+                {collection.image ? (
+                  <div className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-paper/95 p-1 text-ink shadow-soft backdrop-blur">
+                    <button
+                      type="button"
+                      onClick={() => setHeroMode("photo")}
+                      className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                        heroMode === "photo" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink"
+                      }`}
+                    >
+                      <ImageIcon size={11} aria-hidden /> Skein Photo
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHeroMode("3d")}
+                      className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                        heroMode === "3d" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink"
+                      }`}
+                    >
+                      <Box size={11} aria-hidden /> 3D View
+                    </button>
+                  </div>
+                ) : null}
+
+                <div className="absolute -right-2 bottom-8 hidden rounded-full border border-current/15 bg-paper/90 px-4 py-2 text-[11px] font-semibold shadow-lift backdrop-blur-md sm:flex sm:items-center sm:gap-2">
+                  <span
+                    className="h-3 w-3 rounded-full border border-black/15"
+                    style={{ backgroundColor: collection.accent.solid }}
+                    aria-hidden
+                  />
+                  <span>{collection.palette.length} signature tones</span>
                 </div>
               </div>
             </Parallax>

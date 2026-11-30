@@ -71,9 +71,11 @@ export function ConceptDVelvet() {
           <div className="relative mx-auto aspect-square w-full max-w-[440px] rounded-3xl border border-white/15 bg-white/[0.04] p-5 shadow-2xl backdrop-blur-xl">
             <Yarn3D
               variant="skein"
-              colorHex="#4A2A5A"
+              colorHex="#6B3F84"
               secondaryHex="#E7C766"
               finish="chenille"
+              collectionName="Plush Luxe"
+              shadeCode="PLX003"
               label="Nocturnal Plush Luxe 3D chenille skein"
             />
             <div className="mt-2 flex items-center justify-between text-xs text-white/70">
@@ -93,8 +95,18 @@ export function ConceptDVelvet() {
               href={`/products/${p.slug}`}
               className="group rounded-2xl border border-white/15 bg-white/[0.04] p-4 backdrop-blur-md transition-all hover:-translate-y-1 hover:border-[#E7C766]/50"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                {p.image ? <Image src={p.image} alt={p.name} fill sizes="320px" className="object-cover" /> : null}
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white/[0.06]">
+                {p.image ? <Image src={p.image} alt={p.name} fill sizes="320px" className="object-contain p-3" /> : null}
+                {p.colours[0]?.code ? (
+                  <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#E7C766] backdrop-blur-sm">
+                    <span
+                      className="h-2 w-2 rounded-full border border-white/40"
+                      style={{ backgroundColor: p.colours[0].hex }}
+                      aria-hidden
+                    />
+                    {p.colours[0].code}
+                  </span>
+                ) : null}
               </div>
               <p className="mt-4 font-display text-2xl text-white">{p.name}</p>
               <p className="mt-1 font-mono text-xs text-[#E7C766]">₹{p.price} · {p.colours.length} midnight shades</p>
@@ -105,7 +117,7 @@ export function ConceptDVelvet() {
 
       {/* Product + 3D Shade Code Purchasing */}
       <section id="velvet-product" className="container-x py-10">
-        <ConceptProductStage concept="d" productSlug="midnight-velvet" dark />
+        <ConceptProductStage concept="d" productSlug="plush-luxe-chenille" dark />
       </section>
 
       {/* Light-calibrated Shade Wall on warm paper transition */}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -12,14 +13,14 @@ export default function NotFound() {
   const heroBg = getPlaceholderCollectionImage("desire");
   return (
     <section className="container-x flex min-h-[70svh] flex-col items-center justify-center py-20 text-center">
-      <div className="relative mb-8 h-40 w-40 opacity-90 rounded-full overflow-hidden border border-line bg-desire-solid/10">
-        <div
-          className="h-full w-full"
-          style={{
-            backgroundImage: `url('${heroBg}')`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
+      <div className="relative mb-8 h-40 w-40 overflow-hidden rounded-full border border-line bg-[#FCF9F4] shadow-card">
+        <Image
+          src={heroBg}
+          alt="Cropped pink crochet yarn skein"
+          fill
+          sizes="160px"
+          className="object-contain p-3"
+          priority
         />
       </div>
       <p className="kicker">404</p>

@@ -16,6 +16,8 @@ export interface Colour {
   name: string;
   hex: string;
   inStock: boolean;
+  image?: string;
+  swatchImage?: string;
 }
 
 export interface Media {

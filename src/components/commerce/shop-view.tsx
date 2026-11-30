@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import type { ProductFilters, SortKey } from "@/lib/commerce/types";
-import { products, projects } from "@/lib/commerce/data";
+import type { CollectionId, ProductFilters, SortKey } from "@/lib/commerce/types";
+import { collections, products, projects } from "@/lib/commerce/data";
 import { activeFilterCount, filterProducts, sortProducts } from "@/lib/commerce/filters";
 import { formatINR } from "@/lib/commerce/format";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { Drawer } from "@/components/ui/drawer";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { cartEmptyPlaceholder } from "@/lib/commerce/placeholder";
+import { getPlaceholderCollectionImage, getPlaceholderEmptyImage } from "@/lib/commerce/placeholders";
 import { FilterPanel } from "./filter-panel";
 import { ProductGrid } from "./product-grid";
 
@@ -20,10 +20,17 @@ interface ShopViewProps {
   initialQuery?: string;
   initialFilters?: ProductFilters;
   initialSort?: SortKey;
+  lockCollection?: boolean;
   className?: string;
 }
 
-export function ShopView({ initialQuery = "", initialFilters = {}, initialSort = "featured", className }: ShopViewProps) {
+export function ShopView({
+  initialQuery = "",
+  initialFilters = {},
+  initialSort = "featured",
+  lockCollection = false,
+  className,
+}: ShopViewProps) {
   const [query, setQuery] = useState(initialQuery);
   const [filters, setFilters] = useState<ProductFilters>(initialFilters);
   const [sort, setSort] = useState<SortKey>(initialSort);
@@ -39,7 +46,7 @@ export function ShopView({ initialQuery = "", initialFilters = {}, initialSort =
   useEffect(() => {
     const params = new URLSearchParams();
     if (query) params.set("q", query);
-    if (filters.collection) params.set("collection", filters.collection);
+    if (!lockCollection && filters.collection) params.set("collection", filters.collection);
     filters.fibre?.forEach((value) => params.append("fibre", value));
     filters.weight?.forEach((value) => params.append("weight", String(value)));
     filters.brand?.forEach((value) => params.append("brand", value));
@@ -53,15 +60,23 @@ export function ShopView({ initialQuery = "", initialFilters = {}, initialSort =
     if (sort !== "featured") params.set("sort", sort);
     const qs = params.toString();
     window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
-  }, [query, filters, sort]);
+  }, [query, filters, sort, lockCollection]);
 
   const clearAll = () => {
-    setFilters({});
+    setFilters(lockCollection ? { collection: initialFilters.collection } : {});
     setQuery("");
   };
 
   const chips: { key: string; label: string; remove: () => void }[] = [];
   if (query) chips.push({ key: "q", label: `“${query}”`, remove: () => setQuery("") });
+  if (!lockCollection && filters.collection) {
+    const activeCol = collections.find((c) => c.id === filters.collection);
+    chips.push({
+      key: "collection",
+      label: activeCol?.name ?? filters.collection,
+      remove: () => setFilters((prev) => ({ ...prev, collection: undefined })),
+    });
+  }
   filters.fibre?.forEach((value) =>
     chips.push({
       key: `fibre-${value}`,
@@ -115,6 +130,66 @@ export function ShopView({ initialQuery = "", initialFilters = {}, initialSort =
 
   return (
     <div className={className}>
+      {!lockCollection ? (
+        <div
+          role="tablist"
+          aria-label="Browse yarn categories"
+          className="mb-6 flex flex-wrap items-center gap-2 border-b border-line/70 pb-5"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!filters.collection}
+            onClick={() => setFilters((prev) => ({ ...prev, collection: undefined }))}
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all",
+              !filters.collection
+                ? "border-ink bg-ink text-ivory shadow-soft"
+                : "border-line bg-paper text-ink-soft hover:border-ink/40 hover:text-ink",
+            )}
+          >
+            All Categories
+            <span className="opacity-70">({products.length})</span>
+          </button>
+          {collections.map((collection) => {
+            const active = filters.collection === collection.id;
+            const colCount = products.filter((p) => p.collectionId === collection.id).length;
+            return (
+              <button
+                key={collection.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() =>
+                  setFilters((prev) => ({
+                    ...prev,
+                    collection: active ? undefined : (collection.id as CollectionId),
+                  }))
+                }
+                className={cn(
+                  "inline-flex cursor-pointer items-center gap-2 rounded-full border py-1.5 pl-2 pr-3.5 text-xs font-semibold transition-all",
+                  active
+                    ? "border-ink bg-ink text-ivory shadow-soft"
+                    : "border-line bg-paper text-ink-soft hover:border-ink/40 hover:text-ink",
+                )}
+              >
+                <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-full border border-black/10 bg-white">
+                  <Image
+                    src={collection.image ?? getPlaceholderCollectionImage(collection.id)}
+                    alt=""
+                    fill
+                    sizes="24px"
+                    className="object-contain p-0.5"
+                  />
+                </span>
+                <span>{collection.name}</span>
+                <span className="opacity-70">({colCount})</span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="relative w-full max-w-md">
           <Search size={16} aria-hidden className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
@@ -151,7 +226,12 @@ export function ShopView({ initialQuery = "", initialFilters = {}, initialSort =
       <div className="mt-6 flex gap-10">
         <aside className="hidden w-60 shrink-0 lg:block">
           <div className="sticky top-[calc(var(--header-h)+24px)] max-h-[calc(100svh-var(--header-h)-48px)] overflow-y-auto pb-6 pr-1">
-            <FilterPanel filters={filters} onChange={setFilters} onClear={clearAll} />
+            <FilterPanel
+              filters={filters}
+              onChange={setFilters}
+              onClear={clearAll}
+              showCollectionFilter={!lockCollection}
+            />
           </div>
         </aside>
 
@@ -188,12 +268,13 @@ export function ShopView({ initialQuery = "", initialFilters = {}, initialSort =
             <ProductGrid products={results} />
           ) : (
             <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-line bg-paper/60 px-6 py-16 text-center sm:py-20">
-              <div className="relative h-28 w-28 opacity-80 rounded-full overflow-hidden border border-line bg-paper">
+              <div className="relative h-28 w-28 overflow-hidden rounded-full border border-line bg-[#FCF9F4] shadow-sm">
                 <Image
-                  src={cartEmptyPlaceholder}
-                  alt=""
+                  src={getPlaceholderEmptyImage()}
+                  alt="Soft cropped crochet yarn skein"
                   fill
-                  className="object-cover"
+                  sizes="112px"
+                  className="object-contain p-2.5"
                   loading="lazy"
                 />
               </div>
@@ -224,7 +305,12 @@ export function ShopView({ initialQuery = "", initialFilters = {}, initialSort =
         }
       >
         <div className="p-5">
-          <FilterPanel filters={filters} onChange={setFilters} onClear={clearAll} />
+          <FilterPanel
+            filters={filters}
+            onChange={setFilters}
+            onClear={clearAll}
+            showCollectionFilter={!lockCollection}
+          />
         </div>
       </Drawer>
     </div>

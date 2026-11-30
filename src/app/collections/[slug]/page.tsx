@@ -53,7 +53,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
             <p className="text-xs text-muted">{count} of {products.length} yarns</p>
           </div>
         </Reveal>
-        <ShopView initialFilters={{ collection: collection.id }} />
+        <ShopView initialFilters={{ collection: collection.id }} lockCollection />
       </section>
 
       <section className="container-x pb-16 sm:pb-24">
@@ -67,8 +67,8 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           </div>
         </Reveal>
         <div className="grid gap-3 md:grid-cols-3">
-          {others.map((item) => (
-            <Reveal key={item.id} once={true} delay={100}>
+          {others.map((item, idx) => (
+            <Reveal key={item.id} once={true} delay={idx * 0.06}>
               <CollectionCard
                 collection={item}
                 variant="compact"

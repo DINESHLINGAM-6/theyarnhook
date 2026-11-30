@@ -2,61 +2,1155 @@
   "warning": "PRIVATE CONCEPT PREVIEW ONLY — Placeholder yarn texture crops isolated in /public/placeholders/. Replace every file and update this manifest before public launch.",
   "placeholderMode": true,
   "collections": {
-    "desire": "/placeholders/desire-wine.webp",
-    "milka": "/placeholders/milka-caramel.webp",
-    "souffle": "/placeholders/souffle-butter.webp",
-    "plush-luxe": "/placeholders/plush-midnight.webp"
+    "desire": "/placeholders/desire-dsr067.webp",
+    "milka": "/placeholders/milka-mla005.webp",
+    "souffle": "/placeholders/souffle-sou009.webp",
+    "plush-luxe": "/placeholders/plush-plx003.webp"
   },
   "lookbook": {
-    "throws": "/placeholders/souffle-airy.webp",
-    "garments": "/placeholders/lifestyle-knit.webp",
-    "amigurumi": "/placeholders/desire-rose.webp",
-    "home": "/placeholders/plush-plum.webp"
+    "throws": "/placeholders/plush-plx011.webp",
+    "garments": "/placeholders/desire-dsr039.webp",
+    "amigurumi": "/placeholders/souffle-sou014.webp",
+    "home": "/placeholders/plush-plx003.webp"
   },
   "projects": {
-    "amigurumi": "/placeholders/desire-rose.webp",
-    "garments": "/placeholders/lifestyle-knit.webp",
-    "blankets": "/placeholders/souffle-airy.webp",
-    "socks": "/placeholders/desire-plum.webp",
-    "bags": "/placeholders/milka-biscuit.webp",
-    "home": "/placeholders/plush-plum.webp"
+    "amigurumi": "/placeholders/souffle-sou014.webp",
+    "garments": "/placeholders/desire-dsr039.webp",
+    "blankets": "/placeholders/plush-plx011.webp",
+    "socks": "/placeholders/desire-dsr041.webp",
+    "bags": "/placeholders/milka-mla038.webp",
+    "home": "/placeholders/plush-plx003.webp"
   },
   "instagram": [
-    "/placeholders/desire-wine.webp",
-    "/placeholders/milka-oat.webp",
-    "/placeholders/souffle-peach.webp",
-    "/placeholders/plush-midnight.webp",
-    "/placeholders/milka-caramel.webp",
-    "/placeholders/souffle-butter.webp"
+    "/placeholders/desire-dsr067.webp",
+    "/placeholders/milka-mla008.webp",
+    "/placeholders/souffle-sou009.webp",
+    "/placeholders/plush-plx003.webp",
+    "/placeholders/milka-mla034.webp",
+    "/placeholders/plush-plx007.webp"
   ],
   "products": [
-    { "id": "p01", "standsInFor": "Velvet Ember", "collection": "desire", "file": "/placeholders/desire-wine.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-majenta.webp" },
-    { "id": "p02", "standsInFor": "Rouge Silk", "collection": "desire", "file": "/placeholders/desire-rose.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-starlite.webp" },
-    { "id": "p03", "standsInFor": "Wine Cellar", "collection": "desire", "file": "/placeholders/desire-plum.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-lavender.webp" },
-    { "id": "p04", "standsInFor": "Petal & Thorn", "collection": "desire", "file": "/placeholders/desire-blush.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-arm-knit.webp" },
-    { "id": "p05", "standsInFor": "Candlelight Silk", "collection": "desire", "file": "/placeholders/desire-rose.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-starlite.webp" },
-    { "id": "p06", "standsInFor": "Mulberry Ribbon", "collection": "desire", "file": "/placeholders/desire-wine.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-majenta.webp" },
-    { "id": "p07", "standsInFor": "After Hours", "collection": "desire", "file": "/placeholders/desire-plum.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-lavender.webp" },
-    { "id": "p08", "standsInFor": "Milk Tea", "collection": "milka", "file": "/placeholders/milka-caramel.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-caramel.webp" },
-    { "id": "p09", "standsInFor": "Oat Milk", "collection": "milka", "file": "/placeholders/milka-oat.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" },
-    { "id": "p10", "standsInFor": "Cardamom Cream", "collection": "milka", "file": "/placeholders/milka-oat.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" },
-    { "id": "p11", "standsInFor": "Toffee Drape", "collection": "milka", "file": "/placeholders/milka-biscuit.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-cotton-plus.webp" },
-    { "id": "p12", "standsInFor": "Sunday Knit", "collection": "milka", "file": "/placeholders/milka-caramel.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-caramel.webp" },
-    { "id": "p13", "standsInFor": "Biscuit Bamboo", "collection": "milka", "file": "/placeholders/milka-biscuit.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-cotton-plus.webp" },
-    { "id": "p14", "standsInFor": "Chai Latte", "collection": "milka", "file": "/placeholders/milka-caramel.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-caramel.webp" },
-    { "id": "p15", "standsInFor": "Butter Puff", "collection": "souffle", "file": "/placeholders/souffle-butter.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-yellow.webp" },
-    { "id": "p16", "standsInFor": "Peach Whisk", "collection": "souffle", "file": "/placeholders/souffle-peach.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-peach.webp" },
-    { "id": "p17", "standsInFor": "Cloud Nine", "collection": "souffle", "file": "/placeholders/souffle-airy.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-arm-knit.webp" },
-    { "id": "p18", "standsInFor": "Honeycomb", "collection": "souffle", "file": "/placeholders/souffle-butter.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-yellow.webp" },
-    { "id": "p19", "standsInFor": "Apricot Meringue", "collection": "souffle", "file": "/placeholders/souffle-peach.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-peach.webp" },
-    { "id": "p20", "standsInFor": "Lemon Curd", "collection": "souffle", "file": "/placeholders/souffle-butter.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-mousse-yellow.webp" },
-    { "id": "p21", "standsInFor": "Sugar Feather", "collection": "souffle", "file": "/placeholders/souffle-airy.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-arm-knit.webp" },
-    { "id": "p22", "standsInFor": "Midnight Velvet", "collection": "plush-luxe", "file": "/placeholders/plush-midnight.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" },
-    { "id": "p23", "standsInFor": "Plum Noir", "collection": "plush-luxe", "file": "/placeholders/plush-plum.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-blankie.webp" },
-    { "id": "p24", "standsInFor": "Brass Thread", "collection": "plush-luxe", "file": "/placeholders/plush-brass.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-velvet-green.webp" },
-    { "id": "p25", "standsInFor": "Deep Slate", "collection": "plush-luxe", "file": "/placeholders/plush-plum.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-blankie.webp" },
-    { "id": "p26", "standsInFor": "Velvet Night", "collection": "plush-luxe", "file": "/placeholders/plush-midnight.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" },
-    { "id": "p27", "standsInFor": "Amethyst Cloud", "collection": "plush-luxe", "file": "/placeholders/plush-brass.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-velvet-green.webp" },
-    { "id": "p28", "standsInFor": "Royal Chenille", "collection": "plush-luxe", "file": "/placeholders/plush-midnight.webp", "sourceUrl": "https://kaysonindia.in/cdn/shop/files/kayson-yarn-plush.webp" }
-  ]
+    {
+      "id": "p00",
+      "standsInFor": "Desire Knitting Yarn (60 Shades)",
+      "collection": "desire",
+      "file": "/placeholders/desire-dsr067.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR067_-_Medium_bafd3e00-073e-430a-9444-7190d7f89bc2.jpg?v=1789457127"
+    },
+    {
+      "id": "p01",
+      "standsInFor": "Velvet Ember",
+      "collection": "desire",
+      "file": "/placeholders/desire-dsr064.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR064_-_Medium_7c284e96-c312-46e5-85f1-1ef84ce88bbb.jpg?v=1786966780"
+    },
+    {
+      "id": "p02",
+      "standsInFor": "Rouge Silk",
+      "collection": "desire",
+      "file": "/placeholders/desire-dsr065.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR065_-_Medium_67710c6e-3851-4108-a4d0-f513b5429b54.jpg?v=1786966796"
+    },
+    {
+      "id": "p03",
+      "standsInFor": "Wine Cellar",
+      "collection": "desire",
+      "file": "/placeholders/desire-dsr039.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR039.jpg?v=1753603686"
+    },
+    {
+      "id": "p04",
+      "standsInFor": "Petal & Thorn",
+      "collection": "desire",
+      "file": "/placeholders/desire-dsr036.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR036.jpg?v=1753603685"
+    },
+    {
+      "id": "p05",
+      "standsInFor": "After Hours",
+      "collection": "desire",
+      "file": "/placeholders/desire-dsr009.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR009.jpg?v=1753603684"
+    },
+    {
+      "id": "p06",
+      "standsInFor": "Bordeaux",
+      "collection": "desire",
+      "file": "/placeholders/desire-dsr041.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR041.jpg?v=1753603686"
+    },
+    {
+      "id": "p07",
+      "standsInFor": "First Kiss",
+      "collection": "desire",
+      "file": "/placeholders/desire-dsr037.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR037.jpg?v=1753603685"
+    },
+    {
+      "id": "m00",
+      "standsInFor": "Milka Soft Yarn (30 Shades)",
+      "collection": "milka",
+      "file": "/placeholders/milka-mla005.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA005_-_Medium_f3f24071-0bb9-460c-b8e5-522b73ec3eae.jpg?v=1789457649"
+    },
+    {
+      "id": "p08",
+      "standsInFor": "Milk Tea",
+      "collection": "milka",
+      "file": "/placeholders/milka-mla038.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA038_-_Medium_16fdbb6c-d7a9-4ecd-aade-43384f09b4bb.jpg?v=1791964839"
+    },
+    {
+      "id": "p09",
+      "standsInFor": "Oat Latte",
+      "collection": "milka",
+      "file": "/placeholders/milka-mla008.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA008.jpg?v=1786166674"
+    },
+    {
+      "id": "p10",
+      "standsInFor": "Brown Sugar",
+      "collection": "milka",
+      "file": "/placeholders/milka-mla034.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA034_-_Medium_c87e7825-5c6a-418b-bd36-35e86aeb6477.jpg?v=1791964827"
+    },
+    {
+      "id": "p11",
+      "standsInFor": "Cardamom Cream",
+      "collection": "milka",
+      "file": "/placeholders/milka-mla016.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA016.jpg?v=1785390651"
+    },
+    {
+      "id": "p12",
+      "standsInFor": "Vanilla Chai",
+      "collection": "milka",
+      "file": "/placeholders/milka-mla006.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA006.jpg?v=1785390634"
+    },
+    {
+      "id": "p13",
+      "standsInFor": "Morning Ritual",
+      "collection": "milka",
+      "file": "/placeholders/milka-mla029.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA029_-_Medium_f2c3175e-0c16-4c6d-80a1-6d9d8fbc4bc5.jpg?v=1791964780"
+    },
+    {
+      "id": "p14",
+      "standsInFor": "Toffee Cloud",
+      "collection": "milka",
+      "file": "/placeholders/milka-mla015.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA015_-_Medium_e26fd25b-454f-4439-9341-b1ca219791aa.jpg?v=1791964745"
+    },
+    {
+      "id": "s00",
+      "standsInFor": "Souffle Lowpill Yarn (18 Shades)",
+      "collection": "souffle",
+      "file": "/placeholders/souffle-sou009.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU009.jpg?v=1785819975"
+    },
+    {
+      "id": "p15",
+      "standsInFor": "Butter Puff",
+      "collection": "souffle",
+      "file": "/placeholders/souffle-sou010.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU010_-_Medium_c4fbb9a8-50f4-428f-b14f-b20e7786278a.jpg?v=1789806403"
+    },
+    {
+      "id": "p16",
+      "standsInFor": "Peach Whisper",
+      "collection": "souffle",
+      "file": "/placeholders/souffle-sou014.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU014.jpg?v=1785819989"
+    },
+    {
+      "id": "p17",
+      "standsInFor": "Apricot Air",
+      "collection": "souffle",
+      "file": "/placeholders/souffle-sou007.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU007.jpg?v=1785820007"
+    },
+    {
+      "id": "p18",
+      "standsInFor": "Meringue",
+      "collection": "souffle",
+      "file": "/placeholders/souffle-sou015.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU015.jpg?v=1785820038"
+    },
+    {
+      "id": "p19",
+      "standsInFor": "Honeycomb",
+      "collection": "souffle",
+      "file": "/placeholders/souffle-sou005.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU005.jpg?v=1787646039"
+    },
+    {
+      "id": "p20",
+      "standsInFor": "Souffle Classic",
+      "collection": "souffle",
+      "file": "/placeholders/souffle-sou021.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU021.jpg?v=1785820070"
+    },
+    {
+      "id": "p21",
+      "standsInFor": "Cloud Nine",
+      "collection": "souffle",
+      "file": "/placeholders/souffle-sou002.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU002.jpg?v=1787645982"
+    },
+    {
+      "id": "x00",
+      "standsInFor": "Plush Luxe Chenille (20 Shades)",
+      "collection": "plush-luxe",
+      "file": "/placeholders/plush-plx003.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-03.jpg?v=1775818957"
+    },
+    {
+      "id": "p22",
+      "standsInFor": "Midnight Velvet",
+      "collection": "plush-luxe",
+      "file": "/placeholders/plush-plx002.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-02.jpg?v=1775818957"
+    },
+    {
+      "id": "p23",
+      "standsInFor": "Plum Noir",
+      "collection": "plush-luxe",
+      "file": "/placeholders/plush-plx005.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-05.jpg?v=1775818957"
+    },
+    {
+      "id": "p24",
+      "standsInFor": "Brass Thread",
+      "collection": "plush-luxe",
+      "file": "/placeholders/plush-plx001.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-01.jpg?v=1775818957"
+    },
+    {
+      "id": "p25",
+      "standsInFor": "Velvet Room",
+      "collection": "plush-luxe",
+      "file": "/placeholders/plush-plx007.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-07.jpg?v=1775818957"
+    },
+    {
+      "id": "p26",
+      "standsInFor": "Starless",
+      "collection": "plush-luxe",
+      "file": "/placeholders/plush-plx010.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-10.jpg?v=1775818957"
+    },
+    {
+      "id": "p27",
+      "standsInFor": "Royal Ink",
+      "collection": "plush-luxe",
+      "file": "/placeholders/plush-plx012.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-12.jpg?v=1775818957"
+    },
+    {
+      "id": "p28",
+      "standsInFor": "After Dark",
+      "collection": "plush-luxe",
+      "file": "/placeholders/plush-plx013.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-13.jpg?v=1775818957"
+    }
+  ],
+  "shades": {
+    "DSR007": {
+      "file": "/placeholders/desire-dsr007.webp",
+      "hex": "#C7C8B9",
+      "title": "DSR007 - White",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR007.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr007.webp"
+    },
+    "DSR004": {
+      "file": "/placeholders/desire-dsr004.webp",
+      "hex": "#C5BE95",
+      "title": "DSR004 - Cream",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR004.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr004.webp"
+    },
+    "DSR006": {
+      "file": "/placeholders/desire-dsr006.webp",
+      "hex": "#9E0212",
+      "title": "DSR006 - Bright Red",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR006.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr006.webp"
+    },
+    "DSR012": {
+      "file": "/placeholders/desire-dsr012.webp",
+      "hex": "#ECAF02",
+      "title": "DSR012 - Yellow Pop",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR012.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr012.webp"
+    },
+    "DSR010": {
+      "file": "/placeholders/desire-dsr010.webp",
+      "hex": "#E3ABAA",
+      "title": "DSR010 - Pinky Peach",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR010.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr010.webp"
+    },
+    "DSR003": {
+      "file": "/placeholders/desire-dsr003.webp",
+      "hex": "#0D0C0C",
+      "title": "DSR003 - Jet Black",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR003.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr003.webp"
+    },
+    "DSR039": {
+      "file": "/placeholders/desire-dsr039.webp",
+      "hex": "#7B1826",
+      "title": "DSR039 - Milano Red",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR039.jpg?v=1753603686",
+      "swatch": "/placeholders/swatch-desire-dsr039.webp"
+    },
+    "DSR001": {
+      "file": "/placeholders/desire-dsr001.webp",
+      "hex": "#B4A8C1",
+      "title": "DSR001 - Lilac",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR001.jpg?v=1753603683",
+      "swatch": "/placeholders/swatch-desire-dsr001.webp"
+    },
+    "DSR019": {
+      "file": "/placeholders/desire-dsr019.webp",
+      "hex": "#525E1A",
+      "title": "DSR019 - Dark Olive",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR19.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr019.webp"
+    },
+    "DSR045": {
+      "file": "/placeholders/desire-dsr045.webp",
+      "hex": "#34221A",
+      "title": "DSR045 - Chocolate",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR045.jpg?v=1753603686",
+      "swatch": "/placeholders/swatch-desire-dsr045.webp"
+    },
+    "DSR002": {
+      "file": "/placeholders/desire-dsr002.webp",
+      "hex": "#BEB38B",
+      "title": "DSR002 - Beige",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR002.jpg?v=1753603683",
+      "swatch": "/placeholders/swatch-desire-dsr002.webp"
+    },
+    "DSR005": {
+      "file": "/placeholders/desire-dsr005.webp",
+      "hex": "#6DC3B7",
+      "title": "DSR005 - Aqua",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR005.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr005.webp"
+    },
+    "DSR008": {
+      "file": "/placeholders/desire-dsr008.webp",
+      "hex": "#9FC5CD",
+      "title": "DSR008 - Sky Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR008.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr008.webp"
+    },
+    "DSR009": {
+      "file": "/placeholders/desire-dsr009.webp",
+      "hex": "#381957",
+      "title": "DSR009 - Witch Purple",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR009.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr009.webp"
+    },
+    "DSR011": {
+      "file": "/placeholders/desire-dsr011.webp",
+      "hex": "#6D7771",
+      "title": "DSR011 - Melange Grey",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR011.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr011.webp"
+    },
+    "DSR013": {
+      "file": "/placeholders/desire-dsr013.webp",
+      "hex": "#F3ECA0",
+      "title": "DSR013 - Corn Field",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR013.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr013.webp"
+    },
+    "DSR014": {
+      "file": "/placeholders/desire-dsr014.webp",
+      "hex": "#404340",
+      "title": "DSR014 - Charcoal",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR014s.jpg?v=1753603686",
+      "swatch": "/placeholders/swatch-desire-dsr014.webp"
+    },
+    "DSR015": {
+      "file": "/placeholders/desire-dsr015.webp",
+      "hex": "#044222",
+      "title": "DSR015 - Rain Forest",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR015.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr015.webp"
+    },
+    "DSR017": {
+      "file": "/placeholders/desire-dsr017.webp",
+      "hex": "#DD7D60",
+      "title": "DSR017 - Light Coral",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR017.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr017.webp"
+    },
+    "DSR018": {
+      "file": "/placeholders/desire-dsr018.webp",
+      "hex": "#9DA330",
+      "title": "DSR018 - Celery",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR018.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr018.webp"
+    },
+    "DSR021": {
+      "file": "/placeholders/desire-dsr021.webp",
+      "hex": "#B79068",
+      "title": "DSR021 - Dark Beige",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR021.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr021.webp"
+    },
+    "DSR022": {
+      "file": "/placeholders/desire-dsr022.webp",
+      "hex": "#937962",
+      "title": "DSR022 - Wood Brown",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR022.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr022.webp"
+    },
+    "DSR023": {
+      "file": "/placeholders/desire-dsr023.webp",
+      "hex": "#7B5E59",
+      "title": "DSR023 - Cappucino",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR023.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr023.webp"
+    },
+    "DSR024": {
+      "file": "/placeholders/desire-dsr024.webp",
+      "hex": "#A7AF0C",
+      "title": "DSR024 - Sulphur Spring",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR024.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr024.webp"
+    },
+    "DSR025": {
+      "file": "/placeholders/desire-dsr025.webp",
+      "hex": "#517837",
+      "title": "DSR025 - Pear Green",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR025.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr025.webp"
+    },
+    "DSR028": {
+      "file": "/placeholders/desire-dsr028.webp",
+      "hex": "#02818F",
+      "title": "DSR028 - Tiffany Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR028.jpg?v=1753603684",
+      "swatch": "/placeholders/swatch-desire-dsr028.webp"
+    },
+    "DSR029": {
+      "file": "/placeholders/desire-dsr029.webp",
+      "hex": "#656890",
+      "title": "DSR029 purple glaze",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR029.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr029.webp"
+    },
+    "DSR030": {
+      "file": "/placeholders/desire-dsr030.webp",
+      "hex": "#D1AF80",
+      "title": "DSR030 - Wheat",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR030.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr030.webp"
+    },
+    "DSR031": {
+      "file": "/placeholders/desire-dsr031.webp",
+      "hex": "#C74637",
+      "title": "DSR031 - Rust",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR031.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr031.webp"
+    },
+    "DSR032": {
+      "file": "/placeholders/desire-dsr032.webp",
+      "hex": "#35679C",
+      "title": "DSR032 - Azure Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR032.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr032.webp"
+    },
+    "DSR033": {
+      "file": "/placeholders/desire-dsr033.webp",
+      "hex": "#0A425C",
+      "title": "DSR033 - Turkish Tile",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR033.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr033.webp"
+    },
+    "DSR035": {
+      "file": "/placeholders/desire-dsr035.webp",
+      "hex": "#FB601B",
+      "title": "DSR035 - Neon Orange",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR35.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr035.webp"
+    },
+    "DSR036": {
+      "file": "/placeholders/desire-dsr036.webp",
+      "hex": "#DC045D",
+      "title": "DSR036 - Poppy Fuchsia",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR036.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr036.webp"
+    },
+    "DSR037": {
+      "file": "/placeholders/desire-dsr037.webp",
+      "hex": "#EA6B83",
+      "title": "DSR037 - Flamingo",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR037.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr037.webp"
+    },
+    "DSR038": {
+      "file": "/placeholders/desire-dsr038.webp",
+      "hex": "#E4947D",
+      "title": "DSR038 - Peach Blush",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR038.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr038.webp"
+    },
+    "DSR040": {
+      "file": "/placeholders/desire-dsr040.webp",
+      "hex": "#1E2441",
+      "title": "DSR040 - Uniform Navy",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR040.jpg?v=1753603686",
+      "swatch": "/placeholders/swatch-desire-dsr040.webp"
+    },
+    "DSR041": {
+      "file": "/placeholders/desire-dsr041.webp",
+      "hex": "#860B2F",
+      "title": "DSR041 - Rouge",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR041.jpg?v=1753603686",
+      "swatch": "/placeholders/swatch-desire-dsr041.webp"
+    },
+    "DSR042": {
+      "file": "/placeholders/desire-dsr042.webp",
+      "hex": "#E6BC42",
+      "title": "DSR042 - Dandelion",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR042.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr042.webp"
+    },
+    "DSR043": {
+      "file": "/placeholders/desire-dsr043.webp",
+      "hex": "#143E2D",
+      "title": "DSR043 - Zucchini",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR043.jpg?v=1753603686",
+      "swatch": "/placeholders/swatch-desire-dsr043.webp"
+    },
+    "DSR044": {
+      "file": "/placeholders/desire-dsr044.webp",
+      "hex": "#E4DDCE",
+      "title": "DSR044 - Rice Cake",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR044.jpg?v=1753603685",
+      "swatch": "/placeholders/swatch-desire-dsr044.webp"
+    },
+    "DSR046": {
+      "file": "/placeholders/desire-dsr046.webp",
+      "hex": "#E7DDCA",
+      "title": "DSR046 - Cream Wave",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR046.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr046.webp"
+    },
+    "DSR047": {
+      "file": "/placeholders/desire-dsr047.webp",
+      "hex": "#A29A53",
+      "title": "DSR047 - Green ochre",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR047.jpg?v=1761380223",
+      "swatch": "/placeholders/swatch-desire-dsr047.webp"
+    },
+    "DSR048": {
+      "file": "/placeholders/desire-dsr048.webp",
+      "hex": "#ACA684",
+      "title": "DSR048 - Green Grey Mist",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR048.jpg?v=1761380223",
+      "swatch": "/placeholders/swatch-desire-dsr048.webp"
+    },
+    "DSR049": {
+      "file": "/placeholders/desire-dsr049.webp",
+      "hex": "#978C90",
+      "title": "DSR049 - Mauve Jazz",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR049.jpg?v=1761380223",
+      "swatch": "/placeholders/swatch-desire-dsr049.webp"
+    },
+    "DSR050": {
+      "file": "/placeholders/desire-dsr050.webp",
+      "hex": "#C0C2BF",
+      "title": "DSR050 - Glacier Grey",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR050.jpg?v=1761380223",
+      "swatch": "/placeholders/swatch-desire-dsr050.webp"
+    },
+    "DSR051": {
+      "file": "/placeholders/desire-dsr051.webp",
+      "hex": "#FBE998",
+      "title": "DSR051 - Light Yellow",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR051.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr051.webp"
+    },
+    "DSR052": {
+      "file": "/placeholders/desire-dsr052.webp",
+      "hex": "#C48630",
+      "title": "DSR052 - Peanut",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR052.jpg?v=1761378975",
+      "swatch": "/placeholders/swatch-desire-dsr052.webp"
+    },
+    "DSR053": {
+      "file": "/placeholders/desire-dsr053.webp",
+      "hex": "#CC5F93",
+      "title": "DSR053 - Velvet Maroon",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR053.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr053.webp"
+    },
+    "DSR054": {
+      "file": "/placeholders/desire-dsr054.webp",
+      "hex": "#C198BA",
+      "title": "DSR054 - Purple Grey",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR054.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr054.webp"
+    },
+    "DSR055": {
+      "file": "/placeholders/desire-dsr055.webp",
+      "hex": "#D498DA",
+      "title": "DSR055 - Purple Jam",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR055.jpg?v=1761378975",
+      "swatch": "/placeholders/swatch-desire-dsr055.webp"
+    },
+    "DSR056": {
+      "file": "/placeholders/desire-dsr056.webp",
+      "hex": "#02B3D9",
+      "title": "DSR056 - Teal Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR056.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr056.webp"
+    },
+    "DSR057": {
+      "file": "/placeholders/desire-dsr057.webp",
+      "hex": "#02939B",
+      "title": "DSR057 - Deep Sea Green",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR057.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr057.webp"
+    },
+    "DSR058": {
+      "file": "/placeholders/desire-dsr058.webp",
+      "hex": "#33355F",
+      "title": "DSR058 - Navy Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR058.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr058.webp"
+    },
+    "DSR059": {
+      "file": "/placeholders/desire-dsr059.webp",
+      "hex": "#1C923F",
+      "title": "DSR059 - Parrot Green",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR059.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr059.webp"
+    },
+    "DSR060": {
+      "file": "/placeholders/desire-dsr060.webp",
+      "hex": "#024BAB",
+      "title": "DSR060 - Midnight Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR060.jpg?v=1761378976",
+      "swatch": "/placeholders/swatch-desire-dsr060.webp"
+    },
+    "DSR063": {
+      "file": "/placeholders/desire-dsr063.webp",
+      "hex": "#F4562A",
+      "title": "DSR063 - Sunset Orange",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR063_-_Medium_5d1cd0ed-61a7-4022-94fc-0b28d5959aa6.jpg?v=1789457114",
+      "swatch": "/placeholders/swatch-desire-dsr063.webp"
+    },
+    "DSR064": {
+      "file": "/placeholders/desire-dsr064.webp",
+      "hex": "#910922",
+      "title": "DSR064 - Crimson Velvet",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR064_-_Medium_7c284e96-c312-46e5-85f1-1ef84ce88bbb.jpg?v=1786966780",
+      "swatch": "/placeholders/swatch-desire-dsr064.webp"
+    },
+    "DSR065": {
+      "file": "/placeholders/desire-dsr065.webp",
+      "hex": "#920250",
+      "title": "DSR065 - Royal Magenta",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR065_-_Medium_67710c6e-3851-4108-a4d0-f513b5429b54.jpg?v=1786966796",
+      "swatch": "/placeholders/swatch-desire-dsr065.webp"
+    },
+    "DSR066": {
+      "file": "/placeholders/desire-dsr066.webp",
+      "hex": "#4B9192",
+      "title": "DSR066 - Aqua Mist",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR066_-_Medium_b101a719-d232-4d91-acd2-3fa1bc52d7ea.jpg?v=1786966848",
+      "swatch": "/placeholders/swatch-desire-dsr066.webp"
+    },
+    "DSR067": {
+      "file": "/placeholders/desire-dsr067.webp",
+      "hex": "#BC436A",
+      "title": "DSR067 - Orchid Bloom",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR067_-_Medium_bafd3e00-073e-430a-9444-7190d7f89bc2.jpg?v=1789457127",
+      "swatch": "/placeholders/swatch-desire-dsr067.webp"
+    },
+    "MLA001": {
+      "file": "/placeholders/milka-mla001.webp",
+      "hex": "#181818",
+      "title": "MLA001 - Jet Black",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA001.jpg?v=1785390619",
+      "swatch": "/placeholders/swatch-milka-mla001.webp"
+    },
+    "MLA002": {
+      "file": "/placeholders/milka-mla002.webp",
+      "hex": "#647077",
+      "title": "MLA002 - Grey",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA002_-_Medium_50eef1ad-080c-490b-b594-608dd11a818e.jpg?v=1791964720",
+      "swatch": "/placeholders/swatch-milka-mla002.webp"
+    },
+    "MLA005": {
+      "file": "/placeholders/milka-mla005.webp",
+      "hex": "#7E7260",
+      "title": "MLA005 - Shiitake Mushroom",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA005_-_Medium_f3f24071-0bb9-460c-b8e5-522b73ec3eae.jpg?v=1789457649",
+      "swatch": "/placeholders/swatch-milka-mla005.webp"
+    },
+    "MLA006": {
+      "file": "/placeholders/milka-mla006.webp",
+      "hex": "#EDDDA9",
+      "title": "MLA006 - Coconut Cream",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA006.jpg?v=1785390634",
+      "swatch": "/placeholders/swatch-milka-mla006.webp"
+    },
+    "MLA008": {
+      "file": "/placeholders/milka-mla008.webp",
+      "hex": "#E6CDAA",
+      "title": "MLA008 - Vanilla Cream",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA008.jpg?v=1786166674",
+      "swatch": "/placeholders/swatch-milka-mla008.webp"
+    },
+    "MLA010": {
+      "file": "/placeholders/milka-mla010.webp",
+      "hex": "#630737",
+      "title": "MLA010 - Royal Plum",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA010.jpg?v=1786166692",
+      "swatch": "/placeholders/swatch-milka-mla010.webp"
+    },
+    "MLA011": {
+      "file": "/placeholders/milka-mla011.webp",
+      "hex": "#D10D29",
+      "title": "MLA011 - Sterling Red",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA011.jpg?v=1785819688",
+      "swatch": "/placeholders/swatch-milka-mla011.webp"
+    },
+    "MLA012": {
+      "file": "/placeholders/milka-mla012.webp",
+      "hex": "#6B2532",
+      "title": "MLA012 - Crimson",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA012_-_Medium_602cf92b-4678-4dc9-b293-02d57c82fe40.jpg?v=1791964733",
+      "swatch": "/placeholders/swatch-milka-mla012.webp"
+    },
+    "MLA013": {
+      "file": "/placeholders/milka-mla013.webp",
+      "hex": "#560B13",
+      "title": "MLA013 - Dark Brick",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA013.jpg?v=1786166708",
+      "swatch": "/placeholders/swatch-milka-mla013.webp"
+    },
+    "MLA014": {
+      "file": "/placeholders/milka-mla014.webp",
+      "hex": "#F1E23C",
+      "title": "MLA014 - Lemon",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA014.jpg?v=1785819709",
+      "swatch": "/placeholders/swatch-milka-mla014.webp"
+    },
+    "MLA015": {
+      "file": "/placeholders/milka-mla015.webp",
+      "hex": "#B2911E",
+      "title": "MLA015 - Mustard",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA015_-_Medium_e26fd25b-454f-4439-9341-b1ca219791aa.jpg?v=1791964745",
+      "swatch": "/placeholders/swatch-milka-mla015.webp"
+    },
+    "MLA016": {
+      "file": "/placeholders/milka-mla016.webp",
+      "hex": "#9BD5BA",
+      "title": "MLA016 - Bright Spring Rain",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA016.jpg?v=1785390651",
+      "swatch": "/placeholders/swatch-milka-mla016.webp"
+    },
+    "MLA018": {
+      "file": "/placeholders/milka-mla018.webp",
+      "hex": "#048639",
+      "title": "MLA018 - Parrot green",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA018_-_Medium_8169faa9-0e00-46a6-af12-71c4a027d6d2.jpg?v=1789457661",
+      "swatch": "/placeholders/swatch-milka-mla018.webp"
+    },
+    "MLA021": {
+      "file": "/placeholders/milka-mla021.webp",
+      "hex": "#51B1BB",
+      "title": "MLA021 - Blue Atoll",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA021.jpg?v=1785819727",
+      "swatch": "/placeholders/swatch-milka-mla021.webp"
+    },
+    "MLA022": {
+      "file": "/placeholders/milka-mla022.webp",
+      "hex": "#7FAACB",
+      "title": "MLA022 - Little Boy Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA022_-_Medium_c6ab9e37-b194-4dc3-9434-d02d45e5050f.jpg?v=1789457692",
+      "swatch": "/placeholders/swatch-milka-mla022.webp"
+    },
+    "MLA023": {
+      "file": "/placeholders/milka-mla023.webp",
+      "hex": "#FDB1B0",
+      "title": "MLA023 - Pink Icing",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA023.jpg?v=1785390665",
+      "swatch": "/placeholders/swatch-milka-mla023.webp"
+    },
+    "MLA024": {
+      "file": "/placeholders/milka-mla024.webp",
+      "hex": "#F78E9C",
+      "title": "MLA024 - Dusky Pink",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA024.jpg?v=1785819741",
+      "swatch": "/placeholders/swatch-milka-mla024.webp"
+    },
+    "MLA025": {
+      "file": "/placeholders/milka-mla025.webp",
+      "hex": "#D23E53",
+      "title": "MLA025 - Geranium Pink",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA025.jpg?v=1785819757",
+      "swatch": "/placeholders/swatch-milka-mla025.webp"
+    },
+    "MLA026": {
+      "file": "/placeholders/milka-mla026.webp",
+      "hex": "#F9C507",
+      "title": "MLA026 - Marigold",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA026_-_Medium_a7f00828-eb98-4c95-9edd-44325002633b.jpg?v=1791964759",
+      "swatch": "/placeholders/swatch-milka-mla026.webp"
+    },
+    "MLA027": {
+      "file": "/placeholders/milka-mla027.webp",
+      "hex": "#C9B7CE",
+      "title": "MLA027 - Purple",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA027_-_Medium_df1a14ec-cdfd-40ab-bb9a-5c0186d7b892.jpg?v=1791964789",
+      "swatch": "/placeholders/swatch-milka-mla027.webp"
+    },
+    "MLA029": {
+      "file": "/placeholders/milka-mla029.webp",
+      "hex": "#EADAB8",
+      "title": "MLA029 - Desert Sand",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA029_-_Medium_f2c3175e-0c16-4c6d-80a1-6d9d8fbc4bc5.jpg?v=1791964780",
+      "swatch": "/placeholders/swatch-milka-mla029.webp"
+    },
+    "MLA030": {
+      "file": "/placeholders/milka-mla030.webp",
+      "hex": "#034229",
+      "title": "MLA030 - Bottle Green",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA030_-_Medium_ead45d4b-adeb-4a1e-b595-ff90be5c715c.jpg?v=1791964803",
+      "swatch": "/placeholders/swatch-milka-mla030.webp"
+    },
+    "MLA033": {
+      "file": "/placeholders/milka-mla033.webp",
+      "hex": "#8D8B29",
+      "title": "MLA033 - Lemon Ginger",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA033_-_Medium_bb055431-34d1-4bf8-95eb-c2e701195c61.jpg?v=1791964813",
+      "swatch": "/placeholders/swatch-milka-mla033.webp"
+    },
+    "MLA034": {
+      "file": "/placeholders/milka-mla034.webp",
+      "hex": "#36231D",
+      "title": "MLA034 - Dark Chocolate",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA034_-_Medium_c87e7825-5c6a-418b-bd36-35e86aeb6477.jpg?v=1791964827",
+      "swatch": "/placeholders/swatch-milka-mla034.webp"
+    },
+    "MLA038": {
+      "file": "/placeholders/milka-mla038.webp",
+      "hex": "#9A886E",
+      "title": "MLA038 - Wood Brown",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA038_-_Medium_16fdbb6c-d7a9-4ecd-aade-43384f09b4bb.jpg?v=1791964839",
+      "swatch": "/placeholders/swatch-milka-mla038.webp"
+    },
+    "MLA040": {
+      "file": "/placeholders/milka-mla040.webp",
+      "hex": "#5582B7",
+      "title": "MLA040 - Uniform Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA040_-_Medium_fe4bfcad-95f9-4cf6-931f-7306c89302b8.jpg?v=1791964901",
+      "swatch": "/placeholders/swatch-milka-mla040.webp"
+    },
+    "MLA042": {
+      "file": "/placeholders/milka-mla042.webp",
+      "hex": "#EDAB9C",
+      "title": "MLA042 - Creamy peach",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA042_-_Medium_459cd78c-d991-4f5b-b62e-2bd8ddd2619e.jpg?v=1791964916",
+      "swatch": "/placeholders/swatch-milka-mla042.webp"
+    },
+    "MLA045": {
+      "file": "/placeholders/milka-mla045.webp",
+      "hex": "#1E2334",
+      "title": "MLA045 - Navy blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA045_-_Medium_65414662-a32e-4fe6-8058-090c0bd27a96.jpg?v=1791964930",
+      "swatch": "/placeholders/swatch-milka-mla045.webp"
+    },
+    "MLA058": {
+      "file": "/placeholders/milka-mla058.webp",
+      "hex": "#0B3D31",
+      "title": "MLA058 - Forest Green",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA058_-_Medium_932c4226-6501-4c41-a790-5706f877f517.jpg?v=1791964943",
+      "swatch": "/placeholders/swatch-milka-mla058.webp"
+    },
+    "MLA060": {
+      "file": "/placeholders/milka-mla060.webp",
+      "hex": "#82CB74",
+      "title": "MLA060 - Kelly Green",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/MLA060_-_Medium_df8bf2cb-7953-4ef9-9666-26a27ecf4d42.jpg?v=1791964955",
+      "swatch": "/placeholders/swatch-milka-mla060.webp"
+    },
+    "SOU002": {
+      "file": "/placeholders/souffle-sou002.webp",
+      "hex": "#BBB9B1",
+      "title": "SOU002 Moonstone",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU002.jpg?v=1787645982",
+      "swatch": "/placeholders/swatch-souffle-sou002.webp"
+    },
+    "SOU003": {
+      "file": "/placeholders/souffle-sou003.webp",
+      "hex": "#99A39E",
+      "title": "SOU003 Sage Mist",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU003.jpg?v=1787645996",
+      "swatch": "/placeholders/swatch-souffle-sou003.webp"
+    },
+    "SOU005": {
+      "file": "/placeholders/souffle-sou005.webp",
+      "hex": "#785C43",
+      "title": "SOU005 Hazelnut",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU005.jpg?v=1787646039",
+      "swatch": "/placeholders/swatch-souffle-sou005.webp"
+    },
+    "SOU006": {
+      "file": "/placeholders/souffle-sou006.webp",
+      "hex": "#453123",
+      "title": "SOU006 Chocolate",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU006.jpg?v=1785391285",
+      "swatch": "/placeholders/swatch-souffle-sou006.webp"
+    },
+    "SOU007": {
+      "file": "/placeholders/souffle-sou007.webp",
+      "hex": "#AB4C26",
+      "title": "SOU007 - Harvest Pumpkin",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU007.jpg?v=1785820007",
+      "swatch": "/placeholders/swatch-souffle-sou007.webp"
+    },
+    "SOU008": {
+      "file": "/placeholders/souffle-sou008.webp",
+      "hex": "#A5172E",
+      "title": "SOU008 - Sterling Red",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU008.jpg?v=1785819960",
+      "swatch": "/placeholders/swatch-souffle-sou008.webp"
+    },
+    "SOU009": {
+      "file": "/placeholders/souffle-sou009.webp",
+      "hex": "#FBC110",
+      "title": "SOU009 - Golden Fusion",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU009.jpg?v=1785819975",
+      "swatch": "/placeholders/swatch-souffle-sou009.webp"
+    },
+    "SOU010": {
+      "file": "/placeholders/souffle-sou010.webp",
+      "hex": "#F0E257",
+      "title": "SOU010 - Lemon Zest",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU010_-_Medium_c4fbb9a8-50f4-428f-b14f-b20e7786278a.jpg?v=1789806403",
+      "swatch": "/placeholders/swatch-souffle-sou010.webp"
+    },
+    "SOU011": {
+      "file": "/placeholders/souffle-sou011.webp",
+      "hex": "#A386B2",
+      "title": "SOU011 Orchid Whisper",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU011.jpg?v=1787646057",
+      "swatch": "/placeholders/swatch-souffle-sou011.webp"
+    },
+    "SOU012": {
+      "file": "/placeholders/souffle-sou012.webp",
+      "hex": "#4B2A56",
+      "title": "SOU012 Royal Amethyst",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU012.jpg?v=1787646072",
+      "swatch": "/placeholders/swatch-souffle-sou012.webp"
+    },
+    "SOU013": {
+      "file": "/placeholders/souffle-sou013.webp",
+      "hex": "#6D0A45",
+      "title": "SOU013 - Magic Potion",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU013.jpg?v=1785820023",
+      "swatch": "/placeholders/swatch-souffle-sou013.webp"
+    },
+    "SOU014": {
+      "file": "/placeholders/souffle-sou014.webp",
+      "hex": "#FD96CC",
+      "title": "SOU014 -Princess Pink",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU014.jpg?v=1785819989",
+      "swatch": "/placeholders/swatch-souffle-sou014.webp"
+    },
+    "SOU015": {
+      "file": "/placeholders/souffle-sou015.webp",
+      "hex": "#ADCF9C",
+      "title": "SOU015 - Pistachio",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU015.jpg?v=1785820038",
+      "swatch": "/placeholders/swatch-souffle-sou015.webp"
+    },
+    "SOU016": {
+      "file": "/placeholders/souffle-sou016.webp",
+      "hex": "#545D2C",
+      "title": "SOU016 - Olive",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU016.jpg?v=1785820054",
+      "swatch": "/placeholders/swatch-souffle-sou016.webp"
+    },
+    "SOU017": {
+      "file": "/placeholders/souffle-sou017.webp",
+      "hex": "#086A3B",
+      "title": "SOU017 - Fern Green",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU017.jpg?v=1785391301",
+      "swatch": "/placeholders/swatch-souffle-sou017.webp"
+    },
+    "SOU019": {
+      "file": "/placeholders/souffle-sou019.webp",
+      "hex": "#0E385E",
+      "title": "SOU019 Cobalt Tide",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU019.jpg?v=1787646087",
+      "swatch": "/placeholders/swatch-souffle-sou019.webp"
+    },
+    "SOU020": {
+      "file": "/placeholders/souffle-sou020.webp",
+      "hex": "#171716",
+      "title": "SOU020 - Midnight Noir",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU020_-_Medium_67a02e8e-02b4-4b9f-90b3-2723a5037812.jpg?v=1789806416",
+      "swatch": "/placeholders/swatch-souffle-sou020.webp"
+    },
+    "SOU021": {
+      "file": "/placeholders/souffle-sou021.webp",
+      "hex": "#FA94C3",
+      "title": "SOU021 - Light Princess Pink",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/SOU021.jpg?v=1785820070",
+      "swatch": "/placeholders/swatch-souffle-sou021.webp"
+    },
+    "PLX001": {
+      "file": "/placeholders/plush-plx001.webp",
+      "hex": "#E8D699",
+      "title": "PLX001 Corn",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-01.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx001.webp"
+    },
+    "PLX002": {
+      "file": "/placeholders/plush-plx002.webp",
+      "hex": "#2D4E9E",
+      "title": "PLX002 Royal Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-02.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx002.webp"
+    },
+    "PLX003": {
+      "file": "/placeholders/plush-plx003.webp",
+      "hex": "#A079AC",
+      "title": "PLX003 Violet",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-03.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx003.webp"
+    },
+    "PLX004": {
+      "file": "/placeholders/plush-plx004.webp",
+      "hex": "#E9E8E5",
+      "title": "PLX004 Natural White",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-04.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx004.webp"
+    },
+    "PLX005": {
+      "file": "/placeholders/plush-plx005.webp",
+      "hex": "#DF8EE4",
+      "title": "PLX005 Bright Lilac",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-05.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx005.webp"
+    },
+    "PLX006": {
+      "file": "/placeholders/plush-plx006.webp",
+      "hex": "#F0B1D5",
+      "title": "PLX006 Princess Pink",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-06.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx006.webp"
+    },
+    "PLX007": {
+      "file": "/placeholders/plush-plx007.webp",
+      "hex": "#DA297C",
+      "title": "PLX007 Hot Pink",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-07.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx007.webp"
+    },
+    "PLX008": {
+      "file": "/placeholders/plush-plx008.webp",
+      "hex": "#88D1EE",
+      "title": "PLX008 Skyhigh",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-08.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx008.webp"
+    },
+    "PLX009": {
+      "file": "/placeholders/plush-plx009.webp",
+      "hex": "#BDBACF",
+      "title": "PLX009 Grey",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-09.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx009.webp"
+    },
+    "PLX010": {
+      "file": "/placeholders/plush-plx010.webp",
+      "hex": "#B2967B",
+      "title": "PLX010 Mongoose",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-10.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx010.webp"
+    },
+    "PLX011": {
+      "file": "/placeholders/plush-plx011.webp",
+      "hex": "#DECCB5",
+      "title": "PLX011 Light Beige",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-11.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx011.webp"
+    },
+    "PLX012": {
+      "file": "/placeholders/plush-plx012.webp",
+      "hex": "#06A16E",
+      "title": "PLX012 Shamrock Green",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-12.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx012.webp"
+    },
+    "PLX013": {
+      "file": "/placeholders/plush-plx013.webp",
+      "hex": "#F1B4A5",
+      "title": "PLX013 Dark Salmon",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-13.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx013.webp"
+    },
+    "PLX014": {
+      "file": "/placeholders/plush-plx014.webp",
+      "hex": "#E0DCD3",
+      "title": "PLX014 Crème White",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-14.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx014.webp"
+    },
+    "PLX015": {
+      "file": "/placeholders/plush-plx015.webp",
+      "hex": "#E7E197",
+      "title": "PLX015 Lemon",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-15.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx015.webp"
+    },
+    "PLX016": {
+      "file": "/placeholders/plush-plx016.webp",
+      "hex": "#C0C9EF",
+      "title": "PLX016 Baby Blue",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-16.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx016.webp"
+    },
+    "PLX017": {
+      "file": "/placeholders/plush-plx017.webp",
+      "hex": "#F2D0D6",
+      "title": "PLX017 Salmon",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-17.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx017.webp"
+    },
+    "PLX018": {
+      "file": "/placeholders/plush-plx018.webp",
+      "hex": "#F2D8EF",
+      "title": "PLX018 Baby Pink",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-18.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx018.webp"
+    },
+    "PLX019": {
+      "file": "/placeholders/plush-plx019.webp",
+      "hex": "#EDCCC6",
+      "title": "PLX019 Pearl Bush",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-19.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx019.webp"
+    },
+    "PLX020": {
+      "file": "/placeholders/plush-plx020.webp",
+      "hex": "#EC7D70",
+      "title": "PLX020 Dark Coral",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-20.jpg?v=1775818957",
+      "swatch": "/placeholders/swatch-plush-plx020.webp"
+    }
+  }
 }

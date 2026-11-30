@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Check, ShoppingBag, Trash2, Truck } from "lucide-react";
-import { cartEmptyPlaceholder, productPlaceholders } from "@/lib/commerce/placeholder";
+import { Check, ShoppingBag, Trash2, Truck, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { getPlaceholderCollectionImage, getPlaceholderEmptyImage } from "@/lib/commerce/placeholders";
 import { getProductById } from "@/lib/commerce/provider";
 import { formatINR } from "@/lib/commerce/format";
 import { FREE_SHIPPING_THRESHOLD } from "@/lib/commerce/data";
@@ -12,6 +13,21 @@ import { useUIStore } from "@/lib/store/ui";
 import { Drawer } from "@/components/ui/drawer";
 import { ButtonLink } from "@/components/ui/button-link";
 import { QuantityStepper } from "@/components/commerce/quantity-stepper";
+
+function ShadeChip({ hex, code, name }: { hex: string; code?: string; name: string }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-line/60 bg-oat/40 px-2 py-0.5">
+      <span
+        className="h-3 w-3 shrink-0 rounded-full ring-1 ring-inset ring-black/10"
+        style={{ backgroundColor: hex }}
+        aria-hidden
+      />
+      <span className="text-[10px] font-semibold tabular-nums text-ink">
+        {code ?? name}
+      </span>
+    </span>
+  );
+}
 
 export function CartDrawer() {
   const overlay = useUIStore((state) => state.overlay);
@@ -50,7 +66,12 @@ export function CartDrawer() {
                 aria-valuemax={100}
                 aria-valuenow={progress}
               >
-                <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{ width: `${progress}%` }} />
+                <motion.div
+                  className="h-full rounded-full bg-brass"
+                  initial={{ width: 0 }}
+                  animate={{ width: `${progress}%` }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                />
               </div>
             </div>
             <div className="flex items-center justify-between text-sm">
@@ -72,12 +93,13 @@ export function CartDrawer() {
     >
       {lines.length === 0 ? (
         <div className="flex h-full flex-col items-center justify-center px-6 py-16 text-center">
-          <div className="relative h-32 w-32 opacity-80 rounded-full overflow-hidden border border-line bg-paper">
+          <div className="relative h-32 w-32 overflow-hidden rounded-full border border-line bg-[#FCF9F4] shadow-sm">
             <Image
-              src={cartEmptyPlaceholder}
-              alt=""
+              src={getPlaceholderEmptyImage()}
+              alt="Soft cropped crochet yarn skein"
               fill
-              className="object-cover"
+              sizes="128px"
+              className="object-contain p-2.5"
               loading="lazy"
             />
           </div>
@@ -92,55 +114,78 @@ export function CartDrawer() {
         </div>
       ) : (
         <ul className="divide-y divide-line px-5">
-          {lines.map((line) => {
-            const product = getProductById(line.productId);
-            if (!product) return null;
-            const colour = product.colours.find((item) => item.id === line.colourId) ?? product.colours[0];
-            return (
-              <li key={`${line.productId}-${line.colourId}`} className="flex gap-3 py-4">
-                <Link
-                  href={`/products/${product.slug}`}
-                  onClick={close}
-                  className="relative h-24 w-20 shrink-0 overflow-hidden rounded-md border border-line"
+          <AnimatePresence initial={false}>
+            {lines.map((line) => {
+              const product = getProductById(line.productId);
+              if (!product) return null;
+              const colour = product.colours.find((item) => item.id === line.colourId) ?? product.colours[0];
+              const shadeQuery = encodeURIComponent((colour.code ?? colour.id).replace(/\s+/g, ""));
+              const thumb =
+                colour.image ??
+                product.image ??
+                getPlaceholderCollectionImage(product.collectionId);
+              return (
+                <motion.li
+                  key={`${line.productId}-${line.colourId}`}
+                  layout
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, x: 60, transition: { duration: 0.2 } }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex gap-3 py-4"
                 >
-                  <Image
-                    src={product.image ?? productPlaceholders[product.collectionId as keyof typeof productPlaceholders] ?? productPlaceholders.desire}
-                    alt=""
-                    fill
-                    className="object-cover object-center"
-                    loading="lazy"
-                  />
-                </Link>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <Link href={`/products/${product.slug}`} onClick={close} className="text-sm font-medium leading-snug text-ink hover:underline">
-                      {product.name}
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => removeLine(line.productId, line.colourId)}
-                      aria-label={`Remove ${product.name} from bag`}
-                      className="grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-sale"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                  <p className="mt-0.5 text-[11px] text-muted">
-                    {colour.code ? `${colour.code} · ` : ""}{colour.name} · {product.weightLabel}
-                  </p>
-                  <div className="mt-2 flex items-center justify-between gap-2">
-                    <QuantityStepper
-                      size="sm"
-                      value={line.quantity}
-                      onChange={(value) => setQuantity(line.productId, line.colourId, value)}
-                      max={Math.max(1, product.stock)}
+                  <Link
+                    href={`/products/${product.slug}?shade=${shadeQuery}`}
+                    onClick={close}
+                    className="relative h-24 w-20 shrink-0 overflow-hidden rounded-md border border-line bg-[#FCF9F4] group/img"
+                  >
+                    <Image
+                      src={thumb}
+                      alt=""
+                      fill
+                      sizes="80px"
+                      className="object-contain p-1 transition-transform duration-300 group-hover/img:scale-105"
+                      loading="lazy"
                     />
-                    <span className="text-sm font-medium tabular-nums">{formatINR(product.price * line.quantity)}</span>
+                    <span
+                      className="absolute bottom-1.5 right-1.5 h-3.5 w-3.5 rounded-full border border-white shadow-sm"
+                      style={{ backgroundColor: colour.hex }}
+                      aria-hidden
+                    />
+                  </Link>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <Link href={`/products/${product.slug}?shade=${shadeQuery}`} onClick={close} className="text-sm font-medium leading-snug text-ink hover:underline">
+                        {product.name}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => removeLine(line.productId, line.colourId)}
+                        aria-label={`Remove ${product.name} from bag`}
+                        className="grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:bg-ink/5 hover:text-sale"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                    {/* Prominent shade code chip */}
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                      <ShadeChip hex={colour.hex} code={colour.code ?? colour.id.toUpperCase()} name={colour.name} />
+                      <span className="text-[10px] text-muted">· {colour.name}</span>
+                    </div>
+                    <div className="mt-2 flex items-center justify-between gap-2">
+                      <QuantityStepper
+                        size="sm"
+                        value={line.quantity}
+                        onChange={(value) => setQuantity(line.productId, line.colourId, value)}
+                        max={Math.max(1, product.stock)}
+                      />
+                      <span className="text-sm font-medium tabular-nums">{formatINR(product.price * line.quantity)}</span>
+                    </div>
                   </div>
-                </div>
-              </li>
-            );
-          })}
+                </motion.li>
+              );
+            })}
+          </AnimatePresence>
         </ul>
       )}
     </Drawer>

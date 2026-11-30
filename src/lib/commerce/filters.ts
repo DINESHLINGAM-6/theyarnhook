@@ -9,7 +9,7 @@ function matchesQuery(product: Product, query: string): boolean {
     product.weightLabel,
     product.description,
     getCollectionById(product.collectionId).name,
-    ...product.colours.map((colour) => colour.name),
+    ...product.colours.map((colour) => `${colour.code ?? ""} ${colour.name}`),
     ...product.tags,
   ]
     .join(" ")

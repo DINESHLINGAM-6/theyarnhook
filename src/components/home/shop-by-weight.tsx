@@ -1,7 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { products, weights } from "@/lib/commerce/data";
-import { CollectionMark } from "@/components/art/collection-mark";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 
 const weightTints: Record<number, string> = {
   2: "#F4DCE2",
@@ -48,7 +49,9 @@ export function ShopByWeight() {
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {weights.map((weight) => {
-            const count = products.filter((product) => product.weight === weight.weight).length;
+            const matching = products.filter((product) => product.weight === weight.weight);
+            const count = matching.length;
+            const sample = matching[0] ?? products[0];
             const tint = weightTints[weight.weight] ?? "#efe4d3";
             const accent = weightAccents[weight.weight] ?? "#A16207";
             return (
@@ -57,7 +60,7 @@ export function ShopByWeight() {
                 href={`/shop?weight=${weight.weight}`}
                 className="group relative flex flex-col justify-between rounded-xl border border-line bg-paper p-5 transition-all duration-400 ease-smooth hover:-translate-y-1 hover:border-current/40 hover:shadow-card sm:p-6"
               >
-                <div className="mb-3 flex items-start justify-between">
+                <div className="mb-3 flex items-start justify-between gap-2">
                   <div
                     className="inline-flex items-center justify-center rounded-full"
                     style={{
@@ -69,7 +72,16 @@ export function ShopByWeight() {
                   >
                     <span className="display text-[2.5rem] font-bold leading-none">{weight.weight}</span>
                   </div>
-                  <CollectionMark symbol="puff" className="h-4 w-4 text-brass opacity-70" />
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-line/60 bg-[#FCF9F4] shadow-xs">
+                    <Image
+                      src={sample.image ?? getPlaceholderCollectionImage(sample.collectionId)}
+                      alt={sample.name}
+                      fill
+                      sizes="48px"
+                      className="object-contain p-0.5 transition-transform duration-500 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                  </div>
                 </div>
                 <div className="mt-3">
                   <p className="text-sm font-medium leading-snug text-ink">{weight.label}</p>

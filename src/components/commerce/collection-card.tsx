@@ -41,13 +41,13 @@ export function CollectionCard({ collection, variant = "compact", className }: C
       />
 
       {collection.image ? (
-        <div className="pointer-events-none absolute -right-6 -bottom-6 h-[56%] w-[52%] overflow-hidden rounded-[28px] border border-white/40 shadow-soft transition-transform duration-700 ease-smooth group-hover:scale-[1.06] sm:h-[62%] sm:w-[46%]">
+        <div className="pointer-events-none absolute -bottom-2 right-1 h-[62%] w-[48%] transition-transform duration-700 ease-smooth group-hover:scale-[1.06] sm:h-[70%] sm:w-[44%]">
           <Image
             src={collection.image}
             alt=""
             fill
-            sizes="(max-width: 768px) 55vw, 30vw"
-            className="object-cover object-center"
+            sizes="(max-width: 768px) 50vw, 28vw"
+            className="object-contain object-bottom drop-shadow-md"
             loading="lazy"
           />
         </div>

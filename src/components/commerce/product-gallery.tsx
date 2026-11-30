@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Box, ImageIcon } from "lucide-react";
 import type { Colour, Product } from "@/lib/commerce/types";
 import { productPlaceholders } from "@/lib/commerce/placeholder";
@@ -16,11 +17,14 @@ interface ProductGalleryProps {
 }
 
 export function ProductGallery({ product, colour, className }: ProductGalleryProps) {
-  const [mode, setMode] = useState<"3d" | "photo">("3d");
+  const [mode, setMode] = useState<"photo" | "3d">("photo");
+  const reduce = useReducedMotion();
   const mainImage =
+    colour.image ??
     product.image ??
     productPlaceholders[product.collectionId as keyof typeof productPlaceholders] ??
     productPlaceholders.desire;
+  const swatchThumb = colour.swatchImage ?? mainImage;
 
   const finish =
     product.collectionId === "plush-luxe"
@@ -35,30 +39,51 @@ export function ProductGallery({ product, colour, className }: ProductGalleryPro
     <div className={cn("flex flex-col gap-3", className)}>
       <Tilt3D intensity={7} className="group rounded-2xl">
         <div
-          className="relative aspect-square overflow-hidden rounded-2xl border border-line/80 bg-paper shadow-soft transition-all duration-300 group-hover:shadow-lift"
+          className="relative aspect-square overflow-hidden rounded-2xl border border-line/80 bg-white shadow-soft transition-all duration-300 group-hover:shadow-lift"
           style={{
-            background: `radial-gradient(circle at 42% 35%, ${colour.hex}22 0%, #FFFDF8 62%, #EFE4D3 100%)`,
+            background: `radial-gradient(circle at 42% 35%, ${colour.hex}18 0%, #FFFFFF 58%, #F8F3EC 100%)`,
           }}
         >
-          {mode === "3d" ? (
+          {mode === "photo" ? (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={mainImage}
+                initial={reduce ? false : { opacity: 0.45, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduce ? undefined : { opacity: 0.45 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 p-4 pb-12 sm:p-7 sm:pb-12"
+              >
+                <div className="relative h-full w-full overflow-hidden rounded-xl transition-transform duration-700 ease-smooth group-hover:scale-[1.03]">
+                  <Image
+                    src={mainImage}
+                    alt={`${product.name} full skein in ${colour.code ?? colour.name}`}
+                    fill
+                    sizes="(max-width: 1024px) 92vw, 500px"
+                    className="object-contain"
+                    priority
+                  />
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          ) : (
             <div className="h-full w-full p-2 sm:p-4">
               <Yarn3D
                 colorHex={colour.hex}
                 secondaryHex={product.colours[1]?.hex ?? "#F4DCE2"}
                 variant="skein"
                 finish={finish}
+                collectionName={
+                  product.collectionId === "plush-luxe"
+                    ? "Plush Luxe"
+                    : product.collectionId === "souffle"
+                      ? "Souffle"
+                      : product.collectionId === "milka"
+                        ? "Milka"
+                        : "Desire"
+                }
+                shadeCode={colour.code}
                 label={`Interactive 3D skein of ${product.name} in shade ${colour.code ?? colour.name}`}
-              />
-            </div>
-          ) : (
-            <div className="absolute inset-0 p-6 transition-transform duration-700 ease-smooth group-hover:scale-[1.03] sm:p-10">
-              <Image
-                src={mainImage}
-                alt={`${product.name} macro yarn texture`}
-                fill
-                sizes="(max-width: 1024px) 92vw, 480px"
-                className="rounded-xl object-cover"
-                loading="lazy"
               />
             </div>
           )}
@@ -66,38 +91,38 @@ export function ProductGallery({ product, colour, className }: ProductGalleryPro
           {/* Live Shade Readout Pill */}
           <div
             style={{ transform: "translateZ(20px)" }}
-            className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-2 rounded-full border border-line bg-paper/95 px-3 py-1.5 text-xs font-medium text-ink shadow-card backdrop-blur"
+            className="absolute bottom-4 left-4 z-20 inline-flex max-w-[calc(100%-2rem)] items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink shadow-card"
           >
             <span
-              className="h-3.5 w-3.5 rounded-full border border-black/20"
+              className="h-3.5 w-3.5 shrink-0 rounded-full border border-black/20 transition-colors duration-300"
               style={{ backgroundColor: colour.hex }}
               aria-hidden
             />
-            <span className="font-mono font-semibold">{colour.code ?? colour.id.toUpperCase()}</span>
-            <span className="text-ink-soft">· {colour.name}</span>
+            <span className="shrink-0 font-mono font-semibold">{colour.code ?? colour.id.toUpperCase()}</span>
+            <span className="truncate text-ink-soft">· {colour.name}</span>
           </div>
 
-          {/* 3D / Texture Toggle */}
+          {/* Skein Photo / 3D Skein Toggle */}
           <div className="absolute right-4 top-4 z-20 flex items-center gap-1 rounded-full border border-line bg-paper/90 p-1 shadow-soft backdrop-blur">
-            <button
-              type="button"
-              onClick={() => setMode("3d")}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
-                mode === "3d" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink",
-              )}
-            >
-              <Box size={12} aria-hidden /> 3D Skein
-            </button>
             <button
               type="button"
               onClick={() => setMode("photo")}
               className={cn(
-                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                "inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
                 mode === "photo" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink",
               )}
             >
-              <ImageIcon size={12} aria-hidden /> Texture
+              <ImageIcon size={12} aria-hidden /> Skein Photo
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("3d")}
+              className={cn(
+                "inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                mode === "3d" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink",
+              )}
+            >
+              <Box size={12} aria-hidden /> 3D Skein
             </button>
           </div>
 
@@ -113,30 +138,34 @@ export function ProductGallery({ product, colour, className }: ProductGalleryPro
       <div className="grid grid-cols-3 gap-2">
         <button
           type="button"
-          onClick={() => setMode("3d")}
+          onClick={() => setMode("photo")}
           className={cn(
-            "flex h-14 cursor-pointer items-center justify-center gap-2 rounded-xl border text-xs font-medium transition-all",
-            mode === "3d" ? "border-crimson bg-desire-tint/50 text-ink" : "border-line bg-paper text-ink-soft",
+            "relative flex h-14 cursor-pointer items-center justify-center overflow-hidden rounded-xl border bg-white px-2 transition-all",
+            mode === "photo" ? "border-crimson ring-2 ring-crimson/20" : "border-line hover:border-ink/40",
           )}
+          aria-label={`View full skein photo for ${colour.code ?? colour.name}`}
         >
-          <span className="h-4 w-4 rounded-full border border-black/15" style={{ backgroundColor: colour.hex }} />
-          Live 3D Shade
+          <Image src={mainImage} alt="Full yarn skein photo" fill sizes="120px" className="object-contain p-1" />
         </button>
         <button
           type="button"
-          onClick={() => setMode("photo")}
+          onClick={() => setMode("3d")}
           className={cn(
-            "relative h-14 cursor-pointer overflow-hidden rounded-xl border transition-all",
-            mode === "photo" ? "border-crimson ring-2 ring-crimson/20" : "border-line",
+            "flex h-14 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2 text-xs font-medium transition-all",
+            mode === "3d" ? "border-crimson bg-desire-tint/50 text-ink" : "border-line bg-paper text-ink-soft hover:border-ink/40",
           )}
         >
-          <Image src={mainImage} alt="Macro texture" fill sizes="120px" className="object-cover" />
+          <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-black/15" style={{ backgroundColor: colour.hex }} />
+          <span className="truncate"><span className="hidden sm:inline">Live </span>3D Skein</span>
         </button>
         <div
-          className="flex h-14 items-center justify-center rounded-xl border border-line px-2 text-center font-mono text-[10px] font-semibold text-ink-soft"
+          className="flex h-14 items-center justify-center gap-2 rounded-xl border border-line px-2 text-center font-mono text-[11px] font-semibold text-ink-soft transition-colors duration-300"
           style={{ backgroundColor: `${colour.hex}18` }}
         >
-          {colour.code ?? "SHADE"}
+          <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-black/15">
+            <Image src={swatchThumb} alt="" fill sizes="28px" className="object-cover" />
+          </span>
+          <span className="truncate">{colour.code ?? "SHADE"}</span>
         </div>
       </div>
     </div>

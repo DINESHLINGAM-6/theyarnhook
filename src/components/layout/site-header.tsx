@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { collections, projects, weights } from "@/lib/commerce/data";
 import { getCollectionCount } from "@/lib/commerce/provider";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 import { cartCount, useCartStore } from "@/lib/store/cart";
 import { useWishlistStore } from "@/lib/store/wishlist";
 import { useUIStore } from "@/lib/store/ui";
@@ -13,7 +15,7 @@ import { BrandLockup } from "./logo";
 import { cn } from "@/lib/utils";
 
 const iconButton =
-  "relative grid h-10 w-10 cursor-pointer place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink";
+  "relative grid h-9 w-9 sm:h-10 sm:w-10 cursor-pointer place-items-center rounded-full text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink";
 
 const navLink =
   "whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] text-ink-soft transition-colors hover:bg-ink/[0.04] hover:text-ink";
@@ -45,7 +47,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
-      <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
+      <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-2 sm:gap-4">
         <Link href="/" className="inline-flex shrink-0 items-center" aria-label="TheYarnHook home">
           <BrandLockup showTagline={false} />
         </Link>
@@ -107,13 +109,15 @@ export function SiteHeader() {
                           href={`/collections/${collection.slug}`}
                           className="group/item flex items-center gap-3 rounded-md p-2 transition-colors hover:bg-oat/50"
                         >
-                          <span
-                            className="h-10 w-10 shrink-0 rounded-md"
-                            style={{
-                              background: `linear-gradient(140deg, ${collection.palette[0]}, ${collection.palette[1]} 55%, ${collection.palette[2]})`,
-                            }}
-                            aria-hidden
-                          />
+                          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md border border-line/60 bg-[#FCF9F4]">
+                            <Image
+                              src={collection.image ?? getPlaceholderCollectionImage(collection.id)}
+                              alt=""
+                              fill
+                              sizes="40px"
+                              className="object-contain p-0.5 transition-transform duration-300 group-hover/item:scale-105"
+                            />
+                          </span>
                           <span className="min-w-0">
                             <span className="block font-display text-lg leading-tight">{collection.name}</span>
                             <span className="block truncate text-[11px] text-muted">

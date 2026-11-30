@@ -1,4 +1,7 @@
-import { getFeaturedReviews } from "@/lib/commerce/provider";
+import Link from "next/link";
+import Image from "next/image";
+import { getFeaturedReviews, getProductById } from "@/lib/commerce/provider";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 import { products } from "@/lib/commerce/data";
 import { Badge } from "@/components/ui/badge";
 import { RatingStars } from "@/components/commerce/rating-stars";
@@ -30,24 +33,48 @@ export function Reviews() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        {reviews.map((review) => (
-          <figure
-            key={review.id}
-            className="flex flex-col rounded-lg border border-line bg-paper p-6 shadow-[0_1px_0_rgba(26,22,19,.02)]"
-          >
-            <RatingStars rating={review.rating} showCount={false} size={14} />
-            <blockquote className="mt-3 flex-1">
-              <p className="font-display text-xl leading-snug text-ink">“{review.title}”</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{review.body}</p>
-            </blockquote>
-            <figcaption className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 text-xs">
-              <span className="text-ink-soft">
-                {review.name} <span className="text-muted">/ {review.city}</span>
-              </span>
-              {review.verified ? <Badge variant="neutral">Verified</Badge> : null}
-            </figcaption>
-          </figure>
-        ))}
+        {reviews.map((review) => {
+          const reviewedProduct = review.productId ? getProductById(review.productId) : undefined;
+          return (
+            <figure
+              key={review.id}
+              className="flex flex-col rounded-lg border border-line bg-paper p-6 shadow-[0_1px_0_rgba(26,22,19,.02)]"
+            >
+              <RatingStars rating={review.rating} showCount={false} size={14} />
+              <blockquote className="mt-3 flex-1">
+                <p className="font-display text-xl leading-snug text-ink">“{review.title}”</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{review.body}</p>
+              </blockquote>
+              {reviewedProduct ? (
+                <Link
+                  href={`/products/${reviewedProduct.slug}`}
+                  className="group mt-4 flex items-center gap-2.5 rounded-lg border border-line/70 bg-oat/30 p-2 transition-colors hover:border-ink/30 hover:bg-oat/55"
+                >
+                  <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md border border-line/60 bg-[#FCF9F4]">
+                    <Image
+                      src={reviewedProduct.image ?? getPlaceholderCollectionImage(reviewedProduct.collectionId)}
+                      alt={reviewedProduct.name}
+                      fill
+                      sizes="40px"
+                      className="object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-xs font-medium text-ink">{reviewedProduct.name}</span>
+                    <span className="block truncate text-[11px] text-muted">{reviewedProduct.weightLabel} · {reviewedProduct.fibre}</span>
+                  </span>
+                </Link>
+              ) : null}
+              <figcaption className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 text-xs">
+                <span className="text-ink-soft">
+                  {review.name} <span className="text-muted">/ {review.city}</span>
+                </span>
+                {review.verified ? <Badge variant="neutral">Verified</Badge> : null}
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
     </section>
   );

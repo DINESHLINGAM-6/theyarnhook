@@ -15,7 +15,7 @@ import { useDialog } from "@/lib/hooks/use-dialog";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import { useUIStore } from "@/lib/store/ui";
 
-const POPULAR = ["Merino", "Cotton", "Blanket", "Plush Luxe", "Sale"];
+const POPULAR = ["DSR067", "Desire", "Merino", "Cotton", "Plush Luxe", "Sale"];
 
 export function SearchOverlay() {
   const overlay = useUIStore((state) => state.overlay);
@@ -44,7 +44,7 @@ export function SearchOverlay() {
             product.brand,
             product.weightLabel,
             getCollectionById(product.collectionId).name,
-            ...product.colours.map((colour) => colour.name),
+            ...product.colours.map((colour) => `${colour.code ?? ""} ${colour.name}`),
           ]
             .join(" ")
             .toLowerCase()
@@ -168,29 +168,45 @@ export function SearchOverlay() {
                         <p className="mb-2 text-[11px] font-semibold tracking-wide text-ink">Yarns</p>
                         <ul className="divide-y divide-line">
                           {matchedProducts.map((product) => {
-                            const colour = product.colours[0];
+                            const matchedShade =
+                              product.colours.find(
+                                (c) =>
+                                  (c.code && c.code.toLowerCase().includes(q)) ||
+                                  c.name.toLowerCase().includes(q),
+                              ) ?? product.colours[0];
+                            const shadeCode = matchedShade.code ?? matchedShade.id.toUpperCase();
+                            const shadeQuery = encodeURIComponent(shadeCode.replace(/\s+/g, ""));
                             return (
                               <li key={product.id}>
                                 <Link
-                                  href={`/products/${product.slug}`}
+                                  href={`/products/${product.slug}?shade=${shadeQuery}`}
                                   onClick={close}
                                   className="flex items-center gap-3 py-2.5 transition-colors hover:bg-ink/[0.02]"
                                 >
-                                  <span
-                                    className="relative h-12 w-10 shrink-0 overflow-hidden rounded-md border border-line"
-                                  >
+                                  <span className="relative h-12 w-10 shrink-0 overflow-hidden rounded-md border border-line bg-[#FCF9F4]">
                                     <Image
-                                      src={product.image ?? productPlaceholders.desire}
+                                      src={matchedShade.image ?? product.image ?? productPlaceholders.desire}
                                       alt=""
                                       fill
-                                      className="object-cover object-center"
+                                      sizes="48px"
+                                      className="object-contain p-0.5"
                                       loading="lazy"
                                     />
                                   </span>
                                   <span className="min-w-0 flex-1">
                                     <span className="block text-sm font-medium text-ink">{product.name}</span>
-                                    <span className="block text-[11px] text-muted">
-                                      {getCollectionById(product.collectionId).name} / {product.fibre} / {product.weightLabel}
+                                    <span className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
+                                      <span>{getCollectionById(product.collectionId).name}</span>
+                                      <span>·</span>
+                                      <span className="inline-flex items-center gap-1 font-mono font-semibold text-ink-soft">
+                                        <span
+                                          className="h-2 w-2 rounded-full ring-1 ring-black/15"
+                                          style={{ backgroundColor: matchedShade.hex }}
+                                          aria-hidden
+                                        />
+                                        {shadeCode}
+                                      </span>
+                                      <span>{matchedShade.name}</span>
                                     </span>
                                   </span>
                                   <span className="text-sm tabular-nums text-ink-soft">{formatINR(product.price)}</span>

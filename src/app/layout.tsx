@@ -75,16 +75,22 @@ export const metadata: Metadata = {
     title: "TheYarnHook — Soft luxury yarn, dyed in India",
     description:
       "Four collections of small-batch yarn for crochet and knitting. Desire, Milka, Souffle and Plush Luxe.",
-    images: [{ url: "/og.svg", width: 1200, height: 630, alt: "TheYarnHook — soft luxury yarn" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "The Yarn Hook — soft luxury yarn" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "TheYarnHook — Soft luxury yarn, dyed in India",
     description: "Four collections of small-batch yarn for crochet and knitting.",
-    images: ["/og.svg"],
+    images: ["/og.png"],
   },
   robots: IS_PLACEHOLDER_MODE ? { index: false, follow: false } : { index: true, follow: true },
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "192x192" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   other: { "page-type": "product", "site-kind": "other" },
 };
 
@@ -99,7 +105,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: "TheYarnHook",
   url: SITE_URL,
-  logo: `${SITE_URL}/favicon.svg`,
+  logo: `${SITE_URL}/favicon.png`,
   email: "hello@theyarnhook.example",
   sameAs: ["https://instagram.com", "https://youtube.com"],
   address: {

@@ -181,7 +181,7 @@ export function ProductDetail({
                     <span className="font-normal text-ink-soft">· {selectedColour.name}</span>
                   </>
                 ) : (
-                  <span className="text-crimson">Select a shade code to preview 3D &amp; add to bag</span>
+                  <span className="text-crimson">Select a shade code to preview skein &amp; add to bag</span>
                 )}
               </p>
               <Link href="/shade-wall" className="text-[11px] font-medium text-ink-soft underline underline-offset-4 hover:text-ink">
@@ -248,7 +248,21 @@ export function ProductDetail({
             >
               {flyingToast ? (
                 <span className="inline-flex items-center gap-2">
-                  Skein flying to bag ♡
+                  <svg width="20" height="10" viewBox="0 0 24 12" fill="none" aria-hidden className="animate-pulse">
+                    <path
+                      d="M1 7C5 2 10 10 15 6"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M19 4.5C19 3.6 18.2 3 17.4 3.3C16.7 3.6 16.5 4.4 17 5.2L19 7.5L21 5.2C21.5 4.4 21.3 3.6 20.6 3.3C19.8 3 19 3.6 19 4.5Z"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      fill="currentColor"
+                    />
+                  </svg>
+                  Added {selectedColour?.code} to bag
                 </span>
               ) : !selectedColour ? (
                 "Select a shade code first"

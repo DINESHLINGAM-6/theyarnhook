@@ -12,7 +12,18 @@ import type {
   WeightMeta,
 } from "./types";
 import { collectionPlaceholders, productPlaceholders } from "./placeholder";
-import { getPlaceholderCollectionImage, getPlaceholderProductImage } from "./placeholders";
+import {
+  getPlaceholderCollectionImage,
+  getPlaceholderProductImage,
+  getPlaceholderShadeImage,
+  getPlaceholderShadeSwatch,
+} from "./placeholders";
+import {
+  desirePaletteSeeds,
+  milkaPaletteSeeds,
+  soufflePaletteSeeds,
+  plushPaletteSeeds,
+} from "./collection-shades";
 
 export const FREE_SHIPPING_THRESHOLD = 999;
 
@@ -106,11 +117,18 @@ export const collections: Collection[] = [
 export const collectionById = (id: CollectionId): Collection =>
   collections.find((c) => c.id === id) ?? collections[0];
 
-const c = (id: string, name: string, hex: string, inStock = true): Colour => ({
+const c = (
+  id: string,
+  name: string,
+  hex: string,
+  inStock = true,
+  code?: string,
+): Colour => ({
   id,
   name,
   hex,
   inStock,
+  code,
 });
 
 type ProductSeed = Pick<
@@ -121,10 +139,15 @@ type ProductSeed = Pick<
 
 function makeProduct(seed: ProductSeed): Product {
   const numericId = Number.parseInt(seed.id.replace(/\D/g, ""), 10) || 1;
-  const coloursWithCodes: Colour[] = seed.colours.map((colour, idx) => ({
-    ...colour,
-    code: colour.code ?? `${numericId * 100 + idx * 15 + 10} - TYH`,
-  }));
+  const coloursWithCodes: Colour[] = seed.colours.map((colour, idx) => {
+    const code = colour.code ?? `${numericId * 100 + idx * 15 + 10} - TYH`;
+    return {
+      ...colour,
+      code,
+      image: colour.image ?? getPlaceholderShadeImage(code),
+      swatchImage: colour.swatchImage ?? getPlaceholderShadeSwatch(code),
+    };
+  });
   const palette = coloursWithCodes.map((colour) => colour.hex);
   const media: Media[] = seed.media ?? [
     { kind: "skein", palette: palette.slice(0, 3), alt: `${seed.name} yarn skein` },
@@ -168,6 +191,29 @@ function makeProduct(seed: ProductSeed): Product {
 
 export const products: Product[] = [
   makeProduct({
+    id: "p00",
+    slug: "desire-knitting-yarn",
+    name: "Desire Knitting Yarn",
+    collectionId: "desire",
+    price: 130,
+    fibre: "Acrylic",
+    weight: 4,
+    brand: "TheYarnHook",
+    rating: 4.9,
+    reviewCount: 228,
+    yardage: 200,
+    ply: 4,
+    needleSize: "5.5 mm (UK 5)",
+    hookSize: "6.5 mm (UK 3)",
+    tags: ["bestseller", "new"],
+    stock: 60,
+    projects: ["garments", "blankets", "home", "amigurumi"],
+    care: ["Hand wash 40°C", "Dry flat in shade", "Do not bleach", "Do not iron", "Dry cleanable"],
+    description:
+      "Aran-weight 100g acrylic yarn with crisp grains and stitch definition across 60 dyed shades — from Orchid Bloom (DSR067) to Velvet Crimson (DSR064).",
+    colours: desirePaletteSeeds,
+  }),
+  makeProduct({
     id: "p01",
     slug: "velvet-ember",
     name: "Velvet Ember",
@@ -188,12 +234,12 @@ export const products: Product[] = [
     description:
       "A soft, springy merino with a wine-dark depth that catches the light. Holds cables and lace without losing its bloom.",
     colours: [
-      c("wine", "Wine", "#7A1F3D"),
-      c("rose", "Rose", "#B24A66"),
-      c("plum", "Plum", "#5B2333"),
-      c("blush", "Blush", "#E8B4BC"),
-      c("ink", "Ink", "#241018"),
-      c("brass", "Brass", "#C9A227"),
+      c("dsr064", "Crimson Velvet", "#910922", true, "DSR064"),
+      c("dsr067", "Orchid Bloom", "#BC436A", true, "DSR067"),
+      c("dsr039", "Milano Red", "#7B1826", true, "DSR039"),
+      c("dsr041", "Rouge", "#860B2F", true, "DSR041"),
+      c("dsr038", "Peach Blush", "#E4947D", true, "DSR038"),
+      c("dsr049", "Mauve Jazz", "#978C90", true, "DSR049"),
     ],
   }),
   makeProduct({
@@ -217,10 +263,10 @@ export const products: Product[] = [
     description:
       "A silk-merino blend with a quiet sheen. It drapes like a slip dress and keeps its stitch definition through the wash.",
     colours: [
-      c("rouge", "Rouge", "#8E2B45"),
-      c("petal", "Petal", "#D98A9B"),
-      c("champagne", "Champagne", "#E7D3B3"),
-      c("noir", "Noir", "#1F1416"),
+      c("dsr065", "Royal Magenta", "#920250", true, "DSR065"),
+      c("dsr037", "Flamingo", "#EA6B83", true, "DSR037"),
+      c("dsr004", "Cream", "#C5BE95", true, "DSR004"),
+      c("dsr003", "Jet Black", "#0D0C0C", true, "DSR003"),
     ],
   }),
   makeProduct({
@@ -243,14 +289,14 @@ export const products: Product[] = [
     description:
       "An easy-care acrylic in a cellar of wine and earth tones. The workhorse for blankets that get used every day.",
     colours: [
-      c("merlot", "Merlot", "#6E1E2E"),
-      c("brick", "Brick", "#A3443C"),
-      c("rosewood", "Rosewood", "#7C4A45"),
-      c("cream", "Cream", "#EFE4D3"),
-      c("charcoal", "Charcoal", "#2B2622"),
-      c("mustard", "Mustard", "#C08A2E"),
-      c("sage", "Sage", "#7C8A6B"),
-      c("denim", "Denim", "#4A5B6B"),
+      c("dsr039", "Milano Red", "#7B1826", true, "DSR039"),
+      c("dsr031", "Rust", "#C74637", true, "DSR031"),
+      c("dsr045", "Chocolate", "#34221A", true, "DSR045"),
+      c("dsr044", "Rice Cake", "#E4DDCE", true, "DSR044"),
+      c("dsr014", "Charcoal", "#404340", true, "DSR014"),
+      c("dsr042", "Dandelion", "#E6BC42", true, "DSR042"),
+      c("dsr047", "Green Ochre", "#A29A53", true, "DSR047"),
+      c("dsr032", "Azure Blue", "#35679C", true, "DSR032"),
     ],
   }),
   makeProduct({
@@ -272,10 +318,10 @@ export const products: Product[] = [
     description:
       "A fine, smooth cotton for lace and sock-weight projects. Crisp enough for stitch patterns, soft enough for skin.",
     colours: [
-      c("thorn", "Thorn", "#7A1F3D"),
-      c("petal", "Petal", "#E3A3B0"),
-      c("ivy", "Ivy", "#5F6F52"),
-      c("oat", "Oat", "#E7D8BF"),
+      c("dsr036", "Poppy Fuchsia", "#DC045D", true, "DSR036"),
+      c("dsr010", "Pinky Peach", "#E3ABAA", true, "DSR010"),
+      c("dsr025", "Pear Green", "#517837", true, "DSR025"),
+      c("dsr002", "Beige", "#BEB38B", true, "DSR002"),
     ],
   }),
   makeProduct({
@@ -298,10 +344,10 @@ export const products: Product[] = [
     description:
       "A brushed alpaca with a smoky halo. Light on the needles, dramatic in a room, and warmer than it looks.",
     colours: [
-      c("midnight-wine", "Midnight Wine", "#4A1024"),
-      c("smoke", "Smoke", "#6E5A5A"),
-      c("rose-ash", "Rose Ash", "#B58A8A"),
-      c("gold", "Gold", "#C9A227"),
+      c("dsr009", "Witch Purple", "#381957", true, "DSR009"),
+      c("dsr011", "Melange Grey", "#6D7771", true, "DSR011"),
+      c("dsr054", "Purple Grey", "#C198BA", true, "DSR054"),
+      c("dsr052", "Peanut", "#C48630", true, "DSR052"),
     ],
   }),
   makeProduct({
@@ -323,10 +369,10 @@ export const products: Product[] = [
     description:
       "A rounded, next-to-skin merino in deep bordeaux. A DK that behaves beautifully in colourwork and cables.",
     colours: [
-      c("bordeaux", "Bordeaux", "#6B1F2E"),
-      c("cassis", "Cassis", "#3E1A2A"),
-      c("rose", "Rose", "#C77A8A"),
-      c("cream", "Cream", "#F3E7D6"),
+      c("dsr041", "Rouge", "#860B2F", true, "DSR041"),
+      c("dsr055", "Purple Jam", "#D498DA", true, "DSR055"),
+      c("dsr053", "Velvet Maroon", "#CC5F93", true, "DSR053"),
+      c("dsr046", "Cream Wave", "#E7DDCA", true, "DSR046"),
     ],
   }),
   makeProduct({
@@ -349,13 +395,36 @@ export const products: Product[] = [
     description:
       "A soft cotton with just enough body for amigurumi. The kind of pink that makes a small project feel like a gift.",
     colours: [
-      c("kiss", "Kiss", "#B23A5A"),
-      c("blush", "Blush", "#E8B4BC"),
-      c("wine", "Wine", "#7A1F3D"),
-      c("milk", "Milk", "#F3E7D6"),
+      c("dsr037", "Flamingo", "#EA6B83", true, "DSR037"),
+      c("dsr038", "Peach Blush", "#E4947D", true, "DSR038"),
+      c("dsr067", "Orchid Bloom", "#BC436A", true, "DSR067"),
+      c("dsr007", "White", "#C7C8B9", true, "DSR007"),
     ],
   }),
 
+  makeProduct({
+    id: "m00",
+    slug: "milka-soft-yarn",
+    name: "Milka Soft Yarn",
+    collectionId: "milka",
+    price: 75,
+    fibre: "Acrylic",
+    weight: 3,
+    brand: "TheYarnHook",
+    rating: 4.9,
+    reviewCount: 184,
+    yardage: 95,
+    ply: 3,
+    needleSize: "4 mm",
+    hookSize: "4.5 mm",
+    tags: ["bestseller", "new"],
+    stock: 48,
+    projects: ["garments", "amigurumi", "home"],
+    care: ["Hand wash 30°C", "Dry flat in shade", "Do not bleach", "Do not iron", "Dry cleanable"],
+    description:
+      "50g butter-soft anti-pill acrylic yarn in 30 rich everyday shades — from Vanilla Cream (MLA008) and Shiitake (MLA005) to Parrot Green.",
+    colours: milkaPaletteSeeds,
+  }),
   makeProduct({
     id: "p08",
     slug: "milk-tea",
@@ -375,12 +444,12 @@ export const products: Product[] = [
     description:
       "Our most-loved neutral: a milk-tea blend that goes with everything. Squishy, warm and endlessly re-orderable.",
     colours: [
-      c("milk-tea", "Milk Tea", "#B98A5E"),
-      c("oat", "Oat", "#E7D8BF"),
-      c("caramel", "Caramel", "#A9713E"),
-      c("cream", "Cream", "#F3E7D6"),
-      c("cocoa", "Cocoa", "#6B4A2C"),
-      c("chai", "Chai", "#8A5A34"),
+      c("mla038", "Wood Brown", "#9A886E", true, "MLA038"),
+      c("mla005", "Shiitake Mushroom", "#7E7260", true, "MLA005"),
+      c("mla008", "Vanilla Cream", "#E6CDAA", true, "MLA008"),
+      c("mla006", "Coconut Cream", "#EDDDA9", true, "MLA006"),
+      c("mla034", "Dark Chocolate", "#36231D", true, "MLA034"),
+      c("mla029", "Desert Sand", "#EADAB8", true, "MLA029"),
     ],
   }),
   makeProduct({
@@ -400,10 +469,10 @@ export const products: Product[] = [
     description:
       "A breathable cotton in oat and espresso. Crisp stitch definition with a soft, lived-in finish after blocking.",
     colours: [
-      c("oat", "Oat", "#D9C3A5"),
-      c("latte", "Latte", "#B98A5E"),
-      c("milk", "Milk", "#F3E7D6"),
-      c("espresso", "Espresso", "#5A3E2B"),
+      c("mla008", "Vanilla Cream", "#E6CDAA", true, "MLA008"),
+      c("mla038", "Wood Brown", "#9A886E", true, "MLA038"),
+      c("mla006", "Coconut Cream", "#EDDDA9", true, "MLA006"),
+      c("mla034", "Dark Chocolate", "#36231D", true, "MLA034"),
     ],
   }),
   makeProduct({
@@ -426,10 +495,10 @@ export const products: Product[] = [
     description:
       "A cosy DK merino in toffee and cocoa. Warm without bulk, with a gentle halo that softens every stitch.",
     colours: [
-      c("sugar", "Brown Sugar", "#8A5A34"),
-      c("toffee", "Toffee", "#B07A48"),
-      c("cream", "Cream", "#F3E7D6"),
-      c("cocoa", "Cocoa", "#4A3320"),
+      c("mla034", "Dark Chocolate", "#36231D", true, "MLA034"),
+      c("mla038", "Wood Brown", "#9A886E", true, "MLA038"),
+      c("mla029", "Desert Sand", "#EADAB8", true, "MLA029"),
+      c("mla005", "Shiitake Mushroom", "#7E7260", true, "MLA005"),
     ],
   }),
   makeProduct({
@@ -451,11 +520,11 @@ export const products: Product[] = [
     description:
       "A creamy acrylic with a green-cardamom streak. Budget-friendly, machine-washable and soft enough for kids' makes.",
     colours: [
-      c("cream", "Cream", "#F3E7D6"),
-      c("cardamom", "Cardamom", "#7C8A6B"),
-      c("chai", "Chai", "#B98A5E"),
-      c("oat", "Oat", "#E7D8BF"),
-      c("cocoa", "Cocoa", "#6B4A2C"),
+      c("mla016", "Spring Rain", "#9BD5BA", true, "MLA016"),
+      c("mla006", "Coconut Cream", "#EDDDA9", true, "MLA006"),
+      c("mla033", "Lemon Ginger", "#8D8B29", true, "MLA033"),
+      c("mla008", "Vanilla Cream", "#E6CDAA", true, "MLA008"),
+      c("mla030", "Bottle Green", "#034229", true, "MLA030"),
     ],
   }),
   makeProduct({
@@ -477,10 +546,10 @@ export const products: Product[] = [
     description:
       "A drapey bamboo blend with a cool, silky hand. Perfect for warm-weather tops and light throws.",
     colours: [
-      c("vanilla", "Vanilla", "#F3E7D6"),
-      c("chai", "Chai", "#A9713E"),
-      c("cinnamon", "Cinnamon", "#9A5A3A"),
-      c("milk", "Milk", "#E7D8BF"),
+      c("mla006", "Coconut Cream", "#EDDDA9", true, "MLA006"),
+      c("mla015", "Mustard", "#B2911E", true, "MLA015"),
+      c("mla042", "Creamy Peach", "#EDAB9C", true, "MLA042"),
+      c("mla008", "Vanilla Cream", "#E6CDAA", true, "MLA008"),
     ],
   }),
   makeProduct({
@@ -503,10 +572,10 @@ export const products: Product[] = [
     description:
       "A fine cotton for the first coffee of the day. Smooth, strong and made for socks that last.",
     colours: [
-      c("ritual", "Ritual", "#D9C3A5"),
-      c("milk", "Milk", "#F3E7D6"),
-      c("espresso", "Espresso", "#5A3E2B"),
-      c("sage", "Sage", "#7C8A6B"),
+      c("mla029", "Desert Sand", "#EADAB8", true, "MLA029"),
+      c("mla022", "Soft Sky", "#7FAACB", true, "MLA022"),
+      c("mla038", "Wood Brown", "#9A886E", true, "MLA038"),
+      c("mla058", "Forest Green", "#0B3D31", true, "MLA058"),
     ],
   }),
   makeProduct({
@@ -529,13 +598,36 @@ export const products: Product[] = [
     description:
       "A super-chunky alpaca that knits up like a cloud. One skein makes a generous cowl; three make a throw.",
     colours: [
-      c("toffee", "Toffee", "#B07A48"),
-      c("cream", "Cream", "#F3E7D6"),
-      c("cocoa", "Cocoa", "#4A3320"),
-      c("smoke", "Smoke", "#8A7A6A"),
+      c("mla015", "Mustard", "#B2911E", true, "MLA015"),
+      c("mla034", "Dark Chocolate", "#36231D", true, "MLA034"),
+      c("mla005", "Shiitake Mushroom", "#7E7260", true, "MLA005"),
+      c("mla002", "Grey", "#647077", true, "MLA002"),
     ],
   }),
 
+  makeProduct({
+    id: "s00",
+    slug: "souffle-lowpill-yarn",
+    name: "Souffle Lowpill Yarn",
+    collectionId: "souffle",
+    price: 145,
+    fibre: "Acrylic",
+    weight: 4,
+    brand: "TheYarnHook",
+    rating: 4.9,
+    reviewCount: 156,
+    yardage: 190,
+    ply: 4,
+    needleSize: "5 mm",
+    hookSize: "5.5 mm",
+    tags: ["bestseller", "new"],
+    stock: 42,
+    projects: ["blankets", "garments", "home", "amigurumi"],
+    care: ["Hand wash 30°C", "Dry flat in shade", "Do not bleach", "Do not iron", "Dry cleanable"],
+    description:
+      "100g low-pill yarn across 18 cloud-soft pigments — Golden Fusion (SOU009), Harvest Pumpkin (SOU007), Princess Pink, and Pistachio.",
+    colours: soufflePaletteSeeds,
+  }),
   makeProduct({
     id: "p15",
     slug: "butter-puff",
@@ -557,13 +649,13 @@ export const products: Product[] = [
     description:
       "A puffed super-chunky in butter and peach. Big stitches, fast blankets and the softest squish in the shop.",
     colours: [
-      c("butter", "Butter", "#F2C879"),
-      c("peach", "Peach", "#E8A87C"),
-      c("cream", "Cream", "#F7E9D2"),
-      c("apricot", "Apricot", "#D98A5A"),
-      c("honey", "Honey", "#C9973E"),
-      c("blush", "Blush", "#E8B4BC"),
-      c("sky", "Sky", "#A9C3C9"),
+      c("sou010", "Lemon Zest", "#F0E257", true, "SOU010"),
+      c("sou009", "Golden Fusion", "#FBC110", true, "SOU009"),
+      c("sou007", "Harvest Pumpkin", "#AB4C26", true, "SOU007"),
+      c("sou014", "Princess Pink", "#FD96CC", true, "SOU014"),
+      c("sou015", "Pistachio", "#ADCF9C", true, "SOU015"),
+      c("sou002", "Moonstone", "#BBB9B1", true, "SOU002"),
+      c("sou003", "Sage Mist", "#99A39E", true, "SOU003"),
     ],
   }),
   makeProduct({
@@ -585,10 +677,10 @@ export const products: Product[] = [
     description:
       "A soft peach cotton with a matte finish. Gentle on the hands and lovely for baby makes and small toys.",
     colours: [
-      c("peach", "Peach", "#E8A87C"),
-      c("blush", "Blush", "#F2C4B0"),
-      c("cream", "Cream", "#F7E9D2"),
-      c("coral", "Coral", "#D97A5A"),
+      c("sou014", "Princess Pink", "#FD96CC", true, "SOU014"),
+      c("sou021", "Light Princess Pink", "#FA94C3", true, "SOU021"),
+      c("sou011", "Orchid Whisper", "#A386B2", true, "SOU011"),
+      c("sou002", "Moonstone", "#BBB9B1", true, "SOU002"),
     ],
   }),
   makeProduct({
@@ -611,10 +703,10 @@ export const products: Product[] = [
     description:
       "A chunky blend with air spun through it. Warm, weightless and quick enough for a weekend cardigan.",
     colours: [
-      c("apricot", "Apricot", "#D98A5A"),
-      c("butter", "Butter", "#F2C879"),
-      c("cream", "Cream", "#F7E9D2"),
-      c("terracotta", "Terracotta", "#B5653D"),
+      c("sou007", "Harvest Pumpkin", "#AB4C26", true, "SOU007"),
+      c("sou009", "Golden Fusion", "#FBC110", true, "SOU009"),
+      c("sou008", "Sterling Red", "#A5172E", true, "SOU008"),
+      c("sou005", "Hazelnut", "#785C43", true, "SOU005"),
     ],
   }),
   makeProduct({
@@ -634,10 +726,10 @@ export const products: Product[] = [
     description:
       "A cool bamboo-cotton in vanilla and pistachio. Fluid, breathable and quietly luxurious against the skin.",
     colours: [
-      c("meringue", "Meringue", "#F7E9D2"),
-      c("vanilla", "Vanilla", "#EFE4D3"),
-      c("peach", "Peach", "#E8A87C"),
-      c("pistachio", "Pistachio", "#B9C7A0"),
+      c("sou015", "Pistachio", "#ADCF9C", true, "SOU015"),
+      c("sou003", "Sage Mist", "#99A39E", true, "SOU003"),
+      c("sou010", "Lemon Zest", "#F0E257", true, "SOU010"),
+      c("sou017", "Fern Green", "#086A3B", true, "SOU017"),
     ],
   }),
   makeProduct({
@@ -660,10 +752,10 @@ export const products: Product[] = [
     description:
       "A worsted merino in honey and amber. Bouncy, warm and made for textured stitches that catch the light.",
     colours: [
-      c("honey", "Honey", "#C9973E"),
-      c("butter", "Butter", "#F2C879"),
-      c("amber", "Amber", "#B5653D"),
-      c("cream", "Cream", "#F7E9D2"),
+      c("sou005", "Hazelnut", "#785C43", true, "SOU005"),
+      c("sou009", "Golden Fusion", "#FBC110", true, "SOU009"),
+      c("sou006", "Chocolate", "#453123", true, "SOU006"),
+      c("sou016", "Olive", "#545D2C", true, "SOU016"),
     ],
   }),
   makeProduct({
@@ -683,12 +775,12 @@ export const products: Product[] = [
     description:
       "The everyday acrylic, in six soft shades. Reliable gauge, generous yardage and easy to wash.",
     colours: [
-      c("cream", "Cream", "#F7E9D2"),
-      c("peach", "Peach", "#E8A87C"),
-      c("butter", "Butter", "#F2C879"),
-      c("apricot", "Apricot", "#D98A5A"),
-      c("rose", "Rose", "#E8B4BC"),
-      c("sage", "Sage", "#B9C7A0"),
+      c("sou021", "Light Princess Pink", "#FA94C3", true, "SOU021"),
+      c("sou011", "Orchid Whisper", "#A386B2", true, "SOU011"),
+      c("sou019", "Cobalt Tide", "#0E385E", true, "SOU019"),
+      c("sou012", "Royal Amethyst", "#4B2A56", true, "SOU012"),
+      c("sou013", "Magic Potion", "#6D0A45", true, "SOU013"),
+      c("sou020", "Midnight Noir", "#171716", true, "SOU020"),
     ],
   }),
   makeProduct({
@@ -710,13 +802,36 @@ export const products: Product[] = [
     description:
       "Our jumbo alpaca: an arm-knit scale yarn with a feather-light touch. A throw in an evening, a heirloom after.",
     colours: [
-      c("cloud", "Cloud", "#F7E9D2"),
-      c("peach", "Peach", "#E8A87C"),
-      c("smoke", "Smoke", "#B9AFA2"),
-      c("butter", "Butter", "#F2C879"),
+      c("sou002", "Moonstone", "#BBB9B1", true, "SOU002"),
+      c("sou015", "Pistachio", "#ADCF9C", true, "SOU015"),
+      c("sou003", "Sage Mist", "#99A39E", true, "SOU003"),
+      c("sou014", "Princess Pink", "#FD96CC", true, "SOU014"),
     ],
   }),
 
+  makeProduct({
+    id: "x00",
+    slug: "plush-luxe-chenille",
+    name: "Plush Luxe Chenille",
+    collectionId: "plush-luxe",
+    price: 145,
+    fibre: "Blend",
+    weight: 5,
+    brand: "TheYarnHook",
+    rating: 4.9,
+    reviewCount: 194,
+    yardage: 120,
+    ply: 5,
+    needleSize: "5.5 mm",
+    hookSize: "6 mm",
+    tags: ["bestseller", "new"],
+    stock: 36,
+    projects: ["blankets", "home", "amigurumi"],
+    care: ["Hand wash cool", "Dry flat in shade", "Do not bleach", "Do not iron"],
+    description:
+      "Ultra-soft plush chenille spun with subtle glittering highlights across 20 velvet shades — Violet (PLX003), Hot Pink, Corn Gold, and Royal Blue.",
+    colours: plushPaletteSeeds,
+  }),
   makeProduct({
     id: "p22",
     slug: "midnight-velvet",
@@ -737,11 +852,11 @@ export const products: Product[] = [
     description:
       "A plush chunky merino in midnight and plum, with a thread of brass. The collection's signature: deep, soft, a little theatrical.",
     colours: [
-      c("midnight", "Midnight", "#2A1838"),
-      c("plum", "Plum", "#4A2A5A"),
-      c("brass", "Brass", "#C9A227"),
-      c("smoke", "Smoke", "#6E5A6E"),
-      c("cream", "Cream", "#EFE4D3"),
+      c("plx002", "Royal Blue", "#2D4E9E", true, "PLX002"),
+      c("plx003", "Violet", "#A079AC", true, "PLX003"),
+      c("plx001", "Corn Gold", "#E8D699", true, "PLX001"),
+      c("plx009", "Slate Grey", "#BDBACF", true, "PLX009"),
+      c("plx014", "Crème White", "#E0DCD3", true, "PLX014"),
     ],
   }),
   makeProduct({
@@ -764,10 +879,10 @@ export const products: Product[] = [
     description:
       "A super-chunky alpaca in noir and plum. Deeply soft, with a faint gold halo where the light hits it.",
     colours: [
-      c("noir", "Noir", "#241430"),
-      c("plum", "Plum", "#4A2A5A"),
-      c("wine", "Wine", "#5B2333"),
-      c("gold", "Gold", "#C9A227"),
+      c("plx005", "Bright Lilac", "#DF8EE4", true, "PLX005"),
+      c("plx003", "Violet", "#A079AC", true, "PLX003"),
+      c("plx007", "Hot Pink", "#DA297C", true, "PLX007"),
+      c("plx001", "Corn Gold", "#E8D699", true, "PLX001"),
     ],
   }),
   makeProduct({
@@ -791,10 +906,10 @@ export const products: Product[] = [
     description:
       "A fine blend with a whisper of metallic brass. Use it alone for a little shimmer, or carry it with a solid.",
     colours: [
-      c("brass", "Brass", "#C9A227"),
-      c("ink", "Ink", "#241430"),
-      c("bronze", "Bronze", "#8A6A2A"),
-      c("cream", "Cream", "#EFE4D3"),
+      c("plx001", "Corn Gold", "#E8D699", true, "PLX001"),
+      c("plx010", "Mongoose", "#B2967B", true, "PLX010"),
+      c("plx015", "Lemon Shimmer", "#E7E197", true, "PLX015"),
+      c("plx011", "Light Beige", "#DECCB5", true, "PLX011"),
     ],
   }),
   makeProduct({
@@ -818,11 +933,11 @@ export const products: Product[] = [
     description:
       "A velvet-soft acrylic in deep plum and wine. The affordable way into the Plush Luxe mood.",
     colours: [
-      c("velvet", "Velvet", "#3A2350"),
-      c("wine", "Wine", "#5B2333"),
-      c("smoke", "Smoke", "#6E5A6E"),
-      c("gold", "Gold", "#C9A227"),
-      c("cream", "Cream", "#EFE4D3"),
+      c("plx007", "Hot Pink", "#DA297C", true, "PLX007"),
+      c("plx003", "Violet", "#A079AC", true, "PLX003"),
+      c("plx006", "Princess Pink", "#F0B1D5", true, "PLX006"),
+      c("plx018", "Soft Pink", "#F2D8EF", true, "PLX018"),
+      c("plx004", "Natural White", "#E9E8E5", true, "PLX004"),
     ],
   }),
   makeProduct({
@@ -842,10 +957,10 @@ export const products: Product[] = [
     description:
       "A midnight merino for pieces you keep. Smooth, dense and dark enough to make colourwork glow.",
     colours: [
-      c("starless", "Starless", "#241430"),
-      c("plum", "Plum", "#4A2A5A"),
-      c("midnight", "Midnight", "#2A1838"),
-      c("brass", "Brass", "#C9A227"),
+      c("plx010", "Mongoose", "#B2967B", true, "PLX010"),
+      c("plx002", "Royal Blue", "#2D4E9E", true, "PLX002"),
+      c("plx009", "Slate Grey", "#BDBACF", true, "PLX009"),
+      c("plx011", "Light Beige", "#DECCB5", true, "PLX011"),
     ],
   }),
   makeProduct({
@@ -865,10 +980,10 @@ export const products: Product[] = [
     description:
       "An inky cotton with a matte, paper-like finish. Holds its shape in baskets, bags and structured home pieces.",
     colours: [
-      c("ink", "Ink", "#241430"),
-      c("indigo", "Indigo", "#33405A"),
-      c("plum", "Plum", "#4A2A5A"),
-      c("cream", "Cream", "#EFE4D3"),
+      c("plx012", "Shamrock Green", "#06A16E", true, "PLX012"),
+      c("plx008", "Skyhigh", "#88D1EE", true, "PLX008"),
+      c("plx016", "Baby Blue", "#C0C9EF", true, "PLX016"),
+      c("plx014", "Crème White", "#E0DCD3", true, "PLX014"),
     ],
   }),
   makeProduct({
@@ -888,10 +1003,10 @@ export const products: Product[] = [
     description:
       "A drapey bamboo in midnight tones. Cool to the touch and fluid in the hand, for pieces that move.",
     colours: [
-      c("after-dark", "After Dark", "#2A1838"),
-      c("plum", "Plum", "#4A2A5A"),
-      c("wine", "Wine", "#5B2333"),
-      c("smoke", "Smoke", "#6E5A6E"),
+      c("plx013", "Dark Salmon", "#F1B4A5", true, "PLX013"),
+      c("plx017", "Salmon", "#F2D0D6", true, "PLX017"),
+      c("plx019", "Pearl Bush", "#EDCCC6", true, "PLX019"),
+      c("plx020", "Dark Coral", "#EC7D70", true, "PLX020"),
     ],
   }),
 ];

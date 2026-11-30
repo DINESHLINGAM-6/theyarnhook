@@ -8,7 +8,7 @@ import { useWishlistStore } from "@/lib/store/wishlist";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ProductGrid } from "@/components/commerce/product-grid";
-import { cartEmptyPlaceholder } from "@/lib/commerce/placeholder";
+import { getPlaceholderEmptyImage } from "@/lib/commerce/placeholders";
 
 export function WishlistView() {
   const mounted = useMounted();
@@ -29,12 +29,13 @@ export function WishlistView() {
   if (items.length === 0) {
     return (
       <section className="container-x flex min-h-[60svh] flex-col items-center justify-center py-20 text-center">
-        <div className="relative h-32 w-32 opacity-80 rounded-full overflow-hidden border border-line bg-paper">
+        <div className="relative h-32 w-32 overflow-hidden rounded-full border border-line bg-[#FCF9F4] shadow-sm">
           <Image
-            src={cartEmptyPlaceholder}
-            alt=""
+            src={getPlaceholderEmptyImage()}
+            alt="Soft cropped crochet yarn skein"
             fill
-            className="object-cover"
+            sizes="128px"
+            className="object-contain p-2.5"
             loading="lazy"
           />
         </div>

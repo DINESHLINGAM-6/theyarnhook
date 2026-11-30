@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Lock, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 import { useCartStore, cartSubtotal, freeShippingRemaining } from "@/lib/store/cart";
 import { getProductById } from "@/lib/commerce/provider";
 import { FREE_SHIPPING_THRESHOLD } from "@/lib/commerce/data";
@@ -12,18 +13,54 @@ import { useMounted } from "@/lib/hooks/use-mounted";
 import { Button } from "@/components/ui/button";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Input } from "@/components/ui/input";
-import { cartEmptyPlaceholder, productPlaceholders } from "@/lib/commerce/placeholder";
+import { getPlaceholderCollectionImage, getPlaceholderEmptyImage } from "@/lib/commerce/placeholders";
 
 const SHIPPING_FLAT = 79;
-
+const COD_FEE = 40;
 const fieldClass = "w-full";
+
+interface ConfirmedLine {
+  key: string;
+  name: string;
+  slug: string;
+  code: string;
+  colourName: string;
+  hex: string;
+  image: string;
+  weightLabel: string;
+  quantity: number;
+  lineTotal: number;
+}
+
+interface ConfirmedOrder {
+  orderId: string;
+  payment: string;
+  subtotal: number;
+  shipping: number;
+  codFee: number;
+  total: number;
+  items: ConfirmedLine[];
+}
+
+function CheckoutShadeBadge({ hex, code, name }: { hex: string; code: string; name: string }) {
+  return (
+    <span className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-line/80 bg-oat/40 px-2 py-0.5 text-[10px]">
+      <span
+        className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-inset ring-black/15"
+        style={{ backgroundColor: hex }}
+        aria-hidden
+      />
+      <span className="font-mono font-semibold text-ink">{code}</span>
+      <span className="text-ink-soft">· {name}</span>
+    </span>
+  );
+}
 
 export default function CheckoutPage() {
   const mounted = useMounted();
   const lines = useCartStore((state) => state.lines);
   const clear = useCartStore((state) => state.clear);
-  const [placed, setPlaced] = useState(false);
-  const [orderId, setOrderId] = useState("");
+  const [confirmed, setConfirmed] = useState<ConfirmedOrder | null>(null);
   const [payment, setPayment] = useState("upi");
 
   if (!mounted) {
@@ -38,20 +75,80 @@ export default function CheckoutPage() {
   const subtotal = cartSubtotal(lines);
   const remaining = freeShippingRemaining(subtotal);
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FLAT;
-  const total = subtotal + shipping;
+  const codFee = payment === "cod" ? COD_FEE : 0;
+  const total = subtotal + shipping + codFee;
 
-  if (placed) {
+  if (confirmed) {
     return (
-      <section className="container-x flex min-h-[65svh] flex-col items-center justify-center py-20 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-success/10 text-success">
+      <section className="container-x flex min-h-[65svh] flex-col items-center justify-center py-16 text-center">
+        <motion.span
+          initial={{ scale: 0.7, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+          className="grid h-14 w-14 place-items-center rounded-full bg-success/10 text-success"
+        >
           <Check size={26} aria-hidden />
-        </span>
-        <p className="kicker mt-6">Order {orderId}</p>
-        <h1 className="display mt-2 text-4xl sm:text-5xl">Thank you — it's on its way.</h1>
+        </motion.span>
+        <p className="kicker mt-5">Order {confirmed.orderId}</p>
+        <h1 className="display mt-2 text-4xl sm:text-5xl">Thank you — it&apos;s on its way.</h1>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
-          We've noted your order. A confirmation would normally land in your inbox within a few
-          minutes. This is a demo storefront, so no payment has been taken.
+          Every dye-lot shade code in your studio order has been locked in below. This is a preview
+          checkout, so no real payment was charged.
         </p>
+
+        <div className="mt-8 w-full max-w-xl rounded-2xl border border-line bg-paper p-5 text-left shadow-card sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+            <span className="font-display text-lg text-ink">Confirmed dye-lot summary</span>
+            <span className="rounded-full bg-oat px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink uppercase">
+              Paid via {confirmed.payment}
+            </span>
+          </div>
+
+          <ul className="mt-4 divide-y divide-line">
+            {confirmed.items.map((item) => (
+              <li key={item.key} className="flex items-center gap-3 py-3">
+                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border border-line bg-[#FCF9F4]">
+                  <Image src={item.image} alt="" fill sizes="48px" className="object-contain p-0.5" />
+                  <span
+                    className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border border-white shadow-sm"
+                    style={{ backgroundColor: item.hex }}
+                    aria-hidden
+                  />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <Link href={`/products/${item.slug}`} className="block truncate text-sm font-medium text-ink hover:underline">
+                    {item.name}
+                  </Link>
+                  <CheckoutShadeBadge hex={item.hex} code={item.code} name={item.colourName} />
+                  <span className="ml-2 text-[11px] text-muted">Qty {item.quantity}</span>
+                </div>
+                <span className="text-sm font-semibold tabular-nums">{formatINR(item.lineTotal)}</span>
+              </li>
+            ))}
+          </ul>
+
+          <dl className="mt-4 space-y-1.5 border-t border-line pt-3 text-xs">
+            <div className="flex justify-between">
+              <dt className="text-ink-soft">Subtotal</dt>
+              <dd className="tabular-nums">{formatINR(confirmed.subtotal)}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-ink-soft">Shipping</dt>
+              <dd className="tabular-nums">{confirmed.shipping === 0 ? "Free" : formatINR(confirmed.shipping)}</dd>
+            </div>
+            {confirmed.codFee > 0 ? (
+              <div className="flex justify-between">
+                <dt className="text-ink-soft">COD handling</dt>
+                <dd className="tabular-nums">{formatINR(confirmed.codFee)}</dd>
+              </div>
+            ) : null}
+            <div className="flex justify-between border-t border-line pt-2 text-sm font-semibold text-ink">
+              <dt>Total</dt>
+              <dd className="tabular-nums">{formatINR(confirmed.total)}</dd>
+            </div>
+          </dl>
+        </div>
+
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <ButtonLink href="/shop">
             Keep shopping
@@ -68,16 +165,17 @@ export default function CheckoutPage() {
   if (lines.length === 0) {
     return (
       <section className="container-x flex min-h-[60svh] flex-col items-center justify-center py-20 text-center">
-        <div className="relative h-28 w-28 opacity-80 rounded-full overflow-hidden border border-line bg-paper">
+        <div className="relative h-28 w-28 overflow-hidden rounded-full border border-line bg-[#FCF9F4] shadow-sm">
           <Image
-            src={cartEmptyPlaceholder}
-            alt=""
+            src={getPlaceholderEmptyImage()}
+            alt="Soft cropped crochet yarn skein"
             fill
-            className="object-cover"
+            sizes="112px"
+            className="object-contain p-2.5"
             loading="lazy"
           />
         </div>
-        <h1 className="display mt-5 text-4xl">There's nothing to check out.</h1>
+        <h1 className="display mt-5 text-4xl">There&apos;s nothing to check out.</h1>
         <p className="mt-3 max-w-sm text-sm text-ink-soft">Add a yarn to the bag first, then come back.</p>
         <ButtonLink href="/shop" className="mt-6">
           Shop all yarns
@@ -87,11 +185,42 @@ export default function CheckoutPage() {
     );
   }
 
+  const resolvedLines = lines
+    .map((line) => {
+      const product = getProductById(line.productId);
+      if (!product) return null;
+      const colour = product.colours.find((item) => item.id === line.colourId) ?? product.colours[0];
+      const code = colour.code ?? colour.id.toUpperCase();
+      const fallbackImg =
+        product.image ?? getPlaceholderCollectionImage(product.collectionId);
+      return {
+        key: `${line.productId}-${line.colourId}`,
+        name: product.name,
+        slug: product.slug,
+        code,
+        colourName: colour.name,
+        hex: colour.hex,
+        image: colour.image ?? fallbackImg,
+        weightLabel: product.weightLabel,
+        quantity: line.quantity,
+        lineTotal: product.price * line.quantity,
+      };
+    })
+    .filter((item): item is ConfirmedLine => item !== null);
+
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setOrderId(`YH-${Date.now().toString().slice(-6)}`);
+    const orderId = `YH-${Date.now().toString().slice(-6)}`;
+    setConfirmed({
+      orderId,
+      payment,
+      subtotal,
+      shipping,
+      codFee,
+      total,
+      items: resolvedLines,
+    });
     clear();
-    setPlaced(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -110,7 +239,7 @@ export default function CheckoutPage() {
 
       <form onSubmit={onSubmit} className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-8">
-          <fieldset className="rounded-lg border border-line bg-paper p-5 sm:p-6">
+          <fieldset className="rounded-xl border border-line bg-paper p-5 sm:p-6">
             <legend className="px-1 font-display text-xl">Contact</legend>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
@@ -124,7 +253,7 @@ export default function CheckoutPage() {
             </div>
           </fieldset>
 
-          <fieldset className="rounded-lg border border-line bg-paper p-5 sm:p-6">
+          <fieldset className="rounded-xl border border-line bg-paper p-5 sm:p-6">
             <legend className="px-1 font-display text-xl">Shipping address</legend>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <label className="block text-sm">
@@ -154,7 +283,7 @@ export default function CheckoutPage() {
             </div>
           </fieldset>
 
-          <fieldset className="rounded-lg border border-line bg-paper p-5 sm:p-6">
+          <fieldset className="rounded-xl border border-line bg-paper p-5 sm:p-6">
             <legend className="px-1 font-display text-xl">Payment</legend>
             <div className="mt-4 space-y-2">
               {[
@@ -164,7 +293,7 @@ export default function CheckoutPage() {
               ].map((option) => (
                 <label
                   key={option.id}
-                  className="flex cursor-pointer items-center justify-between gap-3 rounded-md border border-line px-4 py-3 text-sm transition-colors has-[:checked]:border-ink has-[:checked]:bg-oat/40"
+                  className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-line px-4 py-3 text-sm transition-colors has-[:checked]:border-ink has-[:checked]:bg-oat/40"
                 >
                   <span className="flex items-center gap-3">
                     <input
@@ -181,43 +310,70 @@ export default function CheckoutPage() {
                 </label>
               ))}
             </div>
+
+            {/* Mandatory pre-payment dye-lot & colour code verification */}
+            <div className="mt-5 rounded-xl border border-ring-blush/50 bg-oat/35 p-3.5">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-crimson">
+                <Sparkles size={12} aria-hidden />
+                Dye-lot shade codes locked for payment ({resolvedLines.length})
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {resolvedLines.map((item) => (
+                  <span
+                    key={item.key}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-2.5 py-1 text-[11px]"
+                  >
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-inset ring-black/15"
+                      style={{ backgroundColor: item.hex }}
+                      aria-hidden
+                    />
+                    <span className="font-mono font-semibold text-ink">{item.code}</span>
+                    <span className="text-ink-soft">({item.colourName} × {item.quantity})</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
             <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-muted">
               <Lock size={12} aria-hidden />
-              Demo checkout — no payment is processed.
+              Preview checkout — no real payment is processed.
             </p>
           </fieldset>
         </div>
 
         <aside>
-          <div className="rounded-lg border border-line bg-paper p-6 lg:sticky lg:top-[calc(var(--header-h)+24px)]">
+          <div className="rounded-xl border border-line bg-paper p-6 shadow-soft lg:sticky lg:top-[calc(var(--header-h)+24px)]">
             <h2 className="font-display text-2xl">Your order</h2>
 
-            <ul className="mt-4 space-y-3">
-              {lines.map((line) => {
-                const product = getProductById(line.productId);
-                if (!product) return null;
-                const colour = product.colours.find((item) => item.id === line.colourId);
-                return (
-                  <li key={`${line.productId}-${line.colourId}`} className="flex items-center gap-3">
-                    <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border border-line bg-oat/30">
-                      <Image
-                        src={product.image ?? productPlaceholders.desire}
-                        alt=""
-                        fill
-                        className="object-cover object-center"
-                        loading="lazy"
-                      />
+            <ul className="mt-4 space-y-3.5">
+              {resolvedLines.map((item) => (
+                <li key={item.key} className="flex items-start gap-3">
+                  <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-line bg-[#FCF9F4]">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="56px"
+                      className="object-contain p-1"
+                      loading="lazy"
+                    />
+                    <span
+                      className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border border-white shadow-sm"
+                      style={{ backgroundColor: item.hex }}
+                      aria-hidden
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1 text-xs">
+                    <span className="block truncate font-medium text-ink">{item.name}</span>
+                    <CheckoutShadeBadge hex={item.hex} code={item.code} name={item.colourName} />
+                    <span className="mt-1 block text-[11px] text-muted">
+                      {item.weightLabel} · Qty {item.quantity}
                     </span>
-                    <span className="min-w-0 flex-1 text-xs">
-                      <span className="block truncate font-medium text-ink">{product.name}</span>
-                      <span className="block text-muted">
-                        {colour?.name} · Qty {line.quantity}
-                      </span>
-                    </span>
-                    <span className="text-xs tabular-nums">{formatINR(product.price * line.quantity)}</span>
-                  </li>
-                );
-              })}
+                  </span>
+                  <span className="pt-0.5 text-xs font-semibold tabular-nums">{formatINR(item.lineTotal)}</span>
+                </li>
+              ))}
             </ul>
 
             <dl className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
@@ -229,6 +385,12 @@ export default function CheckoutPage() {
                 <dt className="text-ink-soft">Shipping</dt>
                 <dd className="tabular-nums">{shipping === 0 ? "Free" : formatINR(shipping)}</dd>
               </div>
+              {codFee > 0 ? (
+                <div className="flex justify-between">
+                  <dt className="text-ink-soft">COD handling</dt>
+                  <dd className="tabular-nums">{formatINR(codFee)}</dd>
+                </div>
+              ) : null}
               <div className="flex justify-between border-t border-line pt-2 text-base font-semibold">
                 <dt>Total</dt>
                 <dd className="tabular-nums">{formatINR(total)}</dd>
@@ -242,7 +404,7 @@ export default function CheckoutPage() {
             ) : null}
 
             <Button type="submit" size="lg" className="mt-5 w-full">
-              Place order
+              Pay {formatINR(total)} &amp; place order
               <ArrowRight size={16} aria-hidden />
             </Button>
             <p className="mt-3 text-center text-[11px] text-muted">

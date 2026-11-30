@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, CheckCircle2 } from "lucide-react";
+import { collections } from "@/lib/commerce/data";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 import { CONCEPTS_META } from "@/components/concepts/concepts-meta";
 import { BrandLockup, HeartThreadDivider } from "@/components/layout/logo";
 
@@ -30,11 +33,11 @@ export default function ConceptsHubPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <div className="rounded-2xl border border-ring-blush/50 bg-paper p-3 shadow-soft">
-            <BrandLockup variant="light" />
+          <div className="rounded-2xl border border-ring-blush/50 bg-paper p-4 shadow-soft">
+            <BrandLockup variant="light" layout="seal" showTagline={false} />
           </div>
-          <div className="rounded-2xl border border-white/15 bg-[#120B18] p-3 shadow-soft">
-            <BrandLockup variant="dark" />
+          <div className="rounded-2xl border border-white/15 bg-[#120B18] p-4 shadow-soft">
+            <BrandLockup variant="dark" layout="seal" showTagline={false} />
           </div>
         </div>
       </div>
@@ -68,6 +71,28 @@ export default function ConceptsHubPage() {
               <h2 className="display mt-5 text-3xl sm:text-4xl">{c.name}</h2>
               <p className="mt-1 text-xs font-semibold text-crimson">{c.subtitle}</p>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">{c.story}</p>
+
+              {/* Cropped 4-Collection Yarn Texture Strip */}
+              <div className="mt-4 grid grid-cols-4 gap-2" aria-label="Included yarn families">
+                {collections.map((col) => (
+                  <div
+                    key={col.id}
+                    className="group relative aspect-square overflow-hidden rounded-xl border border-line/70 bg-[#FCF9F4]"
+                  >
+                    <Image
+                      src={col.image ?? getPlaceholderCollectionImage(col.id)}
+                      alt={col.name}
+                      fill
+                      sizes="96px"
+                      className="object-contain p-1.5 pb-5 transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <span className="absolute inset-x-1 bottom-1 truncate rounded-full bg-paper/90 px-1.5 py-0.5 text-center text-[9px] font-semibold text-ink shadow-xs backdrop-blur-sm">
+                      {col.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
 
               <div className="mt-4 rounded-xl bg-ivory/80 p-3.5 text-xs">
                 <p><strong className="text-espresso">Typography:</strong> {c.fonts}</p>

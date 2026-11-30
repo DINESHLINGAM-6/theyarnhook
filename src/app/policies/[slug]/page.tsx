@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { collections } from "@/lib/commerce/data";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 
 interface Policy {
   slug: string;
@@ -254,6 +257,31 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
               </Link>
               .
             </p>
+          </div>
+
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="text-xs font-medium text-ink">Explore the four yarn collections</p>
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {collections.map((col) => (
+                <Link
+                  key={col.id}
+                  href={`/collections/${col.slug}`}
+                  className="group flex items-center gap-2.5 rounded-lg border border-line/70 bg-paper p-2 transition-colors hover:border-ink/30"
+                >
+                  <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-[#FCF9F4]">
+                    <Image
+                      src={col.image ?? getPlaceholderCollectionImage(col.id)}
+                      alt={col.name}
+                      fill
+                      sizes="40px"
+                      className="object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </span>
+                  <span className="min-w-0 truncate text-xs font-medium text-ink">{col.name}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </article>
       </div>

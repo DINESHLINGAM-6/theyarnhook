@@ -52,7 +52,8 @@ export function InstagramGrid() {
               src={tile.image}
               alt=""
               fill
-              className="object-cover object-center transition-transform duration-500 ease-smooth group-hover:scale-105"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 18vw"
+              className="bg-[#FCF9F4] object-contain p-2 transition-transform duration-500 ease-smooth group-hover:scale-105"
               loading="lazy"
             />
             <span className="absolute inset-0 grid place-items-center bg-ink/45 opacity-0 backdrop-blur-[1px] transition-opacity duration-300 group-hover:opacity-100">

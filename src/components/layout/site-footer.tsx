@@ -29,8 +29,8 @@ export function SiteFooter() {
       <div className="container-x py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" className="inline-flex items-center" aria-label="TheYarnHook home">
-              <BrandLockup />
+            <Link href="/" className="inline-flex items-center" aria-label="The Yarn Hook home">
+              <BrandLockup layout="seal" showTagline />
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
               Small-batch yarn for crochet and knitting, dyed slowly in India. Four collections, one

@@ -12,7 +12,9 @@ import { ConceptBar } from "./concept-bar";
 import { ConceptProductStage } from "./shared-product-stage";
 
 export function ConceptCPop() {
-  const popPicks = products.filter((p) => p.projects.includes("amigurumi") || p.collectionId === "souffle").slice(0, 4);
+  const popPicks = products
+    .filter((p) => p.collectionId === "souffle" || p.projects.includes("amigurumi"))
+    .slice(0, 4);
 
   return (
     <div className="min-h-screen bg-[#FFF7EC] text-[#1E1712]">
@@ -79,10 +81,12 @@ export function ConceptCPop() {
             <div className="h-full w-full overflow-hidden rounded-[28px] border-2 border-espresso bg-paper">
               <Yarn3D
                 variant="squishy-roll"
-                colorHex="#D96977"
-                secondaryHex="#F2C879"
+                colorHex="#F5B400"
+                secondaryHex="#FBE3CC"
                 finish="chunky-puff"
-                label="Squishy rolling 3D yarn ball"
+                collectionName="Souffle"
+                shadeCode="SOU009"
+                label="Squishy bouncy 3D Souffle yarn skein"
               />
             </div>
           </motion.div>
@@ -103,10 +107,10 @@ export function ConceptCPop() {
               href={`/products/${p.slug}`}
               className="group rounded-2xl border-2 border-espresso bg-paper p-3 shadow-[4px_4px_0px_#1E1712] transition-transform hover:-translate-y-1"
             >
-              <div className="relative aspect-square overflow-hidden rounded-xl border border-espresso/20">
-                {p.image ? <Image src={p.image} alt={p.name} fill sizes="240px" className="object-cover" /> : null}
+              <div className="relative aspect-square overflow-hidden rounded-xl border border-espresso/20 bg-[#FCF9F4]">
+                {p.image ? <Image src={p.image} alt={p.name} fill sizes="240px" className="object-contain p-2.5" /> : null}
                 <span className="absolute left-2 top-2 rounded-full border border-espresso bg-[#F2C879] px-2 py-0.5 font-mono text-[10px] font-bold">
-                  #{idx + 1} POP
+                  #{idx + 1} · {p.colours[0]?.code ?? "POP"}
                 </span>
               </div>
               <p className="mt-3 font-pop text-lg font-bold">{p.name}</p>
@@ -117,7 +121,7 @@ export function ConceptCPop() {
       </section>
 
       <section id="pop-product" className="container-x py-10">
-        <ConceptProductStage concept="c" productSlug="butter-puff" />
+        <ConceptProductStage concept="c" productSlug="souffle-lowpill-yarn" />
       </section>
 
       <section className="border-t-2 border-espresso bg-paper">

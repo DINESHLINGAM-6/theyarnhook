@@ -1,7 +1,7 @@
 "use client";
 
-import type { Fibre, ProductFilters, WeightCategory } from "@/lib/commerce/types";
-import { brands, fibres, weights } from "@/lib/commerce/data";
+import type { CollectionId, Fibre, ProductFilters, WeightCategory } from "@/lib/commerce/types";
+import { brands, collections, fibres, weights } from "@/lib/commerce/data";
 import { products } from "@/lib/commerce/data";
 import { activeFilterCount, PRICE_MAX, PRICE_MIN } from "@/lib/commerce/filters";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,7 @@ interface FilterPanelProps {
   filters: ProductFilters;
   onChange: (filters: ProductFilters) => void;
   onClear: () => void;
+  showCollectionFilter?: boolean;
   className?: string;
 }
 
@@ -35,7 +36,13 @@ function toggleValue<T>(value: T, list?: T[]): T[] {
   return current.includes(value) ? current.filter((item) => item !== value) : [...current, value];
 }
 
-export function FilterPanel({ filters, onChange, onClear, className }: FilterPanelProps) {
+export function FilterPanel({
+  filters,
+  onChange,
+  onClear,
+  showCollectionFilter = true,
+  className,
+}: FilterPanelProps) {
   const count = activeFilterCount(filters);
 
   return (
@@ -54,6 +61,43 @@ export function FilterPanel({ filters, onChange, onClear, className }: FilterPan
           </button>
         ) : null}
       </div>
+
+      {showCollectionFilter ? (
+        <fieldset>
+          <legend className="mb-3 text-xs font-semibold tracking-wide text-ink">Category</legend>
+          <div className="flex flex-wrap gap-1.5">
+            {collections.map((collection) => {
+              const checked = filters.collection === collection.id;
+              return (
+                <button
+                  key={collection.id}
+                  type="button"
+                  aria-pressed={checked}
+                  onClick={() =>
+                    onChange({
+                      ...filters,
+                      collection: checked ? undefined : (collection.id as CollectionId),
+                    })
+                  }
+                  className={cn(
+                    "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors",
+                    checked
+                      ? "border-ink bg-ink text-ivory"
+                      : "border-line bg-paper text-ink-soft hover:border-ink/40",
+                  )}
+                >
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: checked ? "#FAF3EB" : collection.accent.solid }}
+                    aria-hidden
+                  />
+                  {collection.name}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+      ) : null}
 
       <fieldset>
         <legend className="mb-3 text-xs font-semibold tracking-wide text-ink">Fibre</legend>

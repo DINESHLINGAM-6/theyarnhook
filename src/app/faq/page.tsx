@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { weights } from "@/lib/commerce/data";
+import { products, weights } from "@/lib/commerce/data";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 import { Accordion, type AccordionItem } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button-link";
 
@@ -170,22 +172,42 @@ export default function FaqPage() {
               Weight numbers are a starting point, not a rule. Always swatch if the fit matters.
             </p>
             <div className="overflow-x-auto rounded-lg border border-line bg-paper">
-              <table className="w-full min-w-[520px] text-left text-sm">
+              <table className="w-full min-w-[560px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-line text-[11px] uppercase tracking-wide text-muted">
+                    <th scope="col" className="px-4 py-3 font-medium">Sample</th>
                     <th scope="col" className="px-4 py-3 font-medium">No.</th>
                     <th scope="col" className="px-4 py-3 font-medium">Name</th>
                     <th scope="col" className="px-4 py-3 font-medium">Best for</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {weights.map((weight) => (
-                    <tr key={weight.weight} className="border-b border-line last:border-b-0">
-                      <td className="px-4 py-3 font-display text-xl">{weight.weight}</td>
-                      <td className="px-4 py-3 font-medium">{weight.label}</td>
-                      <td className="px-4 py-3 text-ink-soft">{weight.blurb}</td>
-                    </tr>
-                  ))}
+                  {weights.map((weight) => {
+                    const sample = products.find((p) => p.weight === weight.weight) ?? products[0];
+                    return (
+                      <tr key={weight.weight} className="border-b border-line last:border-b-0">
+                        <td className="px-4 py-2.5">
+                          <Link
+                            href={`/products/${sample.slug}`}
+                            className="group relative block h-10 w-10 overflow-hidden rounded-md border border-line/70 bg-[#FCF9F4]"
+                            title={sample.name}
+                          >
+                            <Image
+                              src={sample.image ?? getPlaceholderCollectionImage(sample.collectionId)}
+                              alt={sample.name}
+                              fill
+                              sizes="40px"
+                              className="object-contain p-0.5 transition-transform duration-300 group-hover:scale-110"
+                              loading="lazy"
+                            />
+                          </Link>
+                        </td>
+                        <td className="px-4 py-3 font-display text-xl">{weight.weight}</td>
+                        <td className="px-4 py-3 font-medium">{weight.label}</td>
+                        <td className="px-4 py-3 text-ink-soft">{weight.blurb}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

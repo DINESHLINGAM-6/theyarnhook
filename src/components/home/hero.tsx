@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
 import { collections } from "@/lib/commerce/data";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Tilt3D } from "@/components/motion/tilt-3d";
@@ -27,10 +28,10 @@ export function Hero() {
         <div className="relative z-10">
           <Link
             href="/concepts"
-            className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-ring-blush/50 bg-paper/90 px-3 py-1 text-[11px] font-semibold tracking-wide text-crimson shadow-soft backdrop-blur transition-colors hover:bg-crimson hover:text-ivory"
+            className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-ring-blush/50 bg-paper/90 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-crimson shadow-soft backdrop-blur transition-all hover:border-crimson hover:bg-crimson hover:text-ivory"
           >
             <Sparkles size={12} aria-hidden />
-            4 Interactive UI Concepts · Open Client Showcase →
+            4 Interactive UI Concepts · Open Client Showcase
           </Link>
 
           <p className="mt-4 animate-fade-up kicker inline-flex items-center gap-2 text-ink-soft">
@@ -61,15 +62,23 @@ export function Hero() {
             </ButtonLink>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
             {collections.map((collection) => (
               <Link
                 key={collection.id}
                 href={`/collections/${collection.slug}`}
-                className="inline-flex items-center gap-2 text-xs font-medium tracking-wide transition-transform hover:-translate-y-0.5 hover:text-ink"
+                className="group inline-flex items-center gap-2 rounded-full border border-line/70 bg-paper/90 p-1 pr-3 text-xs font-medium tracking-wide transition-all hover:-translate-y-0.5 hover:border-crimson/40 hover:text-ink hover:shadow-xs"
               >
-                <span className="h-2.5 w-2.5 rounded-full border border-black/15" style={{ backgroundColor: collection.accent.solid }} aria-hidden />
-                {collection.name}
+                <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-black/10 bg-[#FCF9F4]">
+                  <Image
+                    src={collection.image ?? getPlaceholderCollectionImage(collection.id)}
+                    alt=""
+                    fill
+                    sizes="28px"
+                    className="object-contain p-0.5 transition-transform duration-300 group-hover:scale-110"
+                  />
+                </span>
+                <span className="truncate">{collection.name}</span>
               </Link>
             ))}
           </div>
@@ -85,23 +94,25 @@ export function Hero() {
               {/* Live 3D Ball & Hook Echoing Logo */}
               <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-paper/75">
                 <Yarn3D
-                  variant="ball-and-hook"
-                  colorHex="#D96977"
+                  variant="skein"
+                  colorHex="#BC436A"
                   secondaryHex="#F4DCE2"
                   finish="merino-silk"
-                  label="Interactive 3D coral yarn ball and crochet hook"
+                  collectionName="Desire"
+                  shadeCode="DSR067"
+                  label="Interactive 3D Desire yarn skein"
                 />
               </div>
 
               {/* Tight texture thumbnails with zero labels */}
               {desire.image ? (
-                <div className="pointer-events-none absolute -left-4 bottom-8 hidden h-28 w-24 -rotate-6 overflow-hidden rounded-2xl border-2 border-paper shadow-card sm:block">
-                  <Image src={desire.image} alt="" fill sizes="96px" className="object-cover" />
+                <div className="pointer-events-none absolute -left-4 bottom-8 hidden h-28 w-24 -rotate-6 overflow-hidden rounded-2xl border-2 border-paper bg-[#FCF9F4] shadow-card sm:block">
+                  <Image src={desire.image} alt="" fill sizes="96px" className="object-contain p-1.5" />
                 </div>
               ) : null}
               {milka.image ? (
-                <div className="pointer-events-none absolute -right-4 top-8 hidden h-28 w-24 rotate-6 overflow-hidden rounded-2xl border-2 border-paper shadow-card sm:block">
-                  <Image src={milka.image} alt="" fill sizes="96px" className="object-cover" />
+                <div className="pointer-events-none absolute -right-4 top-8 hidden h-28 w-24 rotate-6 overflow-hidden rounded-2xl border-2 border-paper bg-[#FCF9F4] shadow-card sm:block">
+                  <Image src={milka.image} alt="" fill sizes="96px" className="object-contain p-1.5" />
                 </div>
               ) : null}
 

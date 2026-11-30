@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { Calculator } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import type { Product } from "@/lib/commerce/types";
+import { formatINR } from "@/lib/commerce/format";
 import { Select } from "@/components/ui/select";
 
 const YARDAGE: Record<string, Record<string, number>> = {
@@ -24,18 +26,24 @@ const PROJECT_LABELS: Record<string, string> = {
 export function YarnCalculator({ product }: { product: Product }) {
   const [project, setProject] = useState("blanket");
   const [size, setSize] = useState("medium");
+  const reduce = useReducedMotion();
   const needed = YARDAGE[project][size];
   const balls = Math.ceil(needed / product.yardage);
+  const estimateCost = balls * product.price;
 
   return (
-    <div className="rounded-lg border border-line bg-oat/40 p-5">
-      <div className="flex items-center gap-2">
-        <Calculator size={16} aria-hidden className="text-brass" />
-        <h3 className="font-sans text-sm font-semibold text-ink">How much will I need?</h3>
+    <div className="rounded-xl border border-line bg-oat/40 p-5">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Calculator size={16} aria-hidden className="text-crimson" />
+          <h3 className="font-sans text-sm font-semibold text-ink">How many skeins will I need?</h3>
+        </div>
+        <span className="font-mono text-[11px] font-semibold text-ink-soft">
+          ~ {formatINR(estimateCost)} total
+        </span>
       </div>
       <p className="mt-1 text-xs leading-relaxed text-muted">
-        A rough guide based on {product.yardage} m per skein. Your gauge and stitch pattern will
-        change the final count.
+        Estimated from {product.yardage} m per 100g skein. Tension and stitch pattern may change final count.
       </p>
       <div className="mt-4 grid grid-cols-2 gap-2">
         <Select value={project} onChange={(event) => setProject(event.target.value)} aria-label="Project type">
@@ -53,7 +61,15 @@ export function YarnCalculator({ product }: { product: Product }) {
       </div>
       <div className="mt-4 flex items-end justify-between gap-4" aria-live="polite">
         <div>
-          <p className="font-display text-4xl leading-none text-ink">{balls}</p>
+          <motion.p
+            key={balls}
+            initial={reduce ? false : { y: -6, opacity: 0.4 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.25 }}
+            className="font-display text-4xl leading-none text-ink tabular-nums"
+          >
+            {balls}
+          </motion.p>
           <p className="mt-1 text-xs text-muted">
             {balls === 1 ? "skein" : "skeins"} · about {needed.toLocaleString("en-IN")} m
           </p>

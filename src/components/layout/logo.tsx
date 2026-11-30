@@ -1,8 +1,9 @@
+/* eslint-disable @next/next/no-img-element */
 import { cn } from "@/lib/utils";
 
 /**
- * Watercolour ball-and-hook brand icon sampled from /public/brand/logo-source.png.
- * Supports light and dark/reversed surfaces cleanly.
+ * Official The Yarn Hook ball-and-hook badge mark extracted from /public/brand/logo-source.jpg.
+ * Uses native <img> inside shared Server/Client headers so brand lockups never depend on client chunk loading.
  */
 export function LogoMark({
   className,
@@ -11,90 +12,80 @@ export function LogoMark({
   className?: string;
   variant?: "light" | "dark";
 }) {
-  const dark = variant === "dark";
-  const ring = dark ? "#E4BCC3" : "#BC9DA3";
-  const hook = dark ? "#E7C766" : "#1E1712";
-  const thread = dark ? "#F6B8C0" : "#7A232E";
-
+  const src = variant === "dark" ? "/brand/logo-mark-dark.png" : "/brand/logo-mark.png";
   return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <img
+      src={src}
+      alt=""
       aria-hidden
-      className={cn("h-9 w-9 shrink-0", className)}
-    >
-      <circle cx="32" cy="32" r="28" stroke={ring} strokeWidth="1.6" />
-      <path
-        d="M14 23L10 21M13 28L9 28M15 33L11 35"
-        stroke={dark ? "#FAF3EB" : "#1E1712"}
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M34 26L47 12C48.5 10.5 50.5 11.5 49.5 13.5C49 14.5 47.5 14.5 46.5 13.5"
-        stroke={hook}
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="30" cy="34" r="14.5" fill="#D96977" stroke={thread} strokeWidth="0.9" />
-      <path
-        d="M19 27C25 22 35 23 42 29M17 34C25 29 36 30 44 36M20 41C27 37 35 38 41 42"
-        stroke="#7A232E"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        opacity="0.6"
-      />
-      <path
-        d="M26 20C23 29 23 39 27 48M33 20C30 29 30 39 34 48"
-        stroke="#FFF6F8"
-        strokeWidth="1"
-        strokeLinecap="round"
-        opacity="0.45"
-      />
-      <path
-        d="M40 42C44 45 49 44 51 40C52 38 49.5 36.5 48 38C47 39 46.5 37 48 36C50 34.5 53 36.5 52 40C51 43.5 48 46 45 47C48.5 48 53 47 57 49"
-        stroke={thread}
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+      width={64}
+      height={64}
+      decoding="async"
+      className={cn("h-9 w-9 shrink-0 select-none object-contain", className)}
+    />
   );
 }
 
 /**
- * Full circular brand lockup respecting >= 4x ring thickness clearspace.
+ * Brand lockup rendered from the official circular studio illustration.
+ * - "inline" pairs the circular badge mark with the authentic hand-lettered wordmark (ideal for navbars).
+ * - "seal" renders the full circular emblem (ideal for footers, showcases, and story plaques).
  */
 export function BrandLockup({
   variant = "light",
+  layout = "inline",
   showTagline = true,
   className,
 }: {
   variant?: "light" | "dark";
+  layout?: "inline" | "seal";
   showTagline?: boolean;
   className?: string;
 }) {
   const dark = variant === "dark";
-  return (
-    <span className={cn("inline-flex items-center gap-2.5 p-1.5", className)}>
-      <LogoMark variant={variant} className="h-9 w-9 sm:h-10 sm:w-10" />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-display text-[1.28rem] sm:text-[1.42rem] tracking-tight",
-            dark ? "text-ivory" : "text-[#1E1712]",
-          )}
-        >
-          <span className="text-[0.72em] italic opacity-85 mr-1">The</span>
-          Yarn Hook
-        </span>
+
+  if (layout === "seal") {
+    return (
+      <span className={cn("inline-flex flex-col items-center p-1 text-center", className)}>
+        <img
+          src={dark ? "/brand/logo-full-dark.png" : "/brand/logo-full.png"}
+          alt="The Yarn Hook"
+          width={240}
+          height={240}
+          decoding="async"
+          className="h-28 w-28 select-none object-contain sm:h-32 sm:w-32"
+        />
         {showTagline ? (
           <span
             className={cn(
-              "mt-0.5 text-[9px] font-semibold italic tracking-[0.06em]",
-              dark ? "text-[#F6B8C0]" : "text-[#7A232E]",
+              "mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em]",
+              dark ? "text-[#F6B8C0]" : "text-[#9A2538]",
+            )}
+          >
+            Premium Crochet Yarn
+          </span>
+        ) : null}
+      </span>
+    );
+  }
+
+  return (
+    <span className={cn("inline-flex items-center gap-2 sm:gap-2.5 py-0.5 pr-1", className)}>
+      <LogoMark variant={variant} className="h-9 w-9 sm:h-11 sm:w-11" />
+      <span className="flex flex-col justify-center leading-none">
+        <img
+          src={dark ? "/brand/logo-wordmark-dark.png" : "/brand/logo-wordmark.png"}
+          alt="The Yarn Hook"
+          width={140}
+          height={64}
+          decoding="async"
+          className="h-9 w-auto max-w-[104px] select-none object-contain object-left sm:h-12 sm:max-w-[128px]"
+        />
+        {showTagline ? (
+          <span
+            className={cn(
+              "mt-0.5 text-[9px] font-semibold uppercase tracking-[0.16em]",
+              dark ? "text-[#F6B8C0]" : "text-[#9A2538]",
             )}
           >
             Premium Crochet Yarn

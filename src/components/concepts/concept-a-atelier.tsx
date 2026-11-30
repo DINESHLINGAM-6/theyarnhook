@@ -60,11 +60,13 @@ export function ConceptAAtelier() {
 
           <div className="relative mx-auto aspect-square w-full max-w-[460px] rounded-full border-2 border-ring-blush/60 bg-paper p-6 shadow-lift">
             <Yarn3D
-              variant="ball-and-hook"
-              colorHex="#D96977"
+              variant="skein"
+              colorHex="#BC436A"
               secondaryHex="#F4DCE2"
               finish="merino-silk"
-              label="Atelier 3D coral yarn ball and espresso hook"
+              collectionName="Desire"
+              shadeCode="DSR067"
+              label="Atelier 3D Desire yarn skein"
             />
           </div>
         </div>
@@ -92,8 +94,8 @@ export function ConceptAAtelier() {
               href={`/products/${p.slug}`}
               className="group rounded-2xl border border-ring-blush/40 bg-paper p-4 transition-all hover:-translate-y-1 hover:shadow-card"
             >
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-desire-tint/40">
-                {p.image ? <Image src={p.image} alt={p.name} fill sizes="320px" className="object-cover" /> : null}
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#FCF9F4]">
+                {p.image ? <Image src={p.image} alt={p.name} fill sizes="320px" className="object-contain p-3" /> : null}
               </div>
               <p className="mt-4 font-display text-2xl">{p.name}</p>
               <p className="mt-1 text-xs text-ink-soft">{p.colours.length} dye-lot shades · ₹{p.price}</p>
@@ -104,7 +106,7 @@ export function ConceptAAtelier() {
 
       {/* Interactive Shade-Code-First Product Stage */}
       <section id="atelier-product" className="container-x py-10">
-        <ConceptProductStage concept="a" productSlug="velvet-ember" />
+        <ConceptProductStage concept="a" productSlug="desire-knitting-yarn" />
       </section>
 
       {/* Shade Wall */}
