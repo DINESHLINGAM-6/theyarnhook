@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Check, ShoppingBag, Trash2, Truck, Sparkles } from "lucide-react";
+import { Check, ShoppingBag, Trash2, Truck, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getPlaceholderCollectionImage, getPlaceholderEmptyImage } from "@/lib/commerce/placeholders";
-import { getProductById } from "@/lib/commerce/provider";
+import { getAccessoryProducts, getProductById } from "@/lib/commerce/provider";
 import { formatINR } from "@/lib/commerce/format";
 import { FREE_SHIPPING_THRESHOLD } from "@/lib/commerce/data";
 import { cartCount, cartSubtotal, freeShippingRemaining, useCartStore } from "@/lib/store/cart";
@@ -33,6 +33,7 @@ export function CartDrawer() {
   const overlay = useUIStore((state) => state.overlay);
   const close = useUIStore((state) => state.close);
   const lines = useCartStore((state) => state.lines);
+  const addLine = useCartStore((state) => state.addLine);
   const removeLine = useCartStore((state) => state.removeLine);
   const setQuantity = useCartStore((state) => state.setQuantity);
   const open = overlay === "cart";
@@ -41,6 +42,9 @@ export function CartDrawer() {
   const subtotal = cartSubtotal(lines);
   const remaining = freeShippingRemaining(subtotal);
   const progress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+  const quickAccessory = getAccessoryProducts(2).find(
+    (acc) => !lines.some((line) => line.productId === acc.id),
+  );
 
   return (
     <Drawer
@@ -59,7 +63,7 @@ export function CartDrawer() {
                 <span className="tabular-nums text-muted">{progress}%</span>
               </div>
               <div
-                className="h-1.5 overflow-hidden rounded-full bg-oat"
+                className="h-2 overflow-hidden rounded-full border border-espresso/20 bg-oat"
                 role="progressbar"
                 aria-label="Free shipping progress"
                 aria-valuemin={0}
@@ -67,25 +71,55 @@ export function CartDrawer() {
                 aria-valuenow={progress}
               >
                 <motion.div
-                  className="h-full rounded-full bg-brass"
+                  className="h-full rounded-full bg-ball-coral"
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
             </div>
+            {quickAccessory ? (
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-espresso/20 bg-[#FFF7EC] p-2.5">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-espresso/15 bg-white">
+                    <Image
+                      src={quickAccessory.image ?? getPlaceholderCollectionImage(quickAccessory.collectionId)}
+                      alt=""
+                      fill
+                      sizes="36px"
+                      className="object-contain p-0.5"
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate font-pop text-xs font-bold text-ink">{quickAccessory.name}</p>
+                    <p className="font-mono text-[10px] text-crimson">{formatINR(quickAccessory.price)}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => addLine(quickAccessory.id, quickAccessory.colours[0].id, 1)}
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-espresso bg-[#F2C879] px-2.5 py-1 text-[11px] font-bold text-espresso transition hover:bg-ball-coral hover:text-white"
+                >
+                  <Plus size={11} aria-hidden /> Add
+                </button>
+              </div>
+            ) : null}
             <div className="flex items-center justify-between text-sm">
               <span className="text-ink-soft">Subtotal</span>
               <span className="font-semibold tabular-nums text-ink">{formatINR(subtotal)}</span>
             </div>
-            <ButtonLink href="/checkout" onClick={close} size="lg" className="w-full">
-              Checkout
-            </ButtonLink>
+            <Link
+              href="/checkout"
+              onClick={close}
+              className="pop-button flex w-full items-center justify-center gap-2 rounded-full bg-[#F2C879] px-6 py-3 font-pop text-sm font-bold text-espresso hover:bg-ball-coral hover:text-white"
+            >
+              Checkout with UPI / Razorpay
+            </Link>
             <div className="flex items-center justify-between text-xs">
               <Link href="/cart" onClick={close} className="text-ink-soft underline decoration-line underline-offset-4 hover:text-ink">
                 View bag
               </Link>
-              <span className="text-muted">Taxes included</span>
+              <span className="text-muted">Taxes included · COD available</span>
             </div>
           </div>
         ) : undefined

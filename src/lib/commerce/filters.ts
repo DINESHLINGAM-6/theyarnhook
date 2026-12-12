@@ -24,6 +24,7 @@ function matchesQuery(product: Product, query: string): boolean {
 export function filterProducts(list: Product[], filters: ProductFilters): Product[] {
   return list.filter((product) => {
     if (filters.collection && product.collectionId !== filters.collection) return false;
+    if (filters.productKind && product.productKind !== filters.productKind) return false;
     if (filters.fibre?.length && !filters.fibre.includes(product.fibre)) return false;
     if (filters.weight?.length && !filters.weight.includes(product.weight)) return false;
     if (filters.brand?.length && !filters.brand.includes(product.brand)) return false;

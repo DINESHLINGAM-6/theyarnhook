@@ -3,30 +3,33 @@ import { collections } from "@/lib/commerce/data";
 import { CollectionCard } from "@/components/commerce/collection-card";
 
 export const metadata: Metadata = {
-  title: "The four collections",
+  title: "All 7 Categories — Yarns & Crochet Accessories",
   description:
-    "Desire, Milka, Souffle and Plush Luxe — four moods of small-batch yarn, dyed in India.",
+    "Desire, Milka, Souffle, Plush Luxe, Cotton Candy, Imported Milk Cotton & Crochet Accessories.",
   alternates: { canonical: "/collections" },
 };
 
 export default function CollectionsPage() {
   return (
     <section className="container-x py-12 sm:py-16">
-      <p className="kicker">Four collections</p>
-      <h1 className="display mt-2 max-w-3xl text-5xl sm:text-6xl">
-        Four moods, one soft obsession.
+      <p className="font-pop text-xs font-bold uppercase tracking-wider text-crimson">
+        7 Studio Categories
+      </p>
+      <h1 className="display mt-2 max-w-3xl text-5xl sm:text-6xl text-ink">
+        Six yarn moods &amp; maker tools.
       </h1>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-soft">
-        Each collection begins with a feeling and ends with a palette. Start with the one that sounds
-        like you.
+        Explore our 6 signature yarn collections plus Crochet Accessories. Pick a category to view
+        every shade code and studio spec.
       </p>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {collections.map((collection, index) => (
           <CollectionCard
             key={collection.id}
             collection={collection}
-            variant={index === 0 || index === 3 ? "tall" : "compact"}
+            variant="compact"
+            className={index === collections.length - 1 ? "md:col-span-2 lg:col-span-3" : undefined}
           />
         ))}
       </div>

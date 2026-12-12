@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Fraunces, JetBrains_Mono, Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/wght-italic.css";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { IS_PLACEHOLDER_MODE } from "@/lib/commerce/placeholders";
 import { Providers } from "@/components/providers";
@@ -14,53 +18,23 @@ import { Grain } from "@/components/art/grain";
 import { HeartThreadScroll } from "@/components/motion/heart-thread-scroll";
 import { ConceptChromeGuard } from "@/components/layout/chrome-shell";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-pop",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-lab",
-  display: "swap",
-});
-
 const SITE_URL = "https://theyarnhook.example";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "TheYarnHook — Soft luxury yarn, dyed in India",
+    default: "TheYarnHook — Heart & Hook Pop Yarn & Crochet Studio",
     template: "%s | TheYarnHook",
   },
   description:
-    "Small-batch yarn for crochet and knitting, dyed slowly in India. Explore Desire, Milka, Souffle and Plush Luxe — four collections, one soft obsession.",
+    "Tactile yarn & crochet studio in India. Shop Desire, Milka, Souffle, Plush Luxe, Cotton Candy, Imported Milk Cotton, and Crochet Accessories with exact shade codes and UPI checkout.",
   keywords: [
     "yarn India",
     "crochet yarn",
     "knitting yarn",
-    "merino yarn",
-    "cotton yarn",
+    "milk cotton yarn",
+    "cotton candy yarn",
+    "crochet accessories",
     "TheYarnHook",
   ],
   applicationName: "TheYarnHook",
@@ -72,15 +46,16 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: "TheYarnHook",
-    title: "TheYarnHook — Soft luxury yarn, dyed in India",
+    title: "TheYarnHook — Heart & Hook Pop Yarn & Crochet Studio",
     description:
-      "Four collections of small-batch yarn for crochet and knitting. Desire, Milka, Souffle and Plush Luxe.",
+      "Seven tactile yarn & crochet categories — Desire, Milka, Souffle, Plush Luxe, Cotton Candy, Imported Milk Cotton, and Crochet Accessories.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "The Yarn Hook — soft luxury yarn" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TheYarnHook — Soft luxury yarn, dyed in India",
-    description: "Four collections of small-batch yarn for crochet and knitting.",
+    title: "TheYarnHook — Heart & Hook Pop Yarn & Crochet Studio",
+    description:
+      "Seven tactile yarn & crochet categories with shade-code previews and instant UPI checkout.",
     images: ["/og.png"],
   },
   robots: IS_PLACEHOLDER_MODE ? { index: false, follow: false } : { index: true, follow: true },
@@ -95,7 +70,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F1E8",
+  themeColor: "#FFF7EC",
   width: "device-width",
   initialScale: 1,
 };
@@ -118,7 +93,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable} ${jetbrainsMono.variable} ${bricolage.variable} ${jakarta.variable}`}>
+    <html lang="en" className="scroll-smooth">
       <body className="font-sans antialiased">
         <Providers>
           <a

@@ -5,11 +5,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "TheYarnHook",
     short_name: "TheYarnHook",
     description:
-      "Small-batch yarn for crochet and knitting, dyed slowly in India. Four collections, one soft obsession.",
+      "Heart & Hook Pop yarn & crochet studio in India — seven categories with shade-code previews and instant UPI checkout.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F7F1E8",
-    theme_color: "#F7F1E8",
+    background_color: "#FFF7EC",
+    theme_color: "#FFF7EC",
     icons: [
       {
         src: "/favicon.png",

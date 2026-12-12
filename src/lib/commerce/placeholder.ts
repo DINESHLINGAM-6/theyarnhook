@@ -32,6 +32,9 @@ export const collectionPlaceholders = {
   milka: placeholderSvg(1200, 1200, "#6B4A2C", "#FFFFFF", "Milka Collection"),
   souffle: placeholderSvg(1200, 1200, "#F2C879", "#3A2350", "Souffle Collection"),
   "plush-luxe": placeholderSvg(1200, 1200, "#3A2350", "#FFFFFF", "Plush Luxe Collection"),
+  "cotton-candy": placeholderSvg(1200, 1200, "#B8336A", "#FFFFFF", "Cotton Candy"),
+  "imported-milk-cotton": placeholderSvg(1200, 1200, "#2F6652", "#FFFFFF", "Imported Milk Cotton"),
+  "crochet-accessories": placeholderSvg(1200, 1200, "#8C5A08", "#FFFFFF", "Crochet Accessories"),
 };
 
 /** 800×800 product card images, keyed by collectionId */
@@ -40,6 +43,9 @@ export const productPlaceholders = {
   milka: placeholderSvg(800, 800, "#6B4A2C", "#FFFFFF", "Milka Yarn"),
   souffle: placeholderSvg(800, 800, "#F2C879", "#3A2350", "Souffle Yarn"),
   "plush-luxe": placeholderSvg(800, 800, "#3A2350", "#FFFFFF", "Plush Luxe Yarn"),
+  "cotton-candy": placeholderSvg(800, 800, "#B8336A", "#FFFFFF", "Cotton Candy Yarn"),
+  "imported-milk-cotton": placeholderSvg(800, 800, "#2F6652", "#FFFFFF", "Milk Cotton"),
+  "crochet-accessories": placeholderSvg(800, 800, "#8C5A08", "#FFFFFF", "Crochet Tools"),
 };
 
 /** 1200×1500 lookbook portrait images, keyed by project id */

@@ -38,7 +38,7 @@ export function Reviews() {
           return (
             <figure
               key={review.id}
-              className="flex flex-col rounded-lg border border-line bg-paper p-6 shadow-[0_1px_0_rgba(26,22,19,.02)]"
+              className="pop-card flex flex-col rounded-2xl p-6"
             >
               <RatingStars rating={review.rating} showCount={false} size={14} />
               <blockquote className="mt-3 flex-1">

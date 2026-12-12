@@ -5,12 +5,12 @@ import { Newsletter } from "./newsletter";
 import { BrandLockup } from "./logo";
 
 const shopLinks = [
-  { label: "All yarns", href: "/shop" },
+  { label: "All yarns & supplies", href: "/shop" },
   { label: "Bestsellers", href: "/shop?tags=bestseller" },
   { label: "New arrivals", href: "/shop?tags=new" },
-  { label: "Sale", href: "/shop?tags=sale" },
-  { label: "Shop by weight", href: "/shop" },
-  { label: "Shop by fibre", href: "/shop" },
+  { label: "On sale", href: "/shop?tags=sale" },
+  { label: "Shade Wall", href: "/shade-wall" },
+  { label: "Crochet Accessories", href: "/collections/crochet-accessories" },
 ];
 
 const helpLinks = [
@@ -19,13 +19,14 @@ const helpLinks = [
   { label: "Returns", href: "/policies/returns" },
   { label: "Contact", href: "/contact" },
   { label: "Our story", href: "/about" },
+  { label: "Design Concepts", href: "/concepts" },
 ];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-20 border-t border-line bg-ivory">
+    <footer className="mt-20 border-t-2 border-espresso bg-[#FFF7EC]">
       <div className="container-x py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
@@ -33,8 +34,8 @@ export function SiteFooter() {
               <BrandLockup layout="seal" showTagline />
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
-              Small-batch yarn for crochet and knitting, dyed slowly in India. Four collections, one
-              soft obsession.
+              Bengaluru&apos;s playful crochet &amp; yarn studio — seven joyful categories, exact dye-lot
+              shade codes, and instant UPI checkout.
             </p>
             <address className="mt-4 space-y-1 text-sm not-italic text-ink-soft">
               <p>Indiranagar, Bengaluru</p>
@@ -49,7 +50,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="TheYarnHook on Instagram"
-                className="grid h-9 w-9 place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-ink/40 hover:text-ink"
+                className="grid h-9 w-9 place-items-center rounded-full border-2 border-espresso/30 bg-paper text-ink transition-all hover:border-espresso hover:bg-[#F2C879]"
               >
                 <Instagram size={16} />
               </a>
@@ -58,7 +59,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="TheYarnHook on YouTube"
-                className="grid h-9 w-9 place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-ink/40 hover:text-ink"
+                className="grid h-9 w-9 place-items-center rounded-full border-2 border-espresso/30 bg-paper text-ink transition-all hover:border-espresso hover:bg-[#F2C879]"
               >
                 <Youtube size={16} />
               </a>
@@ -66,11 +67,11 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="mb-3 text-[11px] font-semibold tracking-wide text-ink">Shop</p>
+            <p className="mb-3 font-pop text-xs font-bold tracking-wide text-ink">Shop</p>
             <ul className="space-y-2 text-sm">
               {shopLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-ink-soft transition-colors hover:text-ink">
+                  <Link href={link.href} className="text-ink-soft transition-colors hover:text-crimson">
                     {link.label}
                   </Link>
                 </li>
@@ -79,15 +80,15 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="mb-3 text-[11px] font-semibold tracking-wide text-ink">Collections</p>
+            <p className="mb-3 font-pop text-xs font-bold tracking-wide text-ink">7 Categories</p>
             <ul className="space-y-2 text-sm">
               {collections.map((collection) => (
                 <li key={collection.id}>
                   <Link
                     href={`/collections/${collection.slug}`}
-                    className="inline-flex items-center gap-2 text-ink-soft transition-colors hover:text-ink"
+                    className="inline-flex items-center gap-2 text-ink-soft transition-colors hover:text-crimson"
                   >
-                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: collection.accent.solid }} aria-hidden />
+                    <span className="h-2.5 w-2.5 rounded-full border border-espresso/25" style={{ backgroundColor: collection.accent.solid }} aria-hidden />
                     {collection.name}
                   </Link>
                 </li>
@@ -96,11 +97,11 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="mb-3 text-[11px] font-semibold tracking-wide text-ink">Help</p>
+            <p className="mb-3 font-pop text-xs font-bold tracking-wide text-ink">Help</p>
             <ul className="space-y-2 text-sm">
               {helpLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-ink-soft transition-colors hover:text-ink">
+                  <Link href={link.href} className="text-ink-soft transition-colors hover:text-crimson">
                     {link.label}
                   </Link>
                 </li>
@@ -121,11 +122,17 @@ export function SiteFooter() {
             <Link href="/policies/privacy" className="hover:text-ink">Privacy</Link>
             <Link href="/policies/terms" className="hover:text-ink">Terms</Link>
           </div>
-          <p>UPI / Visa / Mastercard / RuPay</p>
+          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] font-semibold text-ink">
+            {["Razorpay", "UPI", "GPay", "PhonePe", "Visa / RuPay", "COD"].map((badge) => (
+              <span key={badge} className="rounded-md border border-espresso/25 bg-paper px-2 py-0.5">
+                {badge}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       <div aria-hidden className="overflow-hidden px-5 pb-6">
-        <p className="display select-none text-center text-[15vw] leading-[0.8] text-ink/[0.06]">
+        <p className="display select-none text-center text-[15vw] leading-[0.8] text-espresso/[0.06]">
           TheYarnHook
         </p>
       </div>

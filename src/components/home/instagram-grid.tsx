@@ -7,11 +7,11 @@ const IG_IMAGES = getPlaceholderInstagramImages();
 
 const TILES: { palette: string[]; image: string }[] = [
   { palette: collections[0].palette, image: IG_IMAGES[0] },
-  { palette: collections[1].palette, image: IG_IMAGES[1] },
-  { palette: collections[2].palette, image: IG_IMAGES[2] },
+  { palette: collections[1].palette, image: "/placeholders/cotton-candy-ccd001.jpg" },
+  { palette: collections[2].palette, image: "/placeholders/milk-cotton-imc001.jpg" },
   { palette: collections[3].palette, image: IG_IMAGES[3] },
-  { palette: ["#B98A5E", "#E7D8BF", "#6B4A2C"], image: IG_IMAGES[4] },
-  { palette: ["#F2C879", "#E8A87C", "#D98A5A"], image: IG_IMAGES[5] },
+  { palette: ["#B98A5E", "#E7D8BF", "#6B4A2C"], image: "/placeholders/acc-markers.jpg" },
+  { palette: ["#F2C879", "#E8A87C", "#D98A5A"], image: "/placeholders/acc-tote.jpg" },
 ];
 
 export function InstagramGrid() {
@@ -46,7 +46,7 @@ export function InstagramGrid() {
             target="_blank"
             rel="noreferrer noopener"
             aria-label="TheYarnHook on Instagram"
-            className="group relative aspect-square overflow-hidden rounded-md border border-line/60"
+            className="pop-card group relative aspect-square overflow-hidden rounded-2xl bg-white"
           >
             <Image
               src={tile.image}

@@ -15,7 +15,7 @@ import { useDialog } from "@/lib/hooks/use-dialog";
 import { useMounted } from "@/lib/hooks/use-mounted";
 import { useUIStore } from "@/lib/store/ui";
 
-const POPULAR = ["DSR067", "Desire", "Merino", "Cotton", "Plush Luxe", "Sale"];
+const POPULAR = ["DSR067", "Milk Cotton", "Cotton Candy", "Crochet Hooks", "Souffle", "Plush Luxe"];
 
 export function SearchOverlay() {
   const overlay = useUIStore((state) => state.overlay);

@@ -18,17 +18,17 @@ export function MobileMenu() {
     <Drawer open={open} onClose={close} title="Menu" side="left">
       <div className="space-y-8 p-5">
         <section>
-          <p className="mb-3 text-[11px] font-semibold tracking-wide text-ink">Collections</p>
+          <p className="mb-3 font-pop text-xs font-bold tracking-wide text-ink">7 Studio Categories</p>
           <ul className="space-y-1">
             {collections.map((collection) => (
               <li key={collection.id}>
                 <Link
                   href={`/collections/${collection.slug}`}
                   onClick={close}
-                  className="flex items-center justify-between gap-3 rounded-md py-2.5 transition-colors hover:bg-ink/[0.03]"
+                  className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-oat/60"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md border border-line/60 bg-[#FCF9F4]">
+                    <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-espresso/20 bg-white">
                       <Image
                         src={collection.image ?? getPlaceholderCollectionImage(collection.id)}
                         alt=""
@@ -38,11 +38,11 @@ export function MobileMenu() {
                       />
                     </span>
                     <span>
-                      <span className="block font-display text-lg leading-tight">{collection.name}</span>
+                      <span className="block font-pop text-base font-bold leading-tight text-ink">{collection.name}</span>
                       <span className="block text-[11px] text-muted">{collection.tagline}</span>
                     </span>
                   </span>
-                  <span className="text-[11px] text-muted">{getCollectionCount(collection.id)}</span>
+                  <span className="font-mono text-[11px] font-semibold text-muted">{getCollectionCount(collection.id)}</span>
                 </Link>
               </li>
             ))}

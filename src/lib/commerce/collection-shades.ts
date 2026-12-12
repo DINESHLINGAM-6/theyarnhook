@@ -143,3 +143,37 @@ export const plushPaletteSeeds: Colour[] = [
   { id: "plush-plx019", code: "PLX019", name: "Pearl Bush", hex: "#EDCCC6", inStock: true },
   { id: "plush-plx020", code: "PLX020", name: "Dark Coral", hex: "#EC7D70", inStock: true },
 ];
+
+export const cottonCandyPaletteSeeds: Colour[] = [
+  { id: "ccd001", code: "CCD001", name: "Strawberry Cloud", hex: "#F7A1B8", inStock: true },
+  { id: "ccd002", code: "CCD002", name: "Mint Taffy", hex: "#9CE0CB", inStock: true },
+  { id: "ccd003", code: "CCD003", name: "Lavender Meringue", hex: "#CDB4E8", inStock: true },
+  { id: "ccd004", code: "CCD004", name: "Sugar Sky", hex: "#9BD4F5", inStock: true },
+  { id: "ccd005", code: "CCD005", name: "Lemon Drop", hex: "#FBE58C", inStock: true },
+  { id: "ccd006", code: "CCD006", name: "Peach Fizz", hex: "#FBB496", inStock: true },
+  { id: "ccd007", code: "CCD007", name: "Bubblegum Swirl", hex: "#F279A6", inStock: true },
+  { id: "ccd008", code: "CCD008", name: "Vanilla Whip", hex: "#F9F2E4", inStock: true },
+  { id: "ccd009", code: "CCD009", name: "Lilac Mist", hex: "#DEC8F2", inStock: true },
+  { id: "ccd010", code: "CCD010", name: "Pistachio Ice", hex: "#BCE6B8", inStock: true },
+  { id: "ccd011", code: "CCD011", name: "Berry Sherbet", hex: "#D65A8E", inStock: true },
+  { id: "ccd012", code: "CCD012", name: "Cream Soda", hex: "#F4D6B8", inStock: true },
+];
+
+export const importedMilkCottonPaletteSeeds: Colour[] = [
+  { id: "imc001", code: "IMC001", name: "Matcha Sage", hex: "#8FA573", inStock: true },
+  { id: "imc002", code: "IMC002", name: "Butter Oat", hex: "#F2DEC0", inStock: true },
+  { id: "imc003", code: "IMC003", name: "Blush Terracotta", hex: "#D78A7A", inStock: true },
+  { id: "imc004", code: "IMC004", name: "Pure Milk", hex: "#F7F3EA", inStock: true },
+  { id: "imc005", code: "IMC005", name: "Dusty Rose", hex: "#C87A84", inStock: true },
+  { id: "imc006", code: "IMC006", name: "Warm Caramel", hex: "#B5784B", inStock: true },
+  { id: "imc007", code: "IMC007", name: "Cocoa Bean", hex: "#5C3D2E", inStock: true },
+  { id: "imc008", code: "IMC008", name: "Honey Mustard", hex: "#D4A338", inStock: true },
+  { id: "imc009", code: "IMC009", name: "Eucalyptus", hex: "#6F9483", inStock: true },
+  { id: "imc010", code: "IMC010", name: "Denim Slate", hex: "#526D82", inStock: true },
+  { id: "imc011", code: "IMC011", name: "Periwinkle", hex: "#8FA8D6", inStock: true },
+  { id: "imc012", code: "IMC012", name: "Taro Milk", hex: "#B59BC4", inStock: true },
+  { id: "imc013", code: "IMC013", name: "Coral Peach", hex: "#EA9986", inStock: true },
+  { id: "imc014", code: "IMC014", name: "Crimson Apple", hex: "#A82433", inStock: true },
+  { id: "imc015", code: "IMC015", name: "Warm Charcoal", hex: "#3A3634", inStock: true },
+  { id: "imc016", code: "IMC016", name: "Obsidian Black", hex: "#1B1918", inStock: true },
+];

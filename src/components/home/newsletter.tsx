@@ -54,7 +54,7 @@ export function Newsletter() {
                 e.preventDefault();
                 setSubmitted(true);
               }}
-              className="rounded-2xl border border-line/80 bg-paper/85 p-6 shadow-soft backdrop-blur sm:p-10"
+              className="pop-card rounded-3xl p-6 sm:p-10"
             >
               <div className="mb-6 text-center">
                 <p className="kicker">Studio notes</p>

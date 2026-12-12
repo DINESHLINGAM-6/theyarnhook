@@ -6,6 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Heart, Sparkles, Sun, Moon, Lamp, Search, Layers, Palette } from "lucide-react";
 import { collections, products } from "@/lib/commerce/data";
+import { getYarnCollections } from "@/lib/commerce/provider";
 import { useWishlistStore } from "@/lib/store/wishlist";
 import { Yarn3D } from "@/components/three/yarn-3d";
 import { cn } from "@/lib/utils";
@@ -35,7 +36,15 @@ type ShadeEntry = {
   inStock: boolean;
 };
 
-const FAMILY_FILTERS = ["All", "Rose & Wine", "Cream & Caramel", "Butter & Peach", "Plum & Midnight"] as const;
+const FAMILY_FILTERS = [
+  "All",
+  "Rose & Wine",
+  "Pastel & Candy",
+  "Cream & Caramel",
+  "Sage & Milk",
+  "Butter & Peach",
+  "Plum & Midnight",
+] as const;
 
 function matchesFamily(entry: ShadeEntry, family: (typeof FAMILY_FILTERS)[number]): boolean {
   if (family === "All") return true;
@@ -47,8 +56,20 @@ function matchesFamily(entry: ShadeEntry, family: (typeof FAMILY_FILTERS)[number
       )
     );
   }
-  if (family === "Cream & Caramel") return entry.collectionId === "milka" || /(cream|beige|wheat|peanut|cappucino|brown|chocolate|white)/i.test(entry.name);
-  if (family === "Butter & Peach") return entry.collectionId === "souffle" || /(yellow|orange|peach|butter|dandelion|corn|coral)/i.test(entry.name);
+  if (family === "Pastel & Candy") {
+    return (
+      entry.collectionId === "cotton-candy" ||
+      /(strawberry|mint|lavender|sugar|bubblegum|lilac|pistachio|sherbet)/i.test(entry.name)
+    );
+  }
+  if (family === "Sage & Milk") {
+    return (
+      entry.collectionId === "imported-milk-cotton" ||
+      /(matcha|eucalyptus|sage|milk|taro|denim|periwinkle|fern)/i.test(entry.name)
+    );
+  }
+  if (family === "Cream & Caramel") return entry.collectionId === "milka" || /(cream|beige|wheat|peanut|cappucino|brown|chocolate|white|oat|caramel)/i.test(entry.name);
+  if (family === "Butter & Peach") return entry.collectionId === "souffle" || /(yellow|orange|peach|butter|dandelion|corn|coral|lemon)/i.test(entry.name);
   return entry.collectionId === "plush-luxe" || /(purple|lilac|navy|midnight|black|charcoal|plum|teal|blue)/i.test(entry.name);
 }
 
@@ -66,9 +87,12 @@ export function ShadeWallView({ initialCollection }: { initialCollection?: Colle
   const toggleWishlist = useWishlistStore((s) => s.toggle);
   const wishlistIds = useWishlistStore((s) => s.ids);
 
+  const yarnCollections = useMemo(() => getYarnCollections(), []);
+
   const allShades: ShadeEntry[] = useMemo(() => {
     const list: ShadeEntry[] = [];
     for (const p of products) {
+      if (p.productKind === "accessory") continue;
       const col = collections.find((c) => c.id === p.collectionId) ?? collections[0];
       for (const c of p.colours) {
         const code = c.code ?? c.id.toUpperCase();
@@ -178,20 +202,20 @@ export function ShadeWallView({ initialCollection }: { initialCollection?: Colle
       </div>
 
       {/* Filters & Lighting Controls */}
-      <div className="mt-8 space-y-3 rounded-2xl border border-line bg-paper/90 p-4 shadow-soft">
+      <div className="pop-card mt-8 space-y-3 rounded-2xl p-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setCollectionFilter("all")}
               className={cn(
-                "cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
-                collectionFilter === "all" ? "bg-ink text-ivory" : "border border-line text-ink-soft hover:border-ink",
+                "cursor-pointer rounded-full px-3.5 py-1.5 font-pop text-xs font-bold transition-colors",
+                collectionFilter === "all" ? "bg-espresso text-ivory" : "border border-espresso/30 text-ink-soft hover:border-espresso",
               )}
             >
-              All 4 Moods ({allShades.length})
+              All 6 Yarn Lines ({allShades.length})
             </button>
-            {collections.map((c) => (
+            {yarnCollections.map((c) => (
               <button
                 key={c.id}
                 type="button"

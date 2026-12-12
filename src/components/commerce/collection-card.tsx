@@ -24,7 +24,7 @@ export function CollectionCard({ collection, variant = "compact", className }: C
     <Link
       href={`/collections/${collection.slug}`}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-xl border border-line/70 p-6 transition-all duration-500 ease-smooth hover:-translate-y-1 hover:shadow-card sm:p-8",
+        "pop-card group relative flex flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-8",
         heights[variant],
         className,
       )}
@@ -33,48 +33,41 @@ export function CollectionCard({ collection, variant = "compact", className }: C
         color: collection.accent.ink,
       }}
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-55 transition-transform duration-700 ease-smooth group-hover:scale-[1.04]"
-        style={{
-          background: `radial-gradient(110% 85% at 85% 20%, ${collection.palette[1]}33 0%, transparent 62%)`,
-        }}
-      />
-
       {collection.image ? (
-        <div className="pointer-events-none absolute -bottom-2 right-1 h-[62%] w-[48%] transition-transform duration-700 ease-smooth group-hover:scale-[1.06] sm:h-[70%] sm:w-[44%]">
+        <div className="pointer-events-none absolute -bottom-1 right-3 h-[62%] w-[48%] overflow-hidden rounded-2xl border-2 border-espresso/15 bg-white/95 transition-transform duration-500 ease-smooth group-hover:scale-[1.04] sm:h-[68%] sm:w-[42%]">
           <Image
             src={collection.image}
             alt=""
             fill
             sizes="(max-width: 768px) 50vw, 28vw"
-            className="object-contain object-bottom drop-shadow-md"
+            className="object-contain p-2"
             loading="lazy"
           />
         </div>
       ) : null}
 
       <div className="relative z-10 flex items-center justify-between gap-4">
-        <span className="inline-flex items-center gap-2 rounded-full border border-current/25 bg-paper/65 px-2.5 py-1 text-[10px] font-semibold tracking-wide backdrop-blur-sm">
+        <span className="inline-flex items-center gap-2 rounded-full border-2 border-espresso bg-paper px-3 py-1 font-pop text-[11px] font-bold text-espresso shadow-pop-sm">
           <CollectionMark symbol={collection.symbol} className="h-3.5 w-3.5" />
-          {count} yarns
+          {count} {collection.kind === "accessory" ? "items" : count === 1 ? "line" : "yarns"}
         </span>
-        <span className="grid h-9 w-9 place-items-center rounded-full border border-current/25 bg-paper/65 backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:shadow-lift">
+        <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-espresso bg-paper text-espresso transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
           <ArrowUpRight size={16} aria-hidden />
         </span>
       </div>
 
-      <div className="relative z-10 max-w-[66%] pt-10">
+      <div className="relative z-10 max-w-[54%] pt-10">
         <h3
           className={cn(
-            "display",
-            variant === "tall" ? "text-5xl sm:text-6xl lg:text-7xl" : "text-4xl sm:text-5xl",
+            "font-pop font-extrabold tracking-tight",
+            variant === "tall" ? "text-4xl sm:text-5xl lg:text-6xl" : "text-3xl sm:text-4xl",
           )}
         >
           {collection.name}
         </h3>
-        <p className="mt-3 max-w-xs text-sm leading-relaxed opacity-85">{collection.tagline}</p>
-        <div className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide underline decoration-current/40 underline-offset-4 group-hover:decoration-current">
-          Explore collection
+        <p className="mt-2.5 max-w-xs text-sm font-medium leading-relaxed opacity-90">{collection.tagline}</p>
+        <div className="mt-4 inline-flex items-center gap-1.5 font-pop text-xs font-bold underline decoration-current/45 underline-offset-4 group-hover:decoration-current">
+          Explore {collection.name}
         </div>
       </div>
     </Link>

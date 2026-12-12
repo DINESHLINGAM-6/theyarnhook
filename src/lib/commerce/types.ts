@@ -1,14 +1,28 @@
-export type CollectionId = "desire" | "milka" | "souffle" | "plush-luxe";
+export type CollectionId =
+  | "desire"
+  | "milka"
+  | "souffle"
+  | "plush-luxe"
+  | "cotton-candy"
+  | "imported-milk-cotton"
+  | "crochet-accessories";
 
-export type WeightCategory = 2 | 3 | 4 | 5 | 6 | 7;
+export type CollectionKind = "yarn" | "accessory";
 
-export type Fibre = "Cotton" | "Merino" | "Acrylic" | "Bamboo" | "Alpaca" | "Blend";
+export type WeightCategory = 0 | 2 | 3 | 4 | 5 | 6 | 7;
+
+export type Fibre = "Cotton" | "Merino" | "Acrylic" | "Bamboo" | "Alpaca" | "Blend" | "Tools";
 
 export type ProjectId = "amigurumi" | "garments" | "blankets" | "socks" | "bags" | "home";
 
 export type ProductTag = "new" | "bestseller" | "sale";
 
 export type MediaKind = "skein" | "ball" | "texture";
+
+export interface AccessorySpec {
+  label: string;
+  value: string;
+}
 
 export interface Colour {
   id: string;
@@ -30,6 +44,8 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
+  productKind: CollectionKind;
+  unitLabel: string;
   image?: string;
   brandImage?: string;
   collectionId: CollectionId;
@@ -52,6 +68,7 @@ export interface Product {
   tags: ProductTag[];
   stock: number;
   projects: ProjectId[];
+  accessorySpecs?: AccessorySpec[];
 }
 
 export interface CollectionAccent {
@@ -61,12 +78,13 @@ export interface CollectionAccent {
   on: string;
 }
 
-export type CollectionSymbol = "rose" | "milk" | "puff" | "star";
+export type CollectionSymbol = "rose" | "milk" | "puff" | "star" | "candy" | "leaf" | "hook";
 
 export interface Collection {
   id: CollectionId;
   slug: string;
   name: string;
+  kind: CollectionKind;
   image?: string;
   tagline: string;
   description: string;
@@ -102,6 +120,7 @@ export interface WeightMeta {
 
 export interface ProductFilters {
   collection?: CollectionId;
+  productKind?: CollectionKind;
   fibre?: Fibre[];
   weight?: WeightCategory[];
   brand?: string[];

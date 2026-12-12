@@ -60,9 +60,9 @@ export function ShopByProject() {
             <Link
               key={project.id}
               href={`/shop?project=${project.id}`}
-              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-paper p-5 transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-ink/30 hover:shadow-card sm:p-6"
+              className="pop-card group relative flex flex-col justify-between rounded-2xl p-5 sm:p-6"
             >
-              <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-xl border border-line/60 bg-[#FCF9F4]">
+              <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-xl border-2 border-espresso/15 bg-white">
                 <Image
                   src={image}
                   alt=""
@@ -71,24 +71,23 @@ export function ShopByProject() {
                   className="object-contain p-3 transition-transform duration-500 ease-smooth group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso/10 via-transparent to-transparent" />
                 <span
-                  className="absolute left-3 top-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/60 shadow-soft backdrop-blur"
+                  className="absolute left-3 top-3 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-espresso shadow-pop-sm"
                   style={{ backgroundColor: tint, color: "#1E1712" }}
                   aria-hidden
                 >
-                  <Icon size={15} strokeWidth={2} />
+                  <Icon size={15} strokeWidth={2.2} />
                 </span>
               </div>
               <div className="flex items-end justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <span className="block font-display text-xl leading-tight text-ink">{project.name}</span>
+                  <span className="block font-pop text-lg font-bold leading-tight text-ink">{project.name}</span>
                   <span className="mt-1 block text-xs leading-relaxed text-muted">{project.blurb}</span>
                 </div>
                 <ArrowRight
                   size={16}
                   aria-hidden
-                  className="shrink-0 text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-crimson"
+                  className="shrink-0 text-espresso transition-transform duration-300 group-hover:translate-x-1 group-hover:text-crimson"
                 />
               </div>
             </Link>

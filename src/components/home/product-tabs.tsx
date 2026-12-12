@@ -4,13 +4,14 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { getBestsellers, getNewArrivals, getSaleProducts } from "@/lib/commerce/provider";
+import { getAccessoryProducts, getBestsellers, getNewArrivals, getSaleProducts } from "@/lib/commerce/provider";
 import { ProductGrid } from "@/components/commerce/product-grid";
 import { cn } from "@/lib/utils";
 
 const TABS = [
   { id: "bestsellers", label: "Bestsellers", products: getBestsellers(8) },
   { id: "new", label: "New in", products: getNewArrivals(8) },
+  { id: "accessories", label: "Accessories", products: getAccessoryProducts(4) },
   { id: "sale", label: "On sale", products: getSaleProducts(8) },
 ] as const;
 
@@ -50,7 +51,7 @@ export function ProductTabs() {
             role="tablist"
             aria-label="Product collections"
             onKeyDown={onKeyDown}
-            className="inline-flex flex-wrap gap-1 rounded-full border border-line bg-paper p-1 shadow-soft"
+            className="inline-flex flex-wrap gap-1 rounded-full border-2 border-espresso bg-paper p-1 shadow-pop-sm"
           >
             {TABS.map((tab, index) => {
               const selected = active === tab.id;
@@ -68,15 +69,15 @@ export function ProductTabs() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(tab.id)}
                   className={cn(
-                    "relative cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition-colors",
-                    selected ? "text-ivory" : "text-ink-soft hover:text-ink",
+                    "relative cursor-pointer rounded-full px-4 py-2 font-pop text-xs font-bold transition-colors",
+                    selected ? "text-espresso" : "text-ink-soft hover:text-ink",
                   )}
                 >
                   {selected ? (
                     <motion.span
                       layoutId="home-tab-pill"
                       transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-espresso"
+                      className="absolute inset-0 rounded-full border border-espresso bg-[#F2C879]"
                       aria-hidden
                     />
                   ) : null}

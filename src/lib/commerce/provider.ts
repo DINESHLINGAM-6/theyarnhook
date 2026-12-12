@@ -5,6 +5,14 @@ export function getCollections(): Collection[] {
   return collections;
 }
 
+export function getYarnCollections(): Collection[] {
+  return collections.filter((collection) => collection.kind === "yarn");
+}
+
+export function getAccessoryProducts(limit = 4): Product[] {
+  return products.filter((product) => product.productKind === "accessory").slice(0, limit);
+}
+
 export function getCollection(slug: string): Collection | undefined {
   return collections.find((collection) => collection.slug === slug);
 }

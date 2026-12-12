@@ -3,16 +3,16 @@ import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-full font-sans font-medium tracking-wide transition-all duration-300 ease-smooth active:translate-y-px disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
+  "inline-flex items-center justify-center gap-2 rounded-full font-pop font-bold tracking-tight transition-all duration-200 ease-smooth active:translate-y-px disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
   {
     variants: {
       variant: {
-        primary: "bg-ink text-ivory shadow-soft hover:bg-ink-soft hover:shadow-lift",
-        accent: "bg-brass text-white shadow-soft hover:bg-[#8a5306] hover:shadow-lift",
-        outline: "border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-ivory",
-        ghost: "bg-transparent text-ink hover:bg-ink/5",
-        light: "border border-line bg-paper text-ink shadow-soft hover:border-ink/30 hover:shadow-lift",
-        dark: "bg-plush text-plush-on shadow-soft hover:bg-[#4a2a5a] hover:shadow-lift",
+        primary: "border-2 border-espresso bg-[#F2C879] text-espresso shadow-[3px_3px_0px_#1E1712] hover:bg-ball-coral hover:text-white",
+        accent: "border-2 border-espresso bg-ball-coral text-white shadow-[3px_3px_0px_#1E1712] hover:bg-crimson",
+        outline: "border-2 border-espresso bg-paper text-espresso hover:bg-espresso hover:text-ivory",
+        ghost: "bg-transparent text-ink hover:bg-espresso/5",
+        light: "border-2 border-espresso bg-paper text-ink shadow-[2px_2px_0px_#1E1712] hover:bg-[#F2C879]",
+        dark: "border-2 border-espresso bg-espresso text-ivory shadow-[3px_3px_0px_#D96977] hover:bg-crimson",
         plum: "bg-plush-solid text-plush-on shadow-soft hover:bg-[#4a2a5a] hover:shadow-lift",
         desire: "bg-desire-solid text-desire-on shadow-soft hover:bg-[#5f1830]",
         souffle: "bg-souffle-solid text-souffle-on shadow-soft hover:bg-[#7f3c11]",

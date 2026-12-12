@@ -22,7 +22,7 @@ export async function generateMetadata({
   const collection = getCollection(slug);
   if (!collection) return { title: "Collection not found" };
   return {
-    title: `${collection.name} yarn`,
+    title: collection.kind === "accessory" ? collection.name : `${collection.name} yarn`,
     description: collection.description,
     alternates: { canonical: `/collections/${collection.slug}` },
     openGraph: {
@@ -38,7 +38,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   if (!collection) notFound();
 
   const count = getCollectionCount(collection.id);
-  const others = collections.filter((item) => item.id !== collection.id);
+  const others = collections.filter((item) => item.id !== collection.id).slice(0, 3);
 
   return (
     <>
@@ -47,10 +47,10 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
       <section className="container-x py-10 sm:py-14">
         <Reveal once={true}>
           <div className="mb-6 flex items-baseline justify-between gap-4">
-            <h2 className="display text-3xl sm:text-4xl">
-              The {collection.name} yarns
+            <h2 className="display text-3xl sm:text-4xl text-ink">
+              {collection.kind === "accessory" ? collection.name : `${collection.name} yarns`}
             </h2>
-            <p className="text-xs text-muted">{count} of {products.length} yarns</p>
+            <p className="font-mono text-xs text-muted">{count} of {products.length} items</p>
           </div>
         </Reveal>
         <ShopView initialFilters={{ collection: collection.id }} lockCollection />

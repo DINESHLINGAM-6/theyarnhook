@@ -1,8 +1,8 @@
 const ITEMS = [
-  "Free shipping over ₹999",
-  "New: Plush Luxe midnight drops",
-  "7-day easy returns",
-  "Dyed in small batches in India",
+  "Free shipping over ₹999 across India",
+  "Razorpay Secure · UPI, GPay, PhonePe & Cards",
+  "New: Cotton Candy, Imported Milk Cotton & Crochet Accessories",
+  "60+ exact dye-lot shade codes",
 ];
 
 function Loop() {
@@ -33,9 +33,9 @@ function Group({ hidden = false }: { hidden?: boolean }) {
 
 export function AnnouncementBar() {
   return (
-    <div className="bg-ink text-ivory">
-      <div className="relative overflow-hidden py-2.5">
-        <div className="flex w-max animate-marquee text-[11px] tracking-wide will-change-transform hover:[animation-play-state:paused]">
+    <div className="border-b-2 border-espresso bg-espresso text-ivory">
+      <div className="relative overflow-hidden py-2">
+        <div className="flex w-max animate-marquee text-[11px] font-semibold tracking-wide will-change-transform hover:[animation-play-state:paused]">
           <Group />
           <Group hidden />
         </div>

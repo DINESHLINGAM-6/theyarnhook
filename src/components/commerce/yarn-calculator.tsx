@@ -27,12 +27,17 @@ export function YarnCalculator({ product }: { product: Product }) {
   const [project, setProject] = useState("blanket");
   const [size, setSize] = useState("medium");
   const reduce = useReducedMotion();
+
+  if (product.productKind === "accessory" || product.yardage <= 0) {
+    return null;
+  }
+
   const needed = YARDAGE[project][size];
   const balls = Math.ceil(needed / product.yardage);
   const estimateCost = balls * product.price;
 
   return (
-    <div className="rounded-xl border border-line bg-oat/40 p-5">
+    <div className="rounded-2xl border-2 border-espresso/20 bg-[#FBEEDB]/60 p-5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Calculator size={16} aria-hidden className="text-crimson" />

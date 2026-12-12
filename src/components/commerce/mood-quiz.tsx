@@ -9,21 +9,21 @@ import type { CollectionId } from "@/lib/commerce/types";
 
 const QUIZ_STEPS = [
   {
-    q: "What light are you crocheting in?",
+    q: "What are you crafting next?",
     options: [
-      { label: "Warm candlelight & evening drama", target: "desire" as CollectionId },
-      { label: "Slow Sunday café mornings", target: "milka" as CollectionId },
-      { label: "Bright pastel afternoon airiness", target: "souffle" as CollectionId },
-      { label: "Late-night velvet indulgence", target: "plush-luxe" as CollectionId },
+      { label: "Tight amigurumi plushies & bouquets", target: "imported-milk-cotton" as CollectionId },
+      { label: "Dreamy baby pastels & bows", target: "cotton-candy" as CollectionId },
+      { label: "Rich everyday cardigans & shawls", target: "desire" as CollectionId },
+      { label: "Warm café-toned blankets & scarves", target: "milka" as CollectionId },
     ],
   },
   {
     q: "Which stitch finish speaks to your hands?",
     options: [
-      { label: "Silky sheen & sculpted drape", target: "desire" as CollectionId },
-      { label: "Matte, rounded & forgiving cotton", target: "milka" as CollectionId },
+      { label: "Clean matte 5-ply definition", target: "imported-milk-cotton" as CollectionId },
       { label: "Cloud-soft lofty bounce", target: "souffle" as CollectionId },
-      { label: "Plush chenille with heirloom weight", target: "plush-luxe" as CollectionId },
+      { label: "Spun-sugar pastel lightness", target: "cotton-candy" as CollectionId },
+      { label: "Plush chenille velvet luxury", target: "plush-luxe" as CollectionId },
     ],
   },
 ];
@@ -44,10 +44,10 @@ export function MatchMyMoodQuiz() {
   const winner = collections.find((c) => c.id === winnerId) ?? collections[0];
 
   return (
-    <div className="rounded-2xl border border-line bg-paper p-6 shadow-soft sm:p-8">
+    <div className="pop-card rounded-3xl p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-crimson">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-espresso bg-desire-tint px-3 py-1 font-pop text-xs font-bold text-crimson">
             <Sparkles size={14} aria-hidden />
             Match My Mood
           </span>

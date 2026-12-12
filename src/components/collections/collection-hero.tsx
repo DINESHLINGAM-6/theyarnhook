@@ -32,11 +32,12 @@ export function CollectionHero({ collection, count }: CollectionHeroProps) {
   const finish =
     collection.id === "plush-luxe"
       ? "chenille"
-      : collection.id === "souffle"
+      : collection.id === "souffle" || collection.id === "cotton-candy"
         ? "chunky-puff"
-        : collection.id === "milka"
+        : collection.id === "milka" || collection.id === "imported-milk-cotton"
           ? "cotton"
           : "merino-silk";
+  const isYarn = collection.kind === "yarn";
 
   return (
     <section
@@ -86,7 +87,7 @@ export function CollectionHero({ collection, count }: CollectionHeroProps) {
             >
               <span className="inline-flex items-center gap-2 font-semibold">
                 <span className="h-2 w-2 rounded-full bg-current" aria-hidden />
-                {count} yarns in this collection
+                {count} {isYarn ? "yarns" : "kits & tools"} in this category
               </span>
               <span className="opacity-75">Signature: {collection.signature}</span>
             </motion.div>
@@ -102,32 +103,34 @@ export function CollectionHero({ collection, count }: CollectionHeroProps) {
                   <ArrowRight size={16} aria-hidden />
                 </ButtonLink>
               </Magnetic>
-              <ButtonLink href="/shade-wall" variant="outline" size="lg">
-                Inspect Shades
-                <ArrowRight size={16} aria-hidden />
-              </ButtonLink>
+              {isYarn ? (
+                <ButtonLink href="/shade-wall" variant="outline" size="lg">
+                  Inspect Shades
+                  <ArrowRight size={16} aria-hidden />
+                </ButtonLink>
+              ) : null}
             </motion.div>
           </div>
 
           <div className="relative z-10">
             <Parallax distance={24}>
               <div className="relative mx-auto aspect-square w-full max-w-[440px] sm:max-w-[500px]">
-                <div className="absolute inset-0 rounded-full border border-current/15" />
-                <div className="absolute inset-[5%] overflow-hidden rounded-full border border-white/70 bg-white shadow-2xl">
+                <div className="absolute inset-0 rounded-[36px] border-2 border-espresso/25" />
+                <div className="absolute inset-[4%] overflow-hidden rounded-[30px] border-2 border-espresso bg-white shadow-pop-lg">
                   {heroMode === "photo" && collection.image ? (
-                    <div className="relative h-full w-full p-6 sm:p-10">
+                    <div className="relative h-full w-full p-4 sm:p-6">
                       <Image
                         src={collection.image}
-                        alt={`${collection.name} signature yarn skein`}
+                        alt={`${collection.name} showcase`}
                         fill
                         sizes="(max-width: 1024px) 85vw, 440px"
-                        className="object-contain p-6 sm:p-8"
+                        className="object-contain p-3 sm:p-5"
                         priority
                       />
                     </div>
                   ) : (
                     <Yarn3D
-                      variant="skein"
+                      variant="squishy-roll"
                       colorHex={collection.accent.solid}
                       secondaryHex={collection.palette[2] ?? collection.accent.tint}
                       finish={finish}
@@ -137,8 +140,8 @@ export function CollectionHero({ collection, count }: CollectionHeroProps) {
                   )}
                 </div>
 
-                {collection.image ? (
-                  <div className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-paper/95 p-1 text-ink shadow-soft backdrop-blur">
+                {collection.image && isYarn ? (
+                  <div className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border-2 border-espresso bg-paper/95 p-1 text-ink shadow-pop-sm backdrop-blur">
                     <button
                       type="button"
                       onClick={() => setHeroMode("photo")}
@@ -146,7 +149,7 @@ export function CollectionHero({ collection, count }: CollectionHeroProps) {
                         heroMode === "photo" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink"
                       }`}
                     >
-                      <ImageIcon size={11} aria-hidden /> Skein Photo
+                      <ImageIcon size={11} aria-hidden /> Big Photo
                     </button>
                     <button
                       type="button"

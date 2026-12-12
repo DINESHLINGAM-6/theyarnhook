@@ -3,22 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --ivory: #f7f1e8;
-  --oat: #efe4d3;
-  --paper: #fffdf8;
-  --ink: #1a1613;
-  --ink-soft: #4a423b;
-  --muted: #6b6157;
-  --line: #e0d4c3;
+  --ivory: #fff7ec;
+  --oat: #fbeedb;
+  --paper: #fffdf9;
+  --ink: #1e1712;
+  --ink-soft: #4e433b;
+  --muted: #76685c;
+  --line: #e8d9c5;
   --brass: #a16207;
-  --brass-soft: #e7c766;
+  --brass-soft: #f2c879;
   --ring-blush: #bc9da3;
   --ball-coral: #d96977;
   --crimson: #7a232e;
   --espresso: #1e1712;
   --sale: #a32a2a;
   --success: #2f6b4f;
-  --header-h: 64px;
+  --font-display: "Fraunces Variable", "Georgia", serif;
+  --font-sans: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+  --font-pop: "Bricolage Grotesque Variable", "Manrope Variable", system-ui, sans-serif;
+  --font-lab: "Manrope Variable", system-ui, sans-serif;
+  --header-h: 68px;
   color-scheme: light;
 }
 
@@ -51,9 +56,9 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display), Georgia, serif;
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    font-family: var(--font-pop), var(--font-display), Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
   :focus-visible {
     outline: 2px solid var(--ink);
@@ -90,10 +95,37 @@
     }
   }
   .display {
-    font-family: var(--font-display), Georgia, serif;
-    font-weight: 400;
+    font-family: var(--font-pop), var(--font-display), Georgia, serif;
+    font-weight: 800;
     letter-spacing: -0.03em;
-    line-height: 0.92;
+    line-height: 0.96;
+  }
+  .pop-card {
+    border: 2px solid var(--espresso);
+    background: var(--paper);
+    box-shadow: 4px 4px 0px var(--espresso);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pop-card:hover {
+    transform: translate(-1px, -2px);
+    box-shadow: 6px 6px 0px var(--espresso);
+  }
+  .pop-pill {
+    border: 2px solid var(--espresso);
+    box-shadow: 2px 2px 0px var(--espresso);
+  }
+  .pop-button {
+    border: 2px solid var(--espresso);
+    box-shadow: 3px 3px 0px var(--espresso);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
+  }
+  .pop-button:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px var(--espresso);
+  }
+  .pop-button:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px var(--espresso);
   }
   .kicker {
     font-size: 0.75rem;

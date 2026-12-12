@@ -4,9 +4,9 @@ import type { CollectionId, ProductFilters, ProductTag, SortKey, WeightCategory 
 import { products } from "@/lib/commerce/data";
 
 export const metadata: Metadata = {
-  title: "Shop all yarn",
+  title: "Shop all yarn & crochet accessories",
   description:
-    "Browse all 28 small-batch yarns from TheYarnHook. Filter by collection, fibre, weight, colour and project.",
+    "Browse all 7 studio categories — Desire, Milka, Souffle, Plush Luxe, Cotton Candy, Imported Milk Cotton, and Crochet Accessories.",
   alternates: { canonical: "/shop" },
 };
 
@@ -56,13 +56,17 @@ export default async function ShopPage({
 
   return (
     <>
-      <section className="border-b border-line bg-oat/40">
-        <div className="container-x py-12 sm:py-16">
-          <p className="kicker">The shop</p>
-          <h1 className="display mt-2 max-w-2xl text-5xl sm:text-6xl">Every yarn, in one place.</h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-soft">
-            {products.length} yarns across four collections and six weights. Filter by the fibre you
-            love, the colour you're after, or the thing you're making.
+      <section className="border-b-2 border-espresso bg-[#FBEEDB]/70">
+        <div className="container-x py-10 sm:py-14">
+          <p className="font-pop text-xs font-bold uppercase tracking-wider text-crimson">
+            The Yarn &amp; Hook Shop
+          </p>
+          <h1 className="display mt-2 max-w-2xl text-4xl sm:text-6xl text-ink">
+            All 7 categories, in one place.
+          </h1>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">
+            {products.length} curated yarns and crochet tools across Desire, Milka, Souffle, Plush
+            Luxe, Cotton Candy, Imported Milk Cotton, and Crochet Accessories.
           </p>
         </div>
       </section>
