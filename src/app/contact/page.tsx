@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { collections } from "@/lib/commerce/data";
 import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 import { ContactForm } from "@/components/commerce/contact-form";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Questions about yarn, an order or a pattern? Write to TheYarnHook studio in Bengaluru.",
+  description: "Questions about yarn, an order or a pattern? Write to TheYarnHook studio in Chennai.",
   alternates: { canonical: "/contact" },
 };
 
@@ -39,9 +39,18 @@ export default function ContactPage() {
             <div className="flex gap-3">
               <Phone size={16} aria-hidden className="mt-0.5 shrink-0 text-brass" />
               <div>
-                <dt className="text-xs text-muted">Phone</dt>
-                <dd>
-                  <a href="tel:+918000000000" className="hover:text-brass">+91 80 0000 0000</a>
+                <dt className="text-xs text-muted">Phone &amp; WhatsApp</dt>
+                <dd className="flex flex-wrap items-center gap-3">
+                  <a href="tel:+919840548758" className="font-medium hover:text-brass">+91 98405 48758</a>
+                  <a
+                    href="https://wa.me/919840548758"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-crimson hover:underline"
+                  >
+                    <MessageCircle size={13} aria-hidden />
+                    Chat on WhatsApp
+                  </a>
                 </dd>
               </div>
             </div>
@@ -49,7 +58,7 @@ export default function ContactPage() {
               <MapPin size={16} aria-hidden className="mt-0.5 shrink-0 text-brass" />
               <div>
                 <dt className="text-xs text-muted">Studio</dt>
-                <dd>Indiranagar, Bengaluru 560038</dd>
+                <dd>No 24, 4th Main Road, VGP Layout Part 1, Palavakkam, Chennai - 600 041</dd>
               </div>
             </div>
             <div className="flex gap-3">

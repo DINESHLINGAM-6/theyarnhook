@@ -20,7 +20,7 @@ const groups = [
     faqs: [
       {
         q: "How long does shipping take?",
-        a: "Orders leave the studio within two working days. Standard delivery across India takes 3–6 working days after dispatch. Bengaluru is usually next day.",
+        a: "Orders leave the studio within two working days. Standard delivery across India takes 3–6 working days after dispatch. Chennai is usually next day.",
       },
       {
         q: "Do you ship outside India?",
@@ -82,7 +82,7 @@ const groups = [
     faqs: [
       {
         q: "Where is the yarn made?",
-        a: "Our own yarn is dyed and wound in Bengaluru. We also carry a small selection from independent Indian mills.",
+        a: "Our own yarn is packed and dispatched from Chennai. We also carry a small selection from independent Indian mills.",
       },
       {
         q: "Do you offer wholesale?",

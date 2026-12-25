@@ -138,8 +138,8 @@ export function DeliveryAndHelpWidget() {
       setEta({ text: "Enter a valid 6-digit Indian pincode.", valid: false });
       return;
     }
-    if (clean.startsWith("560")) {
-      setEta({ text: "Bengaluru Express: Delivery in 1–2 working days (UPI & COD available).", valid: true });
+    if (clean.startsWith("600")) {
+      setEta({ text: "Chennai Express: Delivery in 1–2 working days (Pay by UPI).", valid: true });
     } else if (/^[14567]/.test(clean)) {
       setEta({ text: "Metro Air Dispatch: Delivery in 2–3 working days · Free over ₹999.", valid: true });
     } else {
@@ -166,7 +166,7 @@ export function DeliveryAndHelpWidget() {
           maxLength={6}
           value={pin}
           onChange={(e) => setPin(e.target.value)}
-          placeholder="560038"
+          placeholder="600041"
           className="h-8 w-24 rounded-md border border-line bg-paper px-2.5 font-mono text-xs text-ink focus:border-crimson focus:outline-none"
         />
         <button
@@ -177,7 +177,7 @@ export function DeliveryAndHelpWidget() {
         </button>
         <div className="ml-auto flex items-center gap-1 text-[10px]">
           {[
-            { city: "BLR", code: "560038" },
+            { city: "MAA", code: "600041" },
             { city: "BOM", code: "400001" },
           ].map((preset) => (
             <button
@@ -200,9 +200,9 @@ export function DeliveryAndHelpWidget() {
         </p>
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-2.5 text-[11px] text-ink-soft">
-        <span>UPI (GPay/PhonePe) · Cards · Cash on Delivery</span>
+        <span>Pay by UPI (GPay, PhonePe, Paytm &amp; QR) · Tracked Speed Post</span>
         <a
-          href="https://wa.me/918000000000?text=Hi%20TheYarnHook%20Studio!%20Help%20me%20choose%20a%20yarn%20shade."
+          href="https://wa.me/919840548758?text=Hi%20TheYarnHook%20Studio!%20Help%20me%20choose%20a%20yarn%20shade."
           target="_blank"
           rel="noreferrer noopener"
           className="inline-flex items-center gap-1 font-semibold text-crimson hover:underline"

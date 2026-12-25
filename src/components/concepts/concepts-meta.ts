@@ -28,7 +28,7 @@ export const CONCEPTS_META: {
     },
     avg: "9.5",
     story:
-      "Built like an unhurried Bengaluru textile monograph: generous ivory breathing room, the 3D ball-and-hook anchored in the hero, and a continuous heart-ended thread guiding the eye down to purchase.",
+      "Built like an unhurried Chennai textile monograph: generous ivory breathing room, the 3D ball-and-hook anchored in the hero, and a continuous heart-ended thread guiding the eye down to purchase.",
     gap: "Turns yarn shopping from crowded discount tables into a calm, trusted studio atelier.",
   },
   {

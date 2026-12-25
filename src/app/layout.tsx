@@ -82,11 +82,14 @@ const organizationJsonLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/favicon.png`,
   email: "hello@theyarnhook.example",
+  telephone: "+919840548758",
   sameAs: ["https://instagram.com", "https://youtube.com"],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Bengaluru",
-    addressRegion: "Karnataka",
+    streetAddress: "No 24, 4th Main Road, VGP Layout Part 1, Palavakkam",
+    addressLocality: "Chennai",
+    addressRegion: "Tamil Nadu",
+    postalCode: "600041",
     addressCountry: "IN",
   },
 };

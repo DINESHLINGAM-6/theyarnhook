@@ -11,14 +11,14 @@ import { HFLogoReveal } from "@/components/motion/hyperframes/hf-logo-reveal";
 export const metadata: Metadata = {
   title: "Our story",
   description:
-    "TheYarnHook is a Bengaluru crochet & yarn studio across nine categories: Desire, Milka, Cotton Candy, Cotton Delight, Souffle, Plush Luxe, T-Shirt Yarn, Imported Milk Cotton, and Crochet Accessories.",
+    "TheYarnHook is a Chennai crochet & yarn studio across nine categories: Desire, Milka, Cotton Candy, Cotton Delight, Souffle, Plush Luxe, T-Shirt Yarn, Imported Milk Cotton, and Crochet Accessories.",
   alternates: { canonical: "/about" },
 };
 
 const steps = [
   { n: "01", title: "Source", body: "We buy small lots from mills we've worked with for years, and say no to anything that feels squeaky or splits." },
   { n: "02", title: "Dye", body: "Low-water dye baths, mixed by eye. We keep recipes loose so no two batches are exactly the same." },
-  { n: "03", title: "Wind", body: "Every skein is wound, weighed and labelled by hand at the studio in Indiranagar." },
+  { n: "03", title: "Wind", body: "Every skein is packed, weighed and labelled by hand at our Palavakkam studio in Chennai." },
   { n: "04", title: "Send", body: "Orders leave within two working days, wrapped in paper you can recycle or keep." },
 ];
 
@@ -32,7 +32,7 @@ export default function AboutPage() {
             We started with one hook and a colour we couldn't find.
           </h1>
           <p className="mt-5 max-w-lg text-sm leading-relaxed text-ink-soft">
-            TheYarnHook is a small yarn studio in Bengaluru. We make yarn for people who care how a
+            TheYarnHook is a small yarn studio in Chennai. We make yarn for people who care how a
             colour feels in the hand, not just how it looks on a screen.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -86,7 +86,7 @@ export default function AboutPage() {
           <div className="space-y-4 text-sm leading-relaxed text-ink-soft">
             <p>
               Meera learned to crochet from her grandmother, on a steel hook and a cone of cotton
-              that smelled faintly of the mill. Years later, back in Bengaluru, she went looking for
+              that smelled faintly of the mill. Years later, back in Chennai, she went looking for
               that same softness in a colour that felt like the city at dusk. Nothing matched.
             </p>
             <p>
@@ -98,7 +98,7 @@ export default function AboutPage() {
               We still work in small batches. We still mix by eye. And we still keep a jar of that
               first cotton on the shelf, to remember what we were chasing.
             </p>
-            <p className="text-xs text-muted">Meera and the studio, Indiranagar, Bengaluru.</p>
+            <p className="text-xs text-muted">The Yarn Hook Studio, No 24, 4th Main Road, VGP Layout Part 1, Palavakkam, Chennai - 600 041.</p>
           </div>
         </div>
       </section>

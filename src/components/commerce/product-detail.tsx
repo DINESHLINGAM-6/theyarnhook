@@ -344,7 +344,7 @@ export function ProductDetail({
             </button>
 
             <a
-              href={`https://wa.me/918000000000?text=${encodeURIComponent(
+              href={`https://wa.me/919840548758?text=${encodeURIComponent(
                 `Hi TheYarnHook! Checking shade availability for ${product.name} (${selectedColour?.code ?? ""}).`,
               )}`}
               target="_blank"
@@ -384,7 +384,7 @@ export function ProductDetail({
                   value: "shipping",
                   title: "Delivery & returns",
                   content:
-                    "Dispatched within 1–2 working days from Bengaluru. Free shipping on orders over ₹999. Unused skeins or sealed tool packs can be returned within 7 days.",
+                    "Dispatched within 1–2 working days from Chennai. Free shipping on orders over ₹999. Unused skeins or sealed tool packs can be returned within 7 days.",
                 },
               ]}
             />

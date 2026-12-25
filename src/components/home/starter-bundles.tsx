@@ -51,7 +51,7 @@ const BUNDLES: BundleSpec[] = [
     subtitle: "800 g of Aran-weight lustre across our highest-demand rose, crimson & cream shades.",
     total: 720,
     compareAt: 920,
-    image: "/placeholders/desire-dsr067.webp",
+    image: "/placeholders/desire-dsr006.webp",
     href: "/products/desire-knitting-yarn",
     lines: [
       { productId: "p00", colourId: "dsr067", quantity: 2 },

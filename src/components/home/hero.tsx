@@ -24,7 +24,7 @@ export function Hero() {
       <div className="container-x relative z-10 grid grid-cols-1 items-center gap-8 pb-8 pt-7 lg:grid-cols-[0.84fr_1.16fr] lg:gap-10 lg:py-10">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-crimson">
-            Bengaluru Craft Atelier · 9 Categories
+            Chennai Craft Atelier · 9 Categories
           </p>
 
           <h1 className="display mt-3 text-[clamp(2.35rem,4.1vw,3.75rem)] font-medium leading-[0.98] tracking-[-0.03em] text-ink">

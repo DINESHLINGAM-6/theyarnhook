@@ -36,6 +36,7 @@ export function CartDrawer() {
   const addLine = useCartStore((state) => state.addLine);
   const removeLine = useCartStore((state) => state.removeLine);
   const setQuantity = useCartStore((state) => state.setQuantity);
+  const clear = useCartStore((state) => state.clear);
   const open = overlay === "cart";
 
   const count = cartCount(lines);
@@ -116,9 +117,19 @@ export function CartDrawer() {
               Checkout with UPI
             </Link>
             <div className="flex items-center justify-between text-xs">
-              <Link href="/cart" onClick={close} className="text-ink-soft underline decoration-line underline-offset-4 hover:text-ink">
-                View bag
-              </Link>
+              <div className="flex items-center gap-3">
+                <Link href="/cart" onClick={close} className="text-ink-soft underline decoration-line underline-offset-4 hover:text-ink">
+                  View bag
+                </Link>
+                <button
+                  type="button"
+                  onClick={clear}
+                  className="inline-flex cursor-pointer items-center gap-1 text-muted transition-colors hover:text-sale"
+                >
+                  <Trash2 size={12} aria-hidden />
+                  Clear all
+                </button>
+              </div>
               <span className="text-muted">Taxes included · Tracked Speed Post</span>
             </div>
           </div>

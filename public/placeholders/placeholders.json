@@ -2,12 +2,12 @@
   "warning": "PRIVATE CONCEPT PREVIEW ONLY — Placeholder yarn texture crops isolated in /public/placeholders/. Replace every file and update this manifest before public launch.",
   "placeholderMode": true,
   "collections": {
-    "desire": "/placeholders/desire-dsr067.webp",
+    "desire": "/placeholders/desire-dsr006.webp",
     "milka": "/placeholders/milka-mla005.webp",
     "souffle": "/placeholders/souffle-sou009.webp",
     "plush-luxe": "/placeholders/plush-plx003.webp",
     "cotton-candy": "/placeholders/cotton-candy-ccd001.jpg",
-    "cotton-delight": "/placeholders/milk-cotton-imc005.webp",
+    "cotton-delight": "/placeholders/cotton-delight-cdl005.webp",
     "t-shirt-yarn": "/placeholders/t-shirt-tsy001.jpg",
     "imported-milk-cotton": "/placeholders/milk-cotton-imc001.webp",
     "crochet-accessories": "/placeholders/acc-hooks-soft.png"
@@ -39,8 +39,8 @@
       "id": "p00",
       "standsInFor": "Desire Knitting Yarn (60 Shades)",
       "collection": "desire",
-      "file": "/placeholders/desire-dsr067.webp",
-      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/DSR067_-_Medium_bafd3e00-073e-430a-9444-7190d7f89bc2.jpg?v=1789457127"
+      "file": "/placeholders/desire-dsr006.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR006.jpg?v=1753603684"
     },
     {
       "id": "p01",
@@ -354,8 +354,8 @@
       "id": "cd00",
       "standsInFor": "Ganga Cotton Delight, 100 g",
       "collection": "cotton-delight",
-      "file": "/placeholders/milk-cotton-imc005.webp",
-      "sourceUrl": "https://knittinghappiness.com/products/cotton-delight-yarn"
+      "file": "/placeholders/cotton-delight-cdl005.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/COD083.jpg?v=1786339482"
     },
     {
       "id": "ts00",
@@ -366,46 +366,213 @@
     }
   ],
   "shades": {
-    "CCD001": { "file": "/placeholders/cotton-candy-ccd001.jpg", "hex": "#F7A1B8", "title": "CCD001 Strawberry Cloud" },
-    "CCD002": { "file": "/placeholders/cotton-candy-ccd002.jpg", "hex": "#9CE0CB", "title": "CCD002 Mint Taffy" },
-    "CCD003": { "file": "/placeholders/cotton-candy-ccd003.jpg", "hex": "#CDB4E8", "title": "CCD003 Lavender Meringue" },
-    "CCD004": { "file": "/placeholders/cotton-candy-ccd004.jpg", "hex": "#9BD4F5", "title": "CCD004 Sugar Sky" },
-    "CCD005": { "file": "/placeholders/cotton-candy-ccd005.jpg", "hex": "#FBE58C", "title": "CCD005 Lemon Drop" },
-    "CCD006": { "file": "/placeholders/cotton-candy-ccd006.jpg", "hex": "#FBB496", "title": "CCD006 Peach Fizz" },
-    "CCD007": { "file": "/placeholders/cotton-candy-ccd007.webp", "hex": "#F279A6", "title": "CCD007 Bubblegum Swirl" },
-    "CCD008": { "file": "/placeholders/cotton-candy-ccd008.jpg", "hex": "#F9F2E4", "title": "CCD008 Vanilla Whip" },
-    "CCD009": { "file": "/placeholders/cotton-candy-ccd009.jpg", "hex": "#DEC8F2", "title": "CCD009 Lilac Mist" },
-    "CCD010": { "file": "/placeholders/cotton-candy-ccd010.jpg", "hex": "#BCE6B8", "title": "CCD010 Pistachio Ice" },
-    "CCD011": { "file": "/placeholders/cotton-candy-ccd011.jpg", "hex": "#D65A8E", "title": "CCD011 Berry Sherbet" },
-    "CCD012": { "file": "/placeholders/cotton-candy-ccd012.jpg", "hex": "#F4D6B8", "title": "CCD012 Cream Soda" },
-    "IMC001": { "file": "/placeholders/milk-cotton-imc001.webp", "hex": "#8FA573", "title": "IMC001 Matcha Sage" },
-    "IMC002": { "file": "/placeholders/milk-cotton-imc002.webp", "hex": "#F2DEC0", "title": "IMC002 Butter Oat" },
-    "IMC003": { "file": "/placeholders/milk-cotton-imc003.webp", "hex": "#D78A7A", "title": "IMC003 Blush Terracotta" },
-    "IMC004": { "file": "/placeholders/milk-cotton-imc004.webp", "hex": "#F7F3EA", "title": "IMC004 Pure Milk" },
-    "IMC005": { "file": "/placeholders/milk-cotton-imc005.webp", "hex": "#C87A84", "title": "IMC005 Dusty Rose" },
-    "IMC006": { "file": "/placeholders/milk-cotton-imc007.webp", "hex": "#B5784B", "title": "IMC006 Warm Caramel" },
-    "IMC007": { "file": "/placeholders/milk-cotton-imc007.webp", "hex": "#5C3D2E", "title": "IMC007 Cocoa Bean" },
-    "IMC008": { "file": "/placeholders/cotton-candy-ccd006.jpg", "hex": "#D4A338", "title": "IMC008 Honey Mustard" },
-    "IMC009": { "file": "/placeholders/milk-cotton-imc009.webp", "hex": "#6F9483", "title": "IMC009 Eucalyptus" },
-    "IMC010": { "file": "/placeholders/milk-cotton-imc011.webp", "hex": "#526D82", "title": "IMC010 Denim Slate" },
-    "IMC011": { "file": "/placeholders/milk-cotton-imc011.webp", "hex": "#8FA8D6", "title": "IMC011 Periwinkle" },
-    "IMC012": { "file": "/placeholders/milk-cotton-imc012.webp", "hex": "#B59BC4", "title": "IMC012 Taro Milk" },
-    "IMC013": { "file": "/placeholders/milk-cotton-imc003.webp", "hex": "#EA9986", "title": "IMC013 Coral Peach" },
-    "IMC014": { "file": "/placeholders/milk-cotton-imc014.webp", "hex": "#A82433", "title": "IMC014 Crimson Apple" },
-    "IMC015": { "file": "/placeholders/milk-cotton-imc016.webp", "hex": "#3A3634", "title": "IMC015 Warm Charcoal" },
-    "IMC016": { "file": "/placeholders/milk-cotton-imc016.webp", "hex": "#1B1918", "title": "IMC016 Obsidian Black" },
-    "ACC001": { "file": "/placeholders/acc-hooks-soft.png", "hex": "#2F5249", "title": "ACC001 Forest Grip 9-Pc", "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-0373.png?v=1791202054" },
-    "ACC002": { "file": "/placeholders/acc-hooks-multi.png", "hex": "#C75B7A", "title": "ACC002 Rainbow Metal 9-Pc", "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-9255.png?v=1784633678" },
-    "ACC003": { "file": "/placeholders/acc-markers.jpg", "hex": "#F7A1B8", "title": "ACC003 Pastel 20-Pack" },
-    "ACC004": { "file": "/placeholders/acc-markers-needles.webp", "hex": "#F2C879", "title": "ACC004 Honey 40-Pack" },
-    "ACC005": { "file": "/placeholders/acc-eyes.jpg", "hex": "#1E1712", "title": "ACC005 6-14mm 180-Pc Box" },
-    "ACC006": { "file": "/placeholders/acc-eyes-washers.jpg", "hex": "#4A423B", "title": "ACC006 8-18mm Jumbo Box" },
-    "ACC007": { "file": "/placeholders/acc-kit.jpg", "hex": "#2D6EA8", "title": "ACC007 Full Starter Case Kit", "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/7AF27952-38DB-4C42-AA6B-AD8A6AF7B201.jpg?v=1791461683" },
-    "ACC008": { "file": "/placeholders/acc-snips.jpg", "hex": "#D96977", "title": "ACC008 Folding Snips Add-On" },
-    "ACC009": { "file": "/placeholders/acc-winder.jpg", "hex": "#D83B2D", "title": "ACC009 Tabletop Clamp Winder", "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-0426.jpg?v=1791454219" },
-    "ACC010": { "file": "/placeholders/acc-keychain-silver.jpg", "hex": "#9CA3AF", "title": "ACC010 Silver Keychain Rings (12-Pc)", "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-8844.jpg?v=1781879526" },
-    "ACC011": { "file": "/placeholders/acc-keychain-gold.jpg", "hex": "#D4AF37", "title": "ACC011 Gold Keychain Rings (12-Pc)", "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-8843.jpg?v=1781879199" },
-    "ACC012": { "file": "/placeholders/acc-bag-hardware.jpg", "hex": "#C8A45D", "title": "ACC012 Brushed Gold Bag Hardware Set", "sourceUrl": "local://studio-generated" },
+    "CCD001": {
+      "file": "/placeholders/cotton-candy-ccd001.jpg",
+      "hex": "#F7A1B8",
+      "title": "CCD001 Strawberry Cloud"
+    },
+    "CCD002": {
+      "file": "/placeholders/cotton-candy-ccd002.jpg",
+      "hex": "#9CE0CB",
+      "title": "CCD002 Mint Taffy"
+    },
+    "CCD003": {
+      "file": "/placeholders/cotton-candy-ccd003.jpg",
+      "hex": "#CDB4E8",
+      "title": "CCD003 Lavender Meringue"
+    },
+    "CCD004": {
+      "file": "/placeholders/cotton-candy-ccd004.jpg",
+      "hex": "#9BD4F5",
+      "title": "CCD004 Sugar Sky"
+    },
+    "CCD005": {
+      "file": "/placeholders/cotton-candy-ccd005.jpg",
+      "hex": "#FBE58C",
+      "title": "CCD005 Lemon Drop"
+    },
+    "CCD006": {
+      "file": "/placeholders/cotton-candy-ccd006.jpg",
+      "hex": "#FBB496",
+      "title": "CCD006 Peach Fizz"
+    },
+    "CCD007": {
+      "file": "/placeholders/cotton-candy-ccd007.webp",
+      "hex": "#F279A6",
+      "title": "CCD007 Bubblegum Swirl"
+    },
+    "CCD008": {
+      "file": "/placeholders/cotton-candy-ccd008.jpg",
+      "hex": "#F9F2E4",
+      "title": "CCD008 Vanilla Whip"
+    },
+    "CCD009": {
+      "file": "/placeholders/cotton-candy-ccd009.jpg",
+      "hex": "#DEC8F2",
+      "title": "CCD009 Lilac Mist"
+    },
+    "CCD010": {
+      "file": "/placeholders/cotton-candy-ccd010.jpg",
+      "hex": "#BCE6B8",
+      "title": "CCD010 Pistachio Ice"
+    },
+    "CCD011": {
+      "file": "/placeholders/cotton-candy-ccd011.jpg",
+      "hex": "#D65A8E",
+      "title": "CCD011 Berry Sherbet"
+    },
+    "CCD012": {
+      "file": "/placeholders/cotton-candy-ccd012.jpg",
+      "hex": "#F4D6B8",
+      "title": "CCD012 Cream Soda"
+    },
+    "IMC001": {
+      "file": "/placeholders/milk-cotton-imc001.webp",
+      "hex": "#8FA573",
+      "title": "IMC001 Matcha Sage"
+    },
+    "IMC002": {
+      "file": "/placeholders/milk-cotton-imc002.webp",
+      "hex": "#F2DEC0",
+      "title": "IMC002 Butter Oat"
+    },
+    "IMC003": {
+      "file": "/placeholders/milk-cotton-imc003.webp",
+      "hex": "#D78A7A",
+      "title": "IMC003 Blush Terracotta"
+    },
+    "IMC004": {
+      "file": "/placeholders/milk-cotton-imc004.webp",
+      "hex": "#F7F3EA",
+      "title": "IMC004 Pure Milk"
+    },
+    "IMC005": {
+      "file": "/placeholders/milk-cotton-imc005.webp",
+      "hex": "#C87A84",
+      "title": "IMC005 Dusty Rose"
+    },
+    "IMC006": {
+      "file": "/placeholders/milk-cotton-imc007.webp",
+      "hex": "#B5784B",
+      "title": "IMC006 Warm Caramel"
+    },
+    "IMC007": {
+      "file": "/placeholders/milk-cotton-imc007.webp",
+      "hex": "#5C3D2E",
+      "title": "IMC007 Cocoa Bean"
+    },
+    "IMC008": {
+      "file": "/placeholders/cotton-candy-ccd006.jpg",
+      "hex": "#D4A338",
+      "title": "IMC008 Honey Mustard"
+    },
+    "IMC009": {
+      "file": "/placeholders/milk-cotton-imc009.webp",
+      "hex": "#6F9483",
+      "title": "IMC009 Eucalyptus"
+    },
+    "IMC010": {
+      "file": "/placeholders/milk-cotton-imc011.webp",
+      "hex": "#526D82",
+      "title": "IMC010 Denim Slate"
+    },
+    "IMC011": {
+      "file": "/placeholders/milk-cotton-imc011.webp",
+      "hex": "#8FA8D6",
+      "title": "IMC011 Periwinkle"
+    },
+    "IMC012": {
+      "file": "/placeholders/milk-cotton-imc012.webp",
+      "hex": "#B59BC4",
+      "title": "IMC012 Taro Milk"
+    },
+    "IMC013": {
+      "file": "/placeholders/milk-cotton-imc003.webp",
+      "hex": "#EA9986",
+      "title": "IMC013 Coral Peach"
+    },
+    "IMC014": {
+      "file": "/placeholders/milk-cotton-imc014.webp",
+      "hex": "#A82433",
+      "title": "IMC014 Crimson Apple"
+    },
+    "IMC015": {
+      "file": "/placeholders/milk-cotton-imc016.webp",
+      "hex": "#3A3634",
+      "title": "IMC015 Warm Charcoal"
+    },
+    "IMC016": {
+      "file": "/placeholders/milk-cotton-imc016.webp",
+      "hex": "#1B1918",
+      "title": "IMC016 Obsidian Black"
+    },
+    "ACC001": {
+      "file": "/placeholders/acc-hooks-soft.png",
+      "hex": "#2F5249",
+      "title": "ACC001 Forest Grip 9-Pc",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-0373.png?v=1791202054"
+    },
+    "ACC002": {
+      "file": "/placeholders/acc-hooks-multi.png",
+      "hex": "#C75B7A",
+      "title": "ACC002 Rainbow Metal 9-Pc",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-9255.png?v=1784633678"
+    },
+    "ACC003": {
+      "file": "/placeholders/acc-markers.jpg",
+      "hex": "#F7A1B8",
+      "title": "ACC003 Pastel 20-Pack"
+    },
+    "ACC004": {
+      "file": "/placeholders/acc-markers-needles.webp",
+      "hex": "#F2C879",
+      "title": "ACC004 Honey 40-Pack"
+    },
+    "ACC005": {
+      "file": "/placeholders/acc-eyes.jpg",
+      "hex": "#1E1712",
+      "title": "ACC005 6-14mm 180-Pc Box"
+    },
+    "ACC006": {
+      "file": "/placeholders/acc-eyes-washers.jpg",
+      "hex": "#4A423B",
+      "title": "ACC006 8-18mm Jumbo Box"
+    },
+    "ACC007": {
+      "file": "/placeholders/acc-kit.jpg",
+      "hex": "#2D6EA8",
+      "title": "ACC007 Full Starter Case Kit",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/7AF27952-38DB-4C42-AA6B-AD8A6AF7B201.jpg?v=1791461683"
+    },
+    "ACC008": {
+      "file": "/placeholders/acc-snips.jpg",
+      "hex": "#D96977",
+      "title": "ACC008 Folding Snips Add-On"
+    },
+    "ACC009": {
+      "file": "/placeholders/acc-winder.jpg",
+      "hex": "#D83B2D",
+      "title": "ACC009 Tabletop Clamp Winder",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-0426.jpg?v=1791454219"
+    },
+    "ACC010": {
+      "file": "/placeholders/acc-keychain-silver.jpg",
+      "hex": "#9CA3AF",
+      "title": "ACC010 Silver Keychain Rings (12-Pc)",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-8844.jpg?v=1781879526"
+    },
+    "ACC011": {
+      "file": "/placeholders/acc-keychain-gold.jpg",
+      "hex": "#D4AF37",
+      "title": "ACC011 Gold Keychain Rings (12-Pc)",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0821/6789/0241/files/IMG-8843.jpg?v=1781879199"
+    },
+    "ACC012": {
+      "file": "/placeholders/acc-bag-hardware.jpg",
+      "hex": "#C8A45D",
+      "title": "ACC012 Brushed Gold Bag Hardware Set",
+      "sourceUrl": "local://studio-generated"
+    },
     "DSR007": {
       "file": "/placeholders/desire-dsr007.webp",
       "hex": "#C7C8B9",
@@ -540,7 +707,7 @@
       "swatch": "/placeholders/swatch-desire-dsr017.webp"
     },
     "DSR018": {
-      "file": "/placeholders/desire-dsr018.webp",
+      "file": "/placeholders/desire-dsr018.jpg",
       "hex": "#9DA330",
       "title": "DSR018 - Celery",
       "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/DSR018.jpg?v=1753603685",
@@ -1302,25 +1469,109 @@
       "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/PLX-20.jpg?v=1775818957",
       "swatch": "/placeholders/swatch-plush-plx020.webp"
     },
-    "CDL001": { "file": "/placeholders/milk-cotton-imc001.webp", "hex": "#8FA573", "title": "CDL001 Meadow Sage" },
-    "CDL002": { "file": "/placeholders/milk-cotton-imc002.webp", "hex": "#F2DEC0", "title": "CDL002 Warm Cream" },
-    "CDL003": { "file": "/placeholders/milk-cotton-imc003.webp", "hex": "#D78A7A", "title": "CDL003 Peach Coral" },
-    "CDL004": { "file": "/placeholders/milk-cotton-imc004.webp", "hex": "#F7F3EA", "title": "CDL004 Pure White" },
-    "CDL005": { "file": "/placeholders/milk-cotton-imc005.webp", "hex": "#C87A84", "title": "CDL005 Petal Rose" },
-    "CDL006": { "file": "/placeholders/milk-cotton-imc009.webp", "hex": "#6F9483", "title": "CDL006 Seafoam Mint" },
-    "CDL007": { "file": "/placeholders/milk-cotton-imc011.webp", "hex": "#8FA8D6", "title": "CDL007 Powder Blue" },
-    "CDL008": { "file": "/placeholders/milk-cotton-imc012.webp", "hex": "#B59BC4", "title": "CDL008 Lavender Lilac" },
-    "TSY001": { "file": "/placeholders/t-shirt-tsy001.jpg", "hex": "#F3EDE0", "title": "TSY001 Ivory Cream", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY002": { "file": "/placeholders/t-shirt-tsy002.jpg", "hex": "#EBD3DA", "title": "TSY002 Baby Pink", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY003": { "file": "/placeholders/t-shirt-tsy003.jpg", "hex": "#B87D7B", "title": "TSY003 Onion Rose", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY004": { "file": "/placeholders/t-shirt-tsy004.jpg", "hex": "#F4E69E", "title": "TSY004 Butter Lemon", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY005": { "file": "/placeholders/t-shirt-tsy005.jpg", "hex": "#B80E22", "title": "TSY005 Cherry Red", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY006": { "file": "/placeholders/t-shirt-tsy006.jpg", "hex": "#56111F", "title": "TSY006 Maroon Wine", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY007": { "file": "/placeholders/t-shirt-tsy007.jpg", "hex": "#BA9FB7", "title": "TSY007 Lavender Mist", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY008": { "file": "/placeholders/t-shirt-tsy008.jpg", "hex": "#B4C6CB", "title": "TSY008 Powder Sky", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY009": { "file": "/placeholders/t-shirt-tsy009.jpg", "hex": "#2E47BD", "title": "TSY009 Cobalt Blue", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY010": { "file": "/placeholders/t-shirt-tsy010.jpg", "hex": "#1A264A", "title": "TSY010 Midnight Navy", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY011": { "file": "/placeholders/t-shirt-tsy011.jpg", "hex": "#34322B", "title": "TSY011 Espresso Coffee", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" },
-    "TSY012": { "file": "/placeholders/t-shirt-tsy012.jpg", "hex": "#242322", "title": "TSY012 Jet Black", "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn" }
+    "CDL001": {
+      "file": "/placeholders/cotton-delight-cdl001.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/COD051_-_Medium_be7d5849-857c-4e25-b0af-a1dd92726c3c.jpg?v=1789385916"
+    },
+    "CDL002": {
+      "file": "/placeholders/cotton-delight-cdl002.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/COD032s.jpg?v=1753603540"
+    },
+    "CDL003": {
+      "file": "/placeholders/cotton-delight-cdl003.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/COD043s.jpg?v=1756288399"
+    },
+    "CDL004": {
+      "file": "/placeholders/cotton-delight-cdl004.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/products/COD001.jpg?v=1775820953"
+    },
+    "CDL005": {
+      "file": "/placeholders/cotton-delight-cdl005.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/COD083.jpg?v=1786339482"
+    },
+    "CDL006": {
+      "file": "/placeholders/cotton-delight-cdl006.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/COD105.jpg?v=1786340220"
+    },
+    "CDL007": {
+      "file": "/placeholders/cotton-delight-cdl007.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/COD087.jpg?v=1786339552"
+    },
+    "CDL008": {
+      "file": "/placeholders/cotton-delight-cdl008.webp",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/0794/2065/files/COD076.jpg?v=1786339365"
+    },
+    "TSY001": {
+      "file": "/placeholders/t-shirt-tsy001.jpg",
+      "hex": "#F3EDE0",
+      "title": "TSY001 Ivory Cream",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY002": {
+      "file": "/placeholders/t-shirt-tsy002.jpg",
+      "hex": "#EBD3DA",
+      "title": "TSY002 Baby Pink",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY003": {
+      "file": "/placeholders/t-shirt-tsy003.jpg",
+      "hex": "#B87D7B",
+      "title": "TSY003 Onion Rose",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY004": {
+      "file": "/placeholders/t-shirt-tsy004.jpg",
+      "hex": "#F4E69E",
+      "title": "TSY004 Butter Lemon",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY005": {
+      "file": "/placeholders/t-shirt-tsy005.jpg",
+      "hex": "#B80E22",
+      "title": "TSY005 Cherry Red",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY006": {
+      "file": "/placeholders/t-shirt-tsy006.jpg",
+      "hex": "#56111F",
+      "title": "TSY006 Maroon Wine",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY007": {
+      "file": "/placeholders/t-shirt-tsy007.jpg",
+      "hex": "#BA9FB7",
+      "title": "TSY007 Lavender Mist",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY008": {
+      "file": "/placeholders/t-shirt-tsy008.jpg",
+      "hex": "#B4C6CB",
+      "title": "TSY008 Powder Sky",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY009": {
+      "file": "/placeholders/t-shirt-tsy009.jpg",
+      "hex": "#2E47BD",
+      "title": "TSY009 Cobalt Blue",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY010": {
+      "file": "/placeholders/t-shirt-tsy010.jpg",
+      "hex": "#1A264A",
+      "title": "TSY010 Midnight Navy",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY011": {
+      "file": "/placeholders/t-shirt-tsy011.jpg",
+      "hex": "#34322B",
+      "title": "TSY011 Espresso Coffee",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    },
+    "TSY012": {
+      "file": "/placeholders/t-shirt-tsy012.jpg",
+      "hex": "#242322",
+      "title": "TSY012 Jet Black",
+      "sourceUrl": "https://kaysonindia.in/products/tshirt-yarn"
+    }
   }
 }

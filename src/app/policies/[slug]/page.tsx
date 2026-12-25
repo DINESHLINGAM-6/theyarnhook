@@ -23,7 +23,7 @@ const policies: Policy[] = [
       {
         heading: "Processing",
         body: [
-          "Orders are packed by hand at the studio in Bengaluru, usually within two working days, Monday to Saturday. Orders placed on a Sunday or public holiday are packed the next working day.",
+          "Orders are packed by hand at the studio in Chennai, usually within two working days, Monday to Saturday. Orders placed on a Sunday or public holiday are packed the next working day.",
         ],
       },
       {

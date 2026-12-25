@@ -22,7 +22,7 @@ export function ConceptAAtelier() {
       <header className="container-x flex flex-wrap items-center justify-between gap-4 border-b border-ring-blush/40 py-5">
         <BrandLockup variant="light" />
         <p className="font-display text-sm italic text-crimson">
-          Monograph 01 · Slow-spun Bengaluru Atelier
+          Monograph 01 · Slow-spun Chennai Atelier
         </p>
       </header>
 

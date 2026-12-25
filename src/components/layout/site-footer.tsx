@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, Youtube } from "lucide-react";
+import { Instagram, MessageCircle, Phone, Youtube } from "lucide-react";
 import { collections } from "@/lib/commerce/data";
 import { Newsletter } from "./newsletter";
 import { BrandLockup } from "./logo";
@@ -35,12 +35,38 @@ export function SiteFooter() {
               <BrandLockup layout="seal" showTagline />
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
-              Bengaluru&apos;s small-batch crochet &amp; yarn studio — nine curated categories, exact
+              Chennai&apos;s small-batch crochet &amp; yarn studio — nine curated categories, exact
               dye-lot shade codes, direct UPI checkout, and tracked Speed Post orders.
             </p>
-            <address className="mt-4 space-y-1 text-sm not-italic text-ink-soft">
-              <p>Indiranagar, Bengaluru</p>
-              <a href="mailto:hello@theyarnhook.example" className="underline decoration-line underline-offset-4 hover:text-ink">
+            <address className="mt-4 space-y-1.5 text-sm not-italic text-ink-soft">
+              <p>
+                No 24, 4th Main Road, VGP Layout Part 1,
+                <br />
+                Palavakkam, Chennai - 600 041
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                <a
+                  href="tel:+919840548758"
+                  className="inline-flex items-center gap-1.5 font-medium text-ink transition-colors hover:text-crimson"
+                >
+                  <Phone size={14} className="text-crimson" aria-hidden />
+                  +91 98405 48758
+                </a>
+                <a
+                  href="https://wa.me/919840548758"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label="Chat on WhatsApp"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-crimson underline decoration-line underline-offset-4 hover:decoration-crimson"
+                >
+                  <MessageCircle size={13} aria-hidden />
+                  WhatsApp
+                </a>
+              </div>
+              <a
+                href="mailto:hello@theyarnhook.example"
+                className="block underline decoration-line underline-offset-4 hover:text-ink"
+              >
                 hello@theyarnhook.example
               </a>
               <p className="text-xs text-muted">Mon–Sat, 10am–6pm IST</p>

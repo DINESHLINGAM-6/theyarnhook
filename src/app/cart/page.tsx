@@ -186,10 +186,10 @@ export default function CartPage() {
           <button
             type="button"
             onClick={clear}
-            className="mt-4 inline-flex cursor-pointer items-center gap-1.5 text-xs text-muted transition-colors hover:text-sale"
+            className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-sale/40 hover:bg-sale/5 hover:text-sale"
           >
             <Trash2 size={13} aria-hidden />
-            Empty the bag
+            Clear all
           </button>
         </div>
 

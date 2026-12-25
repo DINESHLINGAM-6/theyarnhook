@@ -303,7 +303,7 @@ function createBellyBandTexture(
     // Back seam care icons / yarn weight specs centered around u = 0.0 / 1.0 (x = 80 and x = 944)
     const cx = w * 0.5;
 
-    // Header mini seal + "THE YARN HOOK · BENGALURU STUDIO"
+    // Header mini seal + "THE YARN HOOK · CHENNAI STUDIO"
     if (markImg) {
       ctx.drawImage(markImg, cx - 126, 26, 44, 44);
     } else {
@@ -323,7 +323,7 @@ function createBellyBandTexture(
 
     ctx.fillStyle = theme.titleColor === "#E8CB72" ? "#E8CB72" : "#B03245";
     ctx.font = "600 13px system-ui, -apple-system, 'Segoe UI', sans-serif";
-    ctx.fillText("BENGALURU STUDIO", cx - 72, 65);
+    ctx.fillText("CHENNAI STUDIO", cx - 72, 65);
 
     // Main Collection Display Title
     ctx.textAlign = "center";

@@ -52,7 +52,7 @@ export function HFLogoReveal({ className = "" }: { className?: string }) {
         transition={{ duration: 0.55, delay: 0.35 }}
         className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A2538]"
       >
-        Premium Crochet Yarn · Bengaluru Studio
+        Premium Crochet Yarn · Chennai Studio
       </motion.p>
     </div>
   );
