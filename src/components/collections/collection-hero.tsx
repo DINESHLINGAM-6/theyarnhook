@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Box, ImageIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Collection } from "@/lib/commerce/types";
 import { Parallax } from "@/components/motion/parallax";
 import { Magnetic } from "@/components/motion/magnetic";
 import { CollectionMark } from "@/components/art/collection-mark";
 import { ButtonLink } from "@/components/ui/button-link";
-import { Yarn3D } from "@/components/three/yarn-3d";
+import { getPlaceholderCollectionImage } from "@/lib/commerce/placeholders";
 
 interface CollectionHeroProps {
   collection: Collection;
@@ -27,17 +26,9 @@ const fadeUp = (delay: number, reduce: boolean | null) =>
       };
 
 export function CollectionHero({ collection, count }: CollectionHeroProps) {
-  const [heroMode, setHeroMode] = useState<"photo" | "3d">(collection.image ? "photo" : "3d");
   const reduce = useReducedMotion();
-  const finish =
-    collection.id === "plush-luxe"
-      ? "chenille"
-      : collection.id === "souffle" || collection.id === "cotton-candy"
-        ? "chunky-puff"
-        : collection.id === "milka" || collection.id === "imported-milk-cotton"
-          ? "cotton"
-          : "merino-silk";
   const isYarn = collection.kind === "yarn";
+  const heroImage = collection.image ?? getPlaceholderCollectionImage(collection.id);
 
   return (
     <section
@@ -115,53 +106,19 @@ export function CollectionHero({ collection, count }: CollectionHeroProps) {
           <div className="relative z-10">
             <Parallax distance={24}>
               <div className="relative mx-auto aspect-square w-full max-w-[440px] sm:max-w-[500px]">
-                <div className="absolute inset-0 rounded-[36px] border-2 border-espresso/25" />
-                <div className="absolute inset-[4%] overflow-hidden rounded-[30px] border-2 border-espresso bg-white shadow-pop-lg">
-                  {heroMode === "photo" && collection.image ? (
-                    <div className="relative h-full w-full p-4 sm:p-6">
-                      <Image
-                        src={collection.image}
-                        alt={`${collection.name} showcase`}
-                        fill
-                        sizes="(max-width: 1024px) 85vw, 440px"
-                        className="object-contain p-3 sm:p-5"
-                        priority
-                      />
-                    </div>
-                  ) : (
-                    <Yarn3D
-                      variant="squishy-roll"
-                      colorHex={collection.accent.solid}
-                      secondaryHex={collection.palette[2] ?? collection.accent.tint}
-                      finish={finish}
-                      collectionName={collection.name}
-                      label={`${collection.name} interactive 3D yarn showcase`}
+                <div className="absolute inset-0 rounded-[36px] border border-current/15" />
+                <div className="absolute inset-[3%] overflow-hidden rounded-[30px] border border-line bg-white shadow-lift">
+                  <div className="relative h-full w-full p-4 sm:p-6">
+                    <Image
+                      src={heroImage}
+                      alt={`${collection.name} showcase`}
+                      fill
+                      sizes="(max-width: 1024px) 85vw, 440px"
+                      className="object-contain p-3 sm:p-5"
+                      priority
                     />
-                  )}
-                </div>
-
-                {collection.image && isYarn ? (
-                  <div className="absolute left-1/2 top-3 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full border-2 border-espresso bg-paper/95 p-1 text-ink shadow-pop-sm backdrop-blur">
-                    <button
-                      type="button"
-                      onClick={() => setHeroMode("photo")}
-                      className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                        heroMode === "photo" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink"
-                      }`}
-                    >
-                      <ImageIcon size={11} aria-hidden /> Big Photo
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setHeroMode("3d")}
-                      className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                        heroMode === "3d" ? "bg-ink text-ivory" : "text-ink-soft hover:text-ink"
-                      }`}
-                    >
-                      <Box size={11} aria-hidden /> 3D View
-                    </button>
                   </div>
-                ) : null}
+                </div>
 
                 <div className="absolute -right-2 bottom-8 hidden rounded-full border border-current/15 bg-paper/90 px-4 py-2 text-[11px] font-semibold shadow-lift backdrop-blur-md sm:flex sm:items-center sm:gap-2">
                   <span

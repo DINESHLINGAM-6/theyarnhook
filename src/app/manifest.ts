@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "TheYarnHook",
     short_name: "TheYarnHook",
     description:
-      "Heart & Hook Pop yarn & crochet studio in India — seven categories with shade-code previews and instant UPI checkout.",
+      "Heart & Hook Pop yarn & crochet studio in India — nine categories with shade-code previews and instant UPI checkout.",
     start_url: "/",
     display: "standalone",
     background_color: "#FFF7EC",

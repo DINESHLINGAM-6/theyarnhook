@@ -256,11 +256,11 @@ export default function CartPage() {
             </dl>
 
             <ButtonLink href="/checkout" size="lg" className="mt-5 w-full">
-              Checkout with Razorpay &amp; UPI
+              Checkout with UPI
               <ArrowRight size={16} aria-hidden />
             </ButtonLink>
             <p className="mt-3 text-center text-[11px] text-muted">
-              Taxes included. Razorpay UPI, GPay, PhonePe, cards and COD at checkout.
+              Taxes included. Pay by UPI (GPay, PhonePe, Paytm or QR) and track via Speed Post.
             </p>
             <div className="mt-4 flex items-center justify-center gap-2 text-[11px] text-muted">
               <span className="h-1 w-1 rounded-full bg-brass" aria-hidden />

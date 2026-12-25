@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { memo, useState } from "react";
 import { Heart, ArrowRight, Check } from "lucide-react";
 import type { Product } from "@/lib/commerce/types";
 import { getCollectionById } from "@/lib/commerce/provider";
@@ -21,7 +21,7 @@ interface ProductCardProps {
   className?: string;
 }
 
-export function ProductCard({ product, className }: ProductCardProps) {
+export const ProductCard = memo(function ProductCard({ product, className }: ProductCardProps) {
   const collection = getCollectionById(product.collectionId);
   const initial = product.colours.find((colour) => colour.inStock) ?? product.colours[0];
   const [selectedId, setSelectedId] = useState(initial.id);
@@ -34,11 +34,10 @@ export function ProductCard({ product, className }: ProductCardProps) {
   const shadeQuery = encodeURIComponent(activeCode.replace(/\s+/g, ""));
   const productUrl = `/products/${product.slug}?shade=${shadeQuery}`;
 
+  const toggleWishlist = useWishlistStore((state) => state.toggle);
   const addLine = useCartStore((state) => state.addLine);
   const openCart = useUIStore((state) => state.openCart);
-  const wishlistIds = useWishlistStore((state) => state.ids);
-  const toggleWishlist = useWishlistStore((state) => state.toggle);
-  const wished = wishlistIds.includes(product.id);
+  const wished = useWishlistStore((state) => state.ids.includes(product.id));
   const discount = discountPercent(product.price, product.compareAtPrice);
   const low = product.stock > 0 && product.stock <= 8;
 
@@ -51,21 +50,19 @@ export function ProductCard({ product, className }: ProductCardProps) {
   const quickAdd = () => {
     addLine(product.id, active.id, 1);
     setJustAdded(true);
-    setTimeout(() => {
-      setJustAdded(false);
-      openCart();
-    }, 240);
+    openCart();
+    setTimeout(() => setJustAdded(false), 800);
   };
 
   return (
     <article className={cn("group relative flex flex-col", className)}>
-      <div className="pop-card relative aspect-[4/4.3] overflow-hidden rounded-2xl bg-white">
+      <div className="studio-card relative aspect-[4/4.3] overflow-hidden rounded-2xl bg-paper">
         {discount ? (
-          <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1 rounded-full border border-espresso bg-ball-coral px-2.5 py-0.5 font-mono text-[10px] font-bold text-white shadow-pop-sm">
+          <span className="absolute left-3 top-3 z-20 inline-flex items-center rounded-full bg-crimson px-2.5 py-0.5 font-mono text-[10px] font-bold text-white shadow-soft">
             -{discount}%
           </span>
         ) : product.tags.includes("new") ? (
-          <span className="absolute left-3 top-3 z-20 inline-flex items-center gap-1 rounded-full border border-espresso bg-[#F2C879] px-2.5 py-0.5 font-pop text-[10px] font-bold text-espresso shadow-pop-sm">
+          <span className="absolute left-3 top-3 z-20 inline-flex items-center rounded-full border border-line bg-ivory px-2.5 py-0.5 text-[10px] font-semibold text-ink shadow-soft">
             New
           </span>
         ) : null}
@@ -78,33 +75,33 @@ export function ProductCard({ product, className }: ProductCardProps) {
           }}
           aria-label={wished ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
           aria-pressed={wished}
-          className="absolute right-3 top-3 z-20 grid h-9 w-9 cursor-pointer place-items-center rounded-full border-2 border-espresso bg-paper text-ink shadow-pop-sm transition-all duration-200 hover:scale-105 active:scale-95 focus-ring-rich"
+          className="absolute right-3 top-3 z-20 grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-line bg-white/95 text-ink shadow-soft backdrop-blur-sm transition-all duration-200 hover:border-espresso/40 hover:scale-105 active:scale-95 focus-ring-rich"
         >
-          <Heart size={15} className={wished ? "fill-ball-coral text-ball-coral" : "text-ink"} />
+          <Heart size={15} className={wished ? "fill-crimson text-crimson" : "text-ink-soft"} />
         </button>
 
-        <Link href={productUrl} className="block h-full w-full focus-visible:outline-none">
+        <Link href={productUrl} className="block h-full w-full bg-[#FCF9F4] focus-visible:outline-none">
           <Image
             src={displayImage}
             alt={`${product.name} in ${activeCode} ${active.name}`}
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 25vw, 280px"
-            className="object-contain p-2 pb-11 transition-transform duration-500 ease-smooth group-hover:scale-105"
+            className="object-contain p-2.5 pb-11 transition-transform duration-500 ease-smooth group-hover:scale-[1.05]"
             loading="lazy"
           />
           <div className="absolute bottom-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-1.5">
-            <div className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-espresso/25 bg-paper/95 px-2.5 py-1 text-[10px] font-bold text-ink shadow-xs backdrop-blur-sm">
+            <div className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-line bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-ink shadow-xs backdrop-blur-sm">
               <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/20"
+                className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/15"
                 style={{ backgroundColor: active.hex }}
                 aria-hidden
               />
               <span className="shrink-0 font-mono">{shortCode}</span>
-              <span className="hidden truncate font-sans font-normal text-ink-soft xl:inline">
+              <span className="hidden truncate font-normal text-ink-soft xl:inline">
                 · {active.name}
               </span>
             </div>
-            <span className="shrink-0 rounded-full border border-espresso/20 bg-[#FFF7EC] px-2 py-1 font-mono text-[10px] font-semibold text-ink-soft">
+            <span className="shrink-0 rounded-full border border-line bg-white/95 px-2 py-1 font-mono text-[10px] font-medium text-muted">
               {product.colours.length} {product.productKind === "accessory" ? "opts" : "shades"}
             </span>
           </div>
@@ -114,7 +111,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       <div className="mt-3 space-y-1">
         <div className="flex items-center justify-between gap-2">
           <span
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold"
+            className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold"
             style={{ backgroundColor: collection.accent.tint, color: collection.accent.ink }}
           >
             <span
@@ -124,14 +121,14 @@ export function ProductCard({ product, className }: ProductCardProps) {
             />
             {collection.name}
           </span>
-          <span className="font-mono text-[10px] font-semibold text-muted">
+          <span className="font-mono text-[10px] font-medium text-muted">
             {product.productKind === "accessory"
               ? product.unitLabel
               : `${product.weight} · ${product.fibre}`}
           </span>
         </div>
 
-        <h3 className="font-pop text-[1rem] font-bold leading-snug text-ink line-clamp-1">
+        <h3 className="font-sans text-[0.98rem] font-semibold leading-snug text-ink line-clamp-1">
           <Link href={productUrl} className="hover:text-crimson hover:underline underline-offset-4">
             {product.name}
           </Link>
@@ -171,24 +168,24 @@ export function ProductCard({ product, className }: ProductCardProps) {
           disabled={!active.inStock}
           aria-label={`Add ${product.name} shade ${activeCode} ${active.name} to bag`}
           className={cn(
-            "pop-button inline-flex min-h-[38px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 font-pop text-[11px] font-bold transition-all duration-200",
+            "inline-flex min-h-[40px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold shadow-soft transition-all duration-200 active:scale-[0.98]",
             justAdded
               ? "bg-success text-ivory"
-              : "bg-[#F2C879] text-espresso hover:bg-ball-coral hover:text-white",
+              : "bg-espresso text-ivory hover:bg-crimson hover:shadow-card",
             !active.inStock && "cursor-not-allowed opacity-50",
           )}
         >
           {justAdded ? (
             <>
-              <Check size={13} aria-hidden /> Added ♡
+              <Check size={13} aria-hidden /> Added
             </>
           ) : (
-            <>Add {shortCode}</>
+            <>+ Add {shortCode}</>
           )}
         </button>
         <Link
           href={productUrl}
-          className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1 rounded-full border-2 border-espresso bg-paper px-3 py-1.5 font-pop text-[11px] font-bold text-ink transition-colors duration-200 hover:bg-espresso hover:text-ivory focus-ring-rich"
+          className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1 rounded-full border border-line bg-paper px-3.5 py-2 text-xs font-semibold text-ink transition-colors duration-200 hover:border-espresso/40 hover:bg-oat focus-ring-rich"
         >
           {product.productKind === "accessory" ? "View" : "Shades"}
           <ArrowRight size={12} aria-hidden />
@@ -196,4 +193,4 @@ export function ProductCard({ product, className }: ProductCardProps) {
       </div>
     </article>
   );
-}
+});

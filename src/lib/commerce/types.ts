@@ -4,6 +4,8 @@ export type CollectionId =
   | "souffle"
   | "plush-luxe"
   | "cotton-candy"
+  | "cotton-delight"
+  | "t-shirt-yarn"
   | "imported-milk-cotton"
   | "crochet-accessories";
 

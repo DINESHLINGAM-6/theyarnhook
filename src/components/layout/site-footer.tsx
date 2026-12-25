@@ -14,6 +14,7 @@ const shopLinks = [
 ];
 
 const helpLinks = [
+  { label: "Track your order", href: "/track-order" },
   { label: "FAQ", href: "/faq" },
   { label: "Shipping", href: "/policies/shipping" },
   { label: "Returns", href: "/policies/returns" },
@@ -26,7 +27,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-20 border-t-2 border-espresso bg-[#FFF7EC]">
+    <footer className="mt-16 border-t border-line bg-ivory">
       <div className="container-x py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
@@ -34,8 +35,8 @@ export function SiteFooter() {
               <BrandLockup layout="seal" showTagline />
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
-              Bengaluru&apos;s playful crochet &amp; yarn studio — seven joyful categories, exact dye-lot
-              shade codes, and instant UPI checkout.
+              Bengaluru&apos;s small-batch crochet &amp; yarn studio — nine curated categories, exact
+              dye-lot shade codes, direct UPI checkout, and tracked Speed Post orders.
             </p>
             <address className="mt-4 space-y-1 text-sm not-italic text-ink-soft">
               <p>Indiranagar, Bengaluru</p>
@@ -50,7 +51,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="TheYarnHook on Instagram"
-                className="grid h-9 w-9 place-items-center rounded-full border-2 border-espresso/30 bg-paper text-ink transition-all hover:border-espresso hover:bg-[#F2C879]"
+                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper text-ink transition-all hover:border-espresso/40 hover:bg-oat"
               >
                 <Instagram size={16} />
               </a>
@@ -59,7 +60,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="TheYarnHook on YouTube"
-                className="grid h-9 w-9 place-items-center rounded-full border-2 border-espresso/30 bg-paper text-ink transition-all hover:border-espresso hover:bg-[#F2C879]"
+                className="grid h-9 w-9 place-items-center rounded-full border border-line bg-paper text-ink transition-all hover:border-espresso/40 hover:bg-oat"
               >
                 <Youtube size={16} />
               </a>
@@ -67,7 +68,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="mb-3 font-pop text-xs font-bold tracking-wide text-ink">Shop</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Shop</p>
             <ul className="space-y-2 text-sm">
               {shopLinks.map((link) => (
                 <li key={link.label}>
@@ -80,7 +81,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="mb-3 font-pop text-xs font-bold tracking-wide text-ink">7 Categories</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">9 Categories</p>
             <ul className="space-y-2 text-sm">
               {collections.map((collection) => (
                 <li key={collection.id}>
@@ -88,7 +89,7 @@ export function SiteFooter() {
                     href={`/collections/${collection.slug}`}
                     className="inline-flex items-center gap-2 text-ink-soft transition-colors hover:text-crimson"
                   >
-                    <span className="h-2.5 w-2.5 rounded-full border border-espresso/25" style={{ backgroundColor: collection.accent.solid }} aria-hidden />
+                    <span className="h-2.5 w-2.5 rounded-full border border-espresso/20" style={{ backgroundColor: collection.accent.solid }} aria-hidden />
                     {collection.name}
                   </Link>
                 </li>
@@ -97,7 +98,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="mb-3 font-pop text-xs font-bold tracking-wide text-ink">Help</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Help</p>
             <ul className="space-y-2 text-sm">
               {helpLinks.map((link) => (
                 <li key={link.label}>
@@ -123,7 +124,7 @@ export function SiteFooter() {
             <Link href="/policies/terms" className="hover:text-ink">Terms</Link>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] font-semibold text-ink">
-            {["Razorpay", "UPI", "GPay", "PhonePe", "Visa / RuPay", "COD"].map((badge) => (
+            {["UPI", "GPay", "PhonePe", "Paytm", "Speed Post"].map((badge) => (
               <span key={badge} className="rounded-md border border-espresso/25 bg-paper px-2 py-0.5">
                 {badge}
               </span>

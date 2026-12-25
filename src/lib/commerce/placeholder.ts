@@ -33,6 +33,8 @@ export const collectionPlaceholders = {
   souffle: placeholderSvg(1200, 1200, "#F2C879", "#3A2350", "Souffle Collection"),
   "plush-luxe": placeholderSvg(1200, 1200, "#3A2350", "#FFFFFF", "Plush Luxe Collection"),
   "cotton-candy": placeholderSvg(1200, 1200, "#B8336A", "#FFFFFF", "Cotton Candy"),
+  "cotton-delight": placeholderSvg(1200, 1200, "#C75B7A", "#FFFFFF", "Cotton Delight"),
+  "t-shirt-yarn": placeholderSvg(1200, 1200, "#A9442E", "#FFFFFF", "T-Shirt Yarn"),
   "imported-milk-cotton": placeholderSvg(1200, 1200, "#2F6652", "#FFFFFF", "Imported Milk Cotton"),
   "crochet-accessories": placeholderSvg(1200, 1200, "#8C5A08", "#FFFFFF", "Crochet Accessories"),
 };
@@ -44,6 +46,8 @@ export const productPlaceholders = {
   souffle: placeholderSvg(800, 800, "#F2C879", "#3A2350", "Souffle Yarn"),
   "plush-luxe": placeholderSvg(800, 800, "#3A2350", "#FFFFFF", "Plush Luxe Yarn"),
   "cotton-candy": placeholderSvg(800, 800, "#B8336A", "#FFFFFF", "Cotton Candy Yarn"),
+  "cotton-delight": placeholderSvg(800, 800, "#C75B7A", "#FFFFFF", "Cotton Delight Yarn"),
+  "t-shirt-yarn": placeholderSvg(800, 800, "#A9442E", "#FFFFFF", "T-Shirt Yarn"),
   "imported-milk-cotton": placeholderSvg(800, 800, "#2F6652", "#FFFFFF", "Milk Cotton"),
   "crochet-accessories": placeholderSvg(800, 800, "#8C5A08", "#FFFFFF", "Crochet Tools"),
 };

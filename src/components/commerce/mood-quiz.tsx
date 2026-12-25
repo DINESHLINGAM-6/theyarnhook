@@ -15,6 +15,7 @@ const QUIZ_STEPS = [
       { label: "Dreamy baby pastels & bows", target: "cotton-candy" as CollectionId },
       { label: "Rich everyday cardigans & shawls", target: "desire" as CollectionId },
       { label: "Warm café-toned blankets & scarves", target: "milka" as CollectionId },
+      { label: "Structured totes, baskets & coasters", target: "t-shirt-yarn" as CollectionId },
     ],
   },
   {
@@ -24,6 +25,7 @@ const QUIZ_STEPS = [
       { label: "Cloud-soft lofty bounce", target: "souffle" as CollectionId },
       { label: "Spun-sugar pastel lightness", target: "cotton-candy" as CollectionId },
       { label: "Plush chenille velvet luxury", target: "plush-luxe" as CollectionId },
+      { label: "Crisp breathable combed cotton", target: "cotton-delight" as CollectionId },
     ],
   },
 ];

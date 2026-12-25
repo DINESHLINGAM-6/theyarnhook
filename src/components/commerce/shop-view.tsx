@@ -35,11 +35,19 @@ export function ShopView({
   const [filters, setFilters] = useState<ProductFilters>(initialFilters);
   const [sort, setSort] = useState<SortKey>(initialSort);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(16);
 
   const results = useMemo(
     () => sortProducts(filterProducts(products, { ...filters, query }), sort),
     [filters, query, sort],
   );
+
+  useEffect(() => {
+    setVisibleCount(16);
+  }, [filters, query, sort]);
+
+  const visibleResults = results.slice(0, visibleCount);
+  const hasMore = results.length > visibleResults.length;
 
   const count = activeFilterCount(filters);
 
@@ -148,7 +156,7 @@ export function ShopView({
                 : "border-espresso/20 bg-paper text-ink-soft hover:border-espresso hover:text-ink",
             )}
           >
-            All 7 Categories
+            All 9 Categories
             <span className="opacity-70">({products.length})</span>
           </button>
           {collections.map((collection) => {
@@ -265,7 +273,19 @@ export function ShopView({
           </p>
 
           {results.length > 0 ? (
-            <ProductGrid products={results} />
+            <>
+              <ProductGrid products={visibleResults} />
+              {hasMore ? (
+                <div className="mt-10 flex justify-center">
+                  <Button
+                    variant="outline"
+                    onClick={() => setVisibleCount((prev) => prev + 16)}
+                  >
+                    Load more yarns ({results.length - visibleResults.length} remaining)
+                  </Button>
+                </div>
+              ) : null}
+            </>
           ) : (
             <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-line bg-paper/60 px-6 py-16 text-center sm:py-20">
               <div className="relative h-28 w-28 overflow-hidden rounded-full border border-line bg-[#FCF9F4] shadow-sm">

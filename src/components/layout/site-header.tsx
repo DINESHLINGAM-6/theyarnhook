@@ -15,15 +15,15 @@ import { BrandLockup } from "./logo";
 import { cn } from "@/lib/utils";
 
 const iconButton =
-  "relative grid h-9 w-9 sm:h-10 sm:w-10 cursor-pointer place-items-center rounded-full border-2 border-transparent text-ink transition-all hover:border-espresso hover:bg-[#F2C879]/40";
+  "relative grid h-9 w-9 sm:h-10 sm:w-10 cursor-pointer place-items-center rounded-full border border-transparent text-ink transition-all hover:border-line hover:bg-oat/80";
 
 const navLink =
-  "whitespace-nowrap rounded-full px-2.5 py-1.5 font-pop text-[13px] font-semibold text-ink-soft transition-colors hover:bg-oat hover:text-ink";
+  "whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-[13px] font-medium text-ink-soft transition-colors hover:bg-oat/80 hover:text-ink";
 
 function Count({ value }: { value: number }) {
   if (value <= 0) return null;
   return (
-    <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full border border-espresso bg-ball-coral px-1 font-mono text-[9px] font-bold text-white">
+    <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-crimson px-1 font-mono text-[9px] font-bold text-white">
       {value}
     </span>
   );
@@ -49,7 +49,7 @@ export function SiteHeader() {
   const accessoryCategories = collections.filter((c) => c.kind === "accessory");
 
   return (
-    <header className="sticky top-0 z-50 border-b-2 border-espresso bg-[#FFF7EC]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md">
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-2 sm:gap-4">
         <Link href="/" className="inline-flex shrink-0 items-center" aria-label="TheYarnHook home">
           <BrandLockup showTagline={false} />
@@ -85,7 +85,7 @@ export function SiteHeader() {
               onClick={() => setMegaOpen((v) => !v)}
               className={cn(navLink, "inline-flex cursor-pointer items-center gap-1")}
             >
-              All 7 Categories
+              All 9 Categories
               <ChevronDown size={13} aria-hidden className={cn("transition-transform duration-300", megaOpen && "rotate-180")} />
             </button>
 
@@ -98,11 +98,11 @@ export function SiteHeader() {
                 megaOpen && "!visible !opacity-100"
               )}
             >
-              <div className="overflow-hidden rounded-2xl border-2 border-espresso bg-paper shadow-pop-lg">
+              <div className="overflow-hidden rounded-2xl border border-line bg-paper shadow-lift">
                 <div className="grid gap-6 p-5 lg:grid-cols-[1.45fr_1fr]">
                   <div>
                     <p className="mb-3 font-pop text-xs font-bold tracking-wide text-crimson">
-                      6 Yarn Collections + Crochet Accessories
+                      8 Yarn Collections + Crochet Accessories
                     </p>
                     <div className="grid gap-2 sm:grid-cols-2">
                       {[...yarnCategories, ...accessoryCategories].map((collection) => (
@@ -137,7 +137,7 @@ export function SiteHeader() {
                       onClick={() => setMegaOpen(false)}
                       className="mt-3 inline-flex items-center gap-1.5 font-pop text-xs font-bold text-crimson underline decoration-line underline-offset-4 hover:decoration-crimson"
                     >
-                      Explore all 7 categories
+                      Explore all 9 categories
                       <ArrowRight size={13} aria-hidden />
                     </Link>
                   </div>
@@ -174,8 +174,8 @@ export function SiteHeader() {
                         ))}
                       </ul>
                     </div>
-                    <div className="rounded-xl border border-espresso/20 bg-desire-tint/40 p-3 text-xs">
-                      <p className="font-pop font-bold text-ink">Heart &amp; Hook Club</p>
+                    <div className="rounded-xl border border-line bg-desire-tint/35 p-3 text-xs">
+                      <p className="font-semibold text-ink">Studio Welcome Offer</p>
                       <p className="mt-0.5 text-[11px] text-ink-soft">
                         Use code <span className="font-mono font-bold text-crimson">WELCOME10</span> at UPI checkout for 10% off.
                       </p>
@@ -187,12 +187,12 @@ export function SiteHeader() {
           </div>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1.5">
           <Link
-            href="/about"
-            className="hidden xl:inline-flex whitespace-nowrap items-center rounded-full border border-espresso/25 bg-paper px-3 py-1.5 font-pop text-[11px] font-semibold text-ink transition-colors hover:border-espresso hover:bg-[#F2C879]"
+            href="/track-order"
+            className="hidden xl:inline-flex whitespace-nowrap items-center rounded-full border border-line bg-paper px-3.5 py-1.5 text-[11px] font-semibold text-ink transition-colors hover:border-espresso/40 hover:bg-oat"
           >
-            Our story
+            Track order
           </Link>
           <button type="button" onClick={openSearch} className={iconButton} aria-label="Search">
             <Search size={18} />
@@ -204,11 +204,11 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={openCart}
-            className="relative inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border-2 border-espresso bg-[#F2C879] px-3 text-xs font-bold text-espresso shadow-pop-sm transition-all hover:-translate-y-0.5 active:translate-y-0"
+            className="relative inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-espresso px-3.5 text-xs font-semibold text-ivory shadow-soft transition-all hover:-translate-y-0.5 hover:bg-crimson active:scale-[0.98]"
             aria-label={`Bag, ${count} items`}
           >
-            <ShoppingBag size={15} aria-hidden />
-            <span className="hidden sm:inline font-pop">Bag</span>
+            <ShoppingBag size={14} aria-hidden />
+            <span className="hidden sm:inline">Bag</span>
             <span className="font-mono text-[11px]">({count})</span>
           </button>
           <button

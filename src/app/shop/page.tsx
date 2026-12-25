@@ -6,7 +6,7 @@ import { products } from "@/lib/commerce/data";
 export const metadata: Metadata = {
   title: "Shop all yarn & crochet accessories",
   description:
-    "Browse all 7 studio categories — Desire, Milka, Souffle, Plush Luxe, Cotton Candy, Imported Milk Cotton, and Crochet Accessories.",
+    "Browse all 9 studio categories — Desire, Milka, Cotton Candy, Cotton Delight, Souffle, Plush Luxe, T-Shirt Yarn, Imported Milk Cotton, and Crochet Accessories.",
   alternates: { canonical: "/shop" },
 };
 
@@ -62,7 +62,7 @@ export default async function ShopPage({
             The Yarn &amp; Hook Shop
           </p>
           <h1 className="display mt-2 max-w-2xl text-4xl sm:text-6xl text-ink">
-            All 7 categories, in one place.
+            All 9 categories, in one place.
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">
             {products.length} curated yarns and crochet tools across Desire, Milka, Souffle, Plush

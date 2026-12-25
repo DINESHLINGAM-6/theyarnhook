@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/concepts/c",
     "/concepts/d",
     "/about",
+    "/track-order",
     "/contact",
     "/faq",
     "/policies/shipping",

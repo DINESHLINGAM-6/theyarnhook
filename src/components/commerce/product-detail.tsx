@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Bell, ChevronRight, MessageCircle, RotateCcw, ShieldCheck, Truck, Zap } from "lucide-react";
@@ -73,16 +73,29 @@ export function ProductDetail({
   const toggleWishlist = useWishlistStore((state) => state.toggle);
   const wished = wishlistIds.includes(product.id);
 
-  const handleSelectShade = (id: string) => {
-    setSelectedId(id);
-    setValidationMsg(null);
-    const picked = product.colours.find((c) => c.id === id);
-    if (picked && typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("shade", (picked.code ?? picked.id).replace(/\s+/g, ""));
-      window.history.replaceState({}, "", url.toString());
-    }
-  };
+  const handleSelectShade = useCallback(
+    (id: string) => {
+      setSelectedId(id);
+      setValidationMsg(null);
+      const picked = product.colours.find((c) => c.id === id);
+      if (picked && typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("shade", (picked.code ?? picked.id).replace(/\s+/g, ""));
+        window.history.replaceState({}, "", url.toString());
+      }
+    },
+    [product.colours],
+  );
+
+  const handleSelectColour = useCallback(
+    (item: { id: string }) => handleSelectShade(item.id),
+    [handleSelectShade],
+  );
+
+  const handlePreviewColour = useCallback(
+    (item: { id: string } | null) => setPreviewId(item?.id ?? null),
+    [],
+  );
 
   const add = () => {
     if (!selectedColour) {
@@ -99,10 +112,8 @@ export function ProductDetail({
       `Added ${quantity} of ${product.name} (${selectedColour.code ?? selectedColour.name}) to your bag.`,
     );
     setFlyingToast(true);
-    setTimeout(() => {
-      setFlyingToast(false);
-      openCart();
-    }, 320);
+    openCart();
+    setTimeout(() => setFlyingToast(false), 900);
   };
 
   const buyNow = () => {
@@ -202,7 +213,7 @@ export function ProductDetail({
           <div className="mt-3 flex flex-wrap items-center gap-2.5">
             <Price price={product.price} compareAt={product.compareAtPrice} size="lg" />
             {savings ? (
-              <span className="rounded-full border border-espresso bg-desire-tint px-2.5 py-0.5 font-mono text-xs font-bold text-crimson">
+              <span className="rounded-full bg-crimson px-2.5 py-0.5 font-mono text-xs font-bold text-white">
                 {savings}% OFF
               </span>
             ) : null}
@@ -216,7 +227,7 @@ export function ProductDetail({
           <p className="mt-4 max-w-prose text-sm leading-relaxed text-ink-soft">{product.description}</p>
 
           {/* Shade / Variant Visual Ball Selector */}
-          <div className="mt-6 rounded-2xl border-2 border-espresso/20 bg-paper p-4">
+          <div className="mt-6 rounded-2xl border border-line bg-paper p-4 shadow-soft">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <p className="font-pop text-xs font-bold text-ink">
                 {selectedColour ? (
@@ -244,8 +255,8 @@ export function ProductDetail({
             <ShadeCodeSelector
               colours={product.colours}
               selectedId={selectedId ?? ""}
-              onSelect={(item) => handleSelectShade(item.id)}
-              onPreview={(item) => setPreviewId(item?.id ?? null)}
+              onSelect={handleSelectColour}
+              onPreview={handlePreviewColour}
               accentTint={collection.accent.tint}
               accentSolid={collection.accent.solid}
             />
@@ -326,10 +337,10 @@ export function ProductDetail({
               type="button"
               onClick={buyNow}
               disabled={selectedColour ? !selectedColour.inStock : false}
-              className="pop-button flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-espresso px-6 font-pop text-sm font-bold text-ivory hover:bg-crimson disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-espresso/25 bg-ivory px-6 text-sm font-semibold text-ink shadow-soft transition-all hover:border-espresso hover:bg-oat disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <Zap size={16} className="text-[#F2C879]" aria-hidden />
-              Buy it now · Razorpay &amp; UPI ({formatINR(product.price * quantity)})
+              <Zap size={16} className="text-crimson" aria-hidden />
+              Buy it now · Pay by UPI ({formatINR(product.price * quantity)})
             </button>
 
             <a
@@ -357,7 +368,7 @@ export function ProductDetail({
               <RotateCcw size={15} aria-hidden className="shrink-0 text-crimson" /> 7-day easy returns
             </li>
             <li className="flex items-center gap-2">
-              <ShieldCheck size={15} aria-hidden className="shrink-0 text-crimson" /> UPI &amp; Razorpay Secure
+              <ShieldCheck size={15} aria-hidden className="shrink-0 text-crimson" /> Direct UPI &amp; Tracked
             </li>
           </ul>
 
@@ -388,7 +399,7 @@ export function ProductDetail({
       </div>
 
       {/* Mobile Sticky Add to Bag Bar */}
-      <div className="fixed inset-x-0 bottom-[calc(58px+env(safe-area-inset-bottom))] z-30 border-t-2 border-espresso bg-paper/95 px-4 py-2.5 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(58px+env(safe-area-inset-bottom))] z-30 border-t border-line bg-white/95 px-4 py-2.5 backdrop-blur lg:hidden">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate font-pop text-xs font-bold text-ink">{product.name}</p>

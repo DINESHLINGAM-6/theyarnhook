@@ -28,11 +28,11 @@ const groups = [
       },
       {
         q: "Can I track my order?",
-        a: "Yes. You'll get a tracking link by email once your parcel is picked up.",
+        a: "Yes. Visit Track your order and enter your Order ID (like YH261225-001) and the 10-digit mobile number you used at checkout.",
       },
       {
         q: "What payment methods do you accept?",
-        a: "UPI, Visa, Mastercard, RuPay and cash on delivery. COD carries a ₹40 handling fee.",
+        a: "We accept direct UPI payments via QR code, Google Pay, PhonePe, Paytm, or any UPI app. After paying, upload your payment screenshot at checkout to place your order.",
       },
     ],
   },

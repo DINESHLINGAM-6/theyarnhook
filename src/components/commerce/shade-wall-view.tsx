@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Heart, Sparkles, Sun, Moon, Lamp, Search, Layers, Palette } from "lucide-react";
@@ -68,8 +68,8 @@ function matchesFamily(entry: ShadeEntry, family: (typeof FAMILY_FILTERS)[number
       /(matcha|eucalyptus|sage|milk|taro|denim|periwinkle|fern)/i.test(entry.name)
     );
   }
-  if (family === "Cream & Caramel") return entry.collectionId === "milka" || /(cream|beige|wheat|peanut|cappucino|brown|chocolate|white|oat|caramel)/i.test(entry.name);
-  if (family === "Butter & Peach") return entry.collectionId === "souffle" || /(yellow|orange|peach|butter|dandelion|corn|coral|lemon)/i.test(entry.name);
+  if (family === "Cream & Caramel") return entry.collectionId === "milka" || entry.collectionId === "cotton-delight" || /(cream|beige|wheat|peanut|cappucino|brown|chocolate|white|oat|caramel)/i.test(entry.name);
+  if (family === "Butter & Peach") return entry.collectionId === "souffle" || entry.collectionId === "t-shirt-yarn" || /(yellow|orange|peach|butter|dandelion|corn|coral|lemon|terracotta|ochre)/i.test(entry.name);
   return entry.collectionId === "plush-luxe" || /(purple|lilac|navy|midnight|black|charcoal|plum|teal|blue)/i.test(entry.name);
 }
 
@@ -81,6 +81,7 @@ export function ShadeWallView({ initialCollection }: { initialCollection?: Colle
   const [search, setSearch] = useState("");
   const [pinned, setPinned] = useState<string[]>([]);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(48);
 
   const reduce = useReducedMotion();
   const trayRef = useRef<HTMLElement>(null);
@@ -128,6 +129,13 @@ export function ShadeWallView({ initialCollection }: { initialCollection?: Colle
           s.productName.toLowerCase().includes(q)),
     );
   }, [allShades, collectionFilter, family, search]);
+
+  useEffect(() => {
+    setVisibleLimit(48);
+  }, [collectionFilter, family, search]);
+
+  const visibleShades = filtered.slice(0, visibleLimit);
+  const hasMoreShades = filtered.length > visibleShades.length;
 
   const pinnedShades = useMemo(
     () => allShades.filter((s) => pinned.includes(s.key)),
@@ -213,7 +221,7 @@ export function ShadeWallView({ initialCollection }: { initialCollection?: Colle
                 collectionFilter === "all" ? "bg-espresso text-ivory" : "border border-espresso/30 text-ink-soft hover:border-espresso",
               )}
             >
-              All 6 Yarn Lines ({allShades.length})
+              All 8 Yarn Lines ({allShades.length})
             </button>
             {yarnCollections.map((c) => (
               <button
@@ -389,7 +397,7 @@ export function ShadeWallView({ initialCollection }: { initialCollection?: Colle
         className="mt-8 grid grid-cols-2 gap-3 rounded-2xl p-4 transition-all duration-300 sm:grid-cols-4 md:grid-cols-6"
         style={{ backgroundColor: currentLight.bg, filter: currentLight.filter }}
       >
-        {filtered.map((item) => {
+        {visibleShades.map((item) => {
           const isPinned = pinned.includes(item.key);
           const cleanCode = encodeURIComponent(item.code.replace(/\s+/g, ""));
           return (
@@ -449,6 +457,16 @@ export function ShadeWallView({ initialCollection }: { initialCollection?: Colle
           <p className="col-span-full py-12 text-center text-sm text-muted">
             No shades match that filter.
           </p>
+        ) : hasMoreShades ? (
+          <div className="col-span-full mt-4 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setVisibleLimit((prev) => prev + 48)}
+              className="cursor-pointer rounded-full border border-espresso bg-paper px-5 py-2 text-xs font-semibold text-ink shadow-soft transition hover:bg-oat"
+            >
+              Show more shades ({filtered.length - visibleShades.length} remaining)
+            </button>
+          </div>
         ) : null}
       </div>
     </div>

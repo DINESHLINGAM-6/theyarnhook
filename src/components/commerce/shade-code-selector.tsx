@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import { Check, Search, X } from "lucide-react";
 import type { Colour } from "@/lib/commerce/types";
 import { cn } from "@/lib/utils";
@@ -20,15 +20,22 @@ function MiniBallVisual({
   hex,
   image,
   name,
+  compact = false,
 }: {
   hex: string;
   image?: string;
   name: string;
+  compact?: boolean;
 }) {
   if (image) {
     return (
-      <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-white sm:h-14 sm:w-14">
-        <Image src={image} alt={name} fill sizes="56px" className="object-contain p-0.5" />
+      <span
+        className={cn(
+          "relative shrink-0 overflow-hidden rounded-xl bg-white",
+          compact ? "h-10 w-10 sm:h-11 sm:w-11" : "h-12 w-12 sm:h-14 sm:w-14",
+        )}
+      >
+        <Image src={image} alt={name} fill sizes="56px" loading="lazy" className="object-contain p-0.5" />
       </span>
     );
   }
@@ -56,7 +63,7 @@ function MiniBallVisual({
  * YarnBasket-inspired visual yarn-ball shade selector grid with monospace
  * shade codes, instant 60-shade search filter, and tactile selection states.
  */
-export function ShadeCodeSelector({
+export const ShadeCodeSelector = memo(function ShadeCodeSelector({
   colours,
   selectedId,
   onSelect,
@@ -95,7 +102,7 @@ export function ShadeCodeSelector({
               onChange={(e) => setFilter(e.target.value)}
               placeholder={`Search ${colours.length} shades by name or code (e.g. DSR006, Orchid)`}
               aria-label="Filter shade codes"
-              className="h-10 w-full rounded-xl border-2 border-espresso/25 bg-paper pl-8 pr-8 text-xs font-medium text-ink placeholder:text-muted focus:border-espresso focus:outline-none"
+              className="h-10 w-full rounded-xl border border-line bg-paper pl-8 pr-8 text-xs font-medium text-ink placeholder:text-muted focus:border-espresso focus:outline-none"
             />
             {filter ? (
               <button
@@ -119,13 +126,16 @@ export function ShadeCodeSelector({
         aria-label="Select yarn shade or variant"
         onMouseLeave={() => onPreview?.(null)}
         className={cn(
-          "grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6",
-          showFilter && "max-h-[340px] overflow-y-auto pr-1 pt-0.5",
+          "grid pt-0.5",
+          colours.length > 20
+            ? "grid-cols-3 gap-1.5 sm:grid-cols-5 xl:grid-cols-6"
+            : "grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6",
         )}
       >
         {visible.map((colour) => {
           const selected = colour.id === selectedId;
           const shadeCode = colour.code ?? colour.id.toUpperCase();
+          const compact = colours.length > 20;
           return (
             <button
               key={colour.id}
@@ -145,18 +155,24 @@ export function ShadeCodeSelector({
                   : undefined
               }
               className={cn(
-                "group/tile relative flex cursor-pointer flex-col items-center rounded-2xl border-2 p-2 text-center transition-all duration-150 active:scale-[0.97] focus-ring-rich",
+                "group/tile relative flex cursor-pointer flex-col items-center rounded-2xl border text-center transition-all duration-150 active:scale-[0.97] focus-ring-rich",
+                compact ? "p-1.5" : "p-2",
                 selected
-                  ? "shadow-pop-sm ring-2 ring-ball-coral/40"
-                  : "border-espresso/15 bg-paper hover:-translate-y-0.5 hover:border-espresso/60",
+                  ? "shadow-soft ring-2 ring-crimson/25"
+                  : "border-line bg-paper hover:-translate-y-0.5 hover:border-espresso/45",
                 !colour.inStock && "opacity-50",
               )}
             >
-              <MiniBallVisual hex={colour.hex} image={colour.image ?? colour.swatchImage} name={colour.name} />
+              <MiniBallVisual
+                hex={colour.hex}
+                image={colour.image ?? colour.swatchImage}
+                name={colour.name}
+                compact={compact}
+              />
 
               <span
                 className={cn(
-                  "mt-1.5 flex min-h-[24px] w-full items-center justify-center rounded-lg px-1 py-0.5 text-[10px] font-bold leading-[1.15] line-clamp-2",
+                  "mt-1.5 flex min-h-[24px] w-full items-center justify-center rounded-lg px-1 py-0.5 text-[10px] font-semibold leading-[1.15] line-clamp-2",
                   selected ? "bg-espresso text-ivory" : "text-ink",
                 )}
               >
@@ -168,8 +184,8 @@ export function ShadeCodeSelector({
 
               {selected ? (
                 <span
-                  className="absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full border border-espresso bg-[#F2C879] text-espresso"
-                  style={{ borderColor: accentSolid }}
+                  className="absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full bg-espresso text-ivory"
+                  style={{ backgroundColor: accentSolid }}
                   aria-hidden
                 >
                   <Check size={9} strokeWidth={3} />
@@ -194,4 +210,4 @@ export function ShadeCodeSelector({
       </div>
     </div>
   );
-}
+});

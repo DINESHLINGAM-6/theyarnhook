@@ -177,3 +177,30 @@ export const importedMilkCottonPaletteSeeds: Colour[] = [
   { id: "imc015", code: "IMC015", name: "Warm Charcoal", hex: "#3A3634", inStock: true },
   { id: "imc016", code: "IMC016", name: "Obsidian Black", hex: "#1B1918", inStock: true },
 ];
+
+
+export const cottonDelightPaletteSeeds: Colour[] = [
+  { id: "cdl001", code: "CDL001", name: "Meadow Sage", hex: "#8FA573", inStock: true },
+  { id: "cdl002", code: "CDL002", name: "Warm Cream", hex: "#F2DEC0", inStock: true },
+  { id: "cdl003", code: "CDL003", name: "Peach Coral", hex: "#D78A7A", inStock: true },
+  { id: "cdl004", code: "CDL004", name: "Pure White", hex: "#F7F3EA", inStock: true },
+  { id: "cdl005", code: "CDL005", name: "Petal Rose", hex: "#C87A84", inStock: true },
+  { id: "cdl006", code: "CDL006", name: "Seafoam Mint", hex: "#6F9483", inStock: true },
+  { id: "cdl007", code: "CDL007", name: "Powder Blue", hex: "#8FA8D6", inStock: true },
+  { id: "cdl008", code: "CDL008", name: "Lavender Lilac", hex: "#B59BC4", inStock: true },
+];
+
+export const tShirtYarnPaletteSeeds: Colour[] = [
+  { id: "tsy001", code: "TSY001", name: "Ivory Cream", hex: "#F3EDE0", inStock: true },
+  { id: "tsy002", code: "TSY002", name: "Baby Pink", hex: "#EBD3DA", inStock: true },
+  { id: "tsy003", code: "TSY003", name: "Onion Rose", hex: "#B87D7B", inStock: true },
+  { id: "tsy004", code: "TSY004", name: "Butter Lemon", hex: "#F4E69E", inStock: true },
+  { id: "tsy005", code: "TSY005", name: "Cherry Red", hex: "#B80E22", inStock: true },
+  { id: "tsy006", code: "TSY006", name: "Maroon Wine", hex: "#56111F", inStock: true },
+  { id: "tsy007", code: "TSY007", name: "Lavender Mist", hex: "#BA9FB7", inStock: true },
+  { id: "tsy008", code: "TSY008", name: "Powder Sky", hex: "#B4C6CB", inStock: true },
+  { id: "tsy009", code: "TSY009", name: "Cobalt Blue", hex: "#2E47BD", inStock: true },
+  { id: "tsy010", code: "TSY010", name: "Midnight Navy", hex: "#1A264A", inStock: true },
+  { id: "tsy011", code: "TSY011", name: "Espresso Coffee", hex: "#34322B", inStock: true },
+  { id: "tsy012", code: "TSY012", name: "Jet Black", hex: "#242322", inStock: true },
+];

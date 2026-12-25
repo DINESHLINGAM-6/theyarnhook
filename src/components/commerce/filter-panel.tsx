@@ -17,10 +17,10 @@ const COLOUR_OPTIONS = (() => {
 })();
 
 const PRICE_RANGES: { label: string; value: [number, number] }[] = [
-  { label: "Under ₹400", value: [0, 400] },
-  { label: "₹400–₹700", value: [400, 700] },
-  { label: "₹700–₹1,000", value: [700, 1000] },
-  { label: "₹1,000+", value: [1000, PRICE_MAX] },
+  { label: "Under ₹100", value: [0, 100] },
+  { label: "₹100–₹150", value: [100, 150] },
+  { label: "₹150–₹300", value: [150, 300] },
+  { label: "₹300+", value: [300, PRICE_MAX] },
 ];
 
 interface FilterPanelProps {

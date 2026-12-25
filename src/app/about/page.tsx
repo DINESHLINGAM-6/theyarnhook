@@ -11,7 +11,7 @@ import { HFLogoReveal } from "@/components/motion/hyperframes/hf-logo-reveal";
 export const metadata: Metadata = {
   title: "Our story",
   description:
-    "TheYarnHook is a Bengaluru crochet & yarn studio across seven categories: Desire, Milka, Souffle, Plush Luxe, Cotton Candy, Imported Milk Cotton, and Crochet Accessories.",
+    "TheYarnHook is a Bengaluru crochet & yarn studio across nine categories: Desire, Milka, Cotton Candy, Cotton Delight, Souffle, Plush Luxe, T-Shirt Yarn, Imported Milk Cotton, and Crochet Accessories.",
   alternates: { canonical: "/about" },
 };
 
@@ -41,7 +41,7 @@ export default function AboutPage() {
               <ArrowRight size={16} aria-hidden />
             </ButtonLink>
             <ButtonLink href="/collections" variant="outline">
-              All 7 categories
+              All 9 categories
             </ButtonLink>
           </div>
         </div>
@@ -128,8 +128,8 @@ export default function AboutPage() {
         <div className="container-x py-14 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
             <div>
-              <p className="text-[11px] font-medium tracking-wide text-brass-soft">Seven categories</p>
-              <h2 className="display mt-3 text-4xl sm:text-5xl">One studio, seven craft moods.</h2>
+              <p className="text-[11px] font-medium tracking-wide text-brass-soft">Nine categories</p>
+              <h2 className="display mt-3 text-4xl sm:text-5xl">One studio, nine craft moods.</h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-plush-on/75">
                 Desire, Milka, Souffle, Plush Luxe, Cotton Candy, Imported Milk Cotton, and
                 Crochet Accessories — one tactile standard of softness from skein to hook.
@@ -138,7 +138,7 @@ export default function AboutPage() {
                 href="/collections"
                 className="mt-6 inline-flex items-center gap-1.5 text-sm text-plush-on underline decoration-plush-on/30 underline-offset-4 hover:decoration-plush-on"
               >
-                Explore all 7 categories
+                Explore all 9 categories
                 <ArrowRight size={15} aria-hidden />
               </Link>
             </div>

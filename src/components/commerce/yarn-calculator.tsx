@@ -48,7 +48,7 @@ export function YarnCalculator({ product }: { product: Product }) {
         </span>
       </div>
       <p className="mt-1 text-xs leading-relaxed text-muted">
-        Estimated from {product.yardage} m per 100g skein. Tension and stitch pattern may change final count.
+        Estimated from {product.yardage} m per {product.unitLabel}. Tension and stitch pattern may change final count.
       </p>
       <div className="mt-4 grid grid-cols-2 gap-2">
         <Select value={project} onChange={(event) => setProject(event.target.value)} aria-label="Project type">

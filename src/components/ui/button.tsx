@@ -3,16 +3,16 @@ import { forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-full font-pop font-bold tracking-tight transition-all duration-200 ease-smooth active:translate-y-px disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
+  "inline-flex items-center justify-center gap-2 rounded-full font-sans font-semibold tracking-tight transition-all duration-200 ease-smooth active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none",
   {
     variants: {
       variant: {
-        primary: "border-2 border-espresso bg-[#F2C879] text-espresso shadow-[3px_3px_0px_#1E1712] hover:bg-ball-coral hover:text-white",
-        accent: "border-2 border-espresso bg-ball-coral text-white shadow-[3px_3px_0px_#1E1712] hover:bg-crimson",
-        outline: "border-2 border-espresso bg-paper text-espresso hover:bg-espresso hover:text-ivory",
+        primary: "bg-espresso text-ivory shadow-soft hover:bg-crimson hover:shadow-card",
+        accent: "bg-crimson text-white shadow-soft hover:bg-[#7d1b2b]",
+        outline: "border border-line bg-paper text-espresso hover:border-espresso hover:bg-oat/60",
         ghost: "bg-transparent text-ink hover:bg-espresso/5",
-        light: "border-2 border-espresso bg-paper text-ink shadow-[2px_2px_0px_#1E1712] hover:bg-[#F2C879]",
-        dark: "border-2 border-espresso bg-espresso text-ivory shadow-[3px_3px_0px_#D96977] hover:bg-crimson",
+        light: "border border-line bg-paper text-ink shadow-soft hover:border-espresso/40 hover:bg-ivory",
+        dark: "bg-espresso text-ivory shadow-soft hover:bg-crimson",
         plum: "bg-plush-solid text-plush-on shadow-soft hover:bg-[#4a2a5a] hover:shadow-lift",
         desire: "bg-desire-solid text-desire-on shadow-soft hover:bg-[#5f1830]",
         souffle: "bg-souffle-solid text-souffle-on shadow-soft hover:bg-[#7f3c11]",

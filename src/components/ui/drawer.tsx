@@ -55,11 +55,11 @@ export function Drawer({
           <motion.button
             type="button"
             aria-label="Close overlay"
-            className="absolute inset-0 cursor-default bg-ink/45 backdrop-blur-[2px]"
+            className="absolute inset-0 cursor-default bg-ink/45"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.15 }}
             onClick={onClose}
             tabIndex={-1}
           />
@@ -77,7 +77,7 @@ export function Drawer({
             initial={reduce ? false : initial}
             animate={animate}
             exit={reduce ? undefined : initial}
-            transition={{ type: "tween", ease: [0.22, 1, 0.36, 1], duration: 0.42 }}
+            transition={{ type: "tween", ease: [0.22, 1, 0.36, 1], duration: 0.22 }}
           >
             {!hideHeader ? (
               <div className="flex items-center justify-between border-b border-line px-5 py-4">

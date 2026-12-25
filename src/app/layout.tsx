@@ -23,7 +23,7 @@ const SITE_URL = "https://theyarnhook.example";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "TheYarnHook — Heart & Hook Pop Yarn & Crochet Studio",
+    default: "TheYarnHook — Premium Crochet Yarn & Shade Studio",
     template: "%s | TheYarnHook",
   },
   description:
@@ -46,16 +46,16 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: "TheYarnHook",
-    title: "TheYarnHook — Heart & Hook Pop Yarn & Crochet Studio",
+    title: "TheYarnHook — Premium Crochet Yarn & Shade Studio",
     description:
-      "Seven tactile yarn & crochet categories — Desire, Milka, Souffle, Plush Luxe, Cotton Candy, Imported Milk Cotton, and Crochet Accessories.",
+      "Eight yarn collections plus crochet accessories — Desire, Milka, Cotton Candy, Cotton Delight, Souffle, Plush Luxe, T-Shirt Yarn, Imported Milk Cotton, and Crochet Accessories.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "The Yarn Hook — soft luxury yarn" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TheYarnHook — Heart & Hook Pop Yarn & Crochet Studio",
+    title: "TheYarnHook — Premium Crochet Yarn & Shade Studio",
     description:
-      "Seven tactile yarn & crochet categories with shade-code previews and instant UPI checkout.",
+      "Nine tactile yarn & crochet categories with shade-code previews and instant UPI checkout.",
     images: ["/og.png"],
   },
   robots: IS_PLACEHOLDER_MODE ? { index: false, follow: false } : { index: true, follow: true },
@@ -93,7 +93,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <body className="font-sans antialiased">
         <Providers>
           <a

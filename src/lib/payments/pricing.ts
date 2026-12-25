@@ -5,7 +5,7 @@ import type { CartLine } from "@/lib/commerce/types";
 export const SHIPPING_FLAT_INR = 79;
 export const COD_FEE_INR = 40;
 
-export type PaymentMethodId = "razorpay" | "upi" | "cod";
+export type PaymentMethodId = "direct-upi";
 
 export interface CouponRule {
   code: string;
@@ -75,7 +75,7 @@ export function calculateOrderTotals(
       : rule?.freeShipping || afterDiscount >= FREE_SHIPPING_THRESHOLD
         ? 0
         : SHIPPING_FLAT_INR;
-  const codFee = paymentMethod === "cod" && subtotal > 0 ? COD_FEE_INR : 0;
+  const codFee = 0;
   const total = afterDiscount + shipping + codFee;
 
   return {

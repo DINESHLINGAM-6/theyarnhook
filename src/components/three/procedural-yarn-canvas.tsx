@@ -11,6 +11,7 @@ interface ProceduralYarnCanvasProps {
   secondaryHex?: string;
   variant?: Yarn3DVariant;
   finish?: YarnFinish;
+  lighting?: "daylight" | "warm";
   collectionName?: string;
   shadeCode?: string;
   reducedMotion?: boolean;
@@ -22,86 +23,93 @@ interface ProceduralYarnCanvasProps {
  * Generates high-resolution seamless multi-ply criss-cross wool albedo & bump textures.
  * Simulates dense overlapping twisted yarn courses wrapping the upper & lower cones of a real bullet skein.
  */
+const skeinCanvasCache = new Map<
+  YarnFinish,
+  { albedoCanvas: HTMLCanvasElement; bumpCanvas: HTMLCanvasElement }
+>();
+
 function createSkeinWoolTextures(finish: YarnFinish) {
-  const w = 1024;
-  const h = 512;
+  let cached = skeinCanvasCache.get(finish);
+  if (!cached) {
+    const w = 512;
+    const h = 256;
 
-  const albedoCanvas = document.createElement("canvas");
-  albedoCanvas.width = w;
-  albedoCanvas.height = h;
-  const aCtx = albedoCanvas.getContext("2d")!;
+    const albedoCanvas = document.createElement("canvas");
+    albedoCanvas.width = w;
+    albedoCanvas.height = h;
+    const aCtx = albedoCanvas.getContext("2d")!;
 
-  const bumpCanvas = document.createElement("canvas");
-  bumpCanvas.width = w;
-  bumpCanvas.height = h;
-  const bCtx = bumpCanvas.getContext("2d")!;
+    const bumpCanvas = document.createElement("canvas");
+    bumpCanvas.width = w;
+    bumpCanvas.height = h;
+    const bCtx = bumpCanvas.getContext("2d")!;
 
-  const aImg = aCtx.createImageData(w, h);
-  const bImg = bCtx.createImageData(w, h);
-  const aData = aImg.data;
-  const bData = bImg.data;
+    const aImg = aCtx.createImageData(w, h);
+    const bImg = bCtx.createImageData(w, h);
+    const aData = aImg.data;
+    const bData = bImg.data;
 
-  const hash = (x: number, y: number) => {
-    const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
-    return s - Math.floor(s);
-  };
+    const hash = (x: number, y: number) => {
+      const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+      return s - Math.floor(s);
+    };
 
-  const courseFreqU = finish === "chenille" ? 16 : finish === "chunky-puff" ? 18 : 24;
-  const plySubFreq = finish === "chenille" ? 2.2 : finish === "chunky-puff" ? 3.0 : 3.8;
-  const tiltSlope = finish === "chenille" ? 2.8 : 3.4;
-  const fuzzAmp = finish === "chenille" ? 0.22 : finish === "chunky-puff" ? 0.14 : 0.09;
+    const courseFreqU = finish === "chenille" ? 16 : finish === "chunky-puff" ? 18 : 24;
+    const plySubFreq = finish === "chenille" ? 2.2 : finish === "chunky-puff" ? 3.0 : 3.8;
+    const tiltSlope = finish === "chenille" ? 2.8 : 3.4;
+    const fuzzAmp = finish === "chenille" ? 0.22 : finish === "chunky-puff" ? 0.14 : 0.09;
 
-  for (let y = 0; y < h; y++) {
-    const v = y / h; // 0 bottom cap -> 0.5 waist -> 1 top cap
-    const distFromWaist = Math.abs(v - 0.5) * 2; // 0 waist .. 1 poles
-    for (let x = 0; x < w; x++) {
-      const u = x / w;
-      const idx = (y * w + x) * 4;
+    for (let y = 0; y < h; y++) {
+      const v = y / h; // 0 bottom cap -> 0.5 waist -> 1 top cap
+      const distFromWaist = Math.abs(v - 0.5) * 2; // 0 waist .. 1 poles
+      for (let x = 0; x < w; x++) {
+        const u = x / w;
+        const idx = (y * w + x) * 4;
 
-      // Criss-crossing chevron yarn bundles mimicking authentic factory bullet winding
-      const diagA = (u * courseFreqU + v * tiltSlope + Math.sin(v * Math.PI * 2) * 0.18) * Math.PI * 2;
-      const diagB = (u * courseFreqU - v * tiltSlope + Math.cos(u * Math.PI * 4) * 0.10) * Math.PI * 2;
+        const diagA = (u * courseFreqU + v * tiltSlope + Math.sin(v * Math.PI * 2) * 0.18) * Math.PI * 2;
+        const diagB = (u * courseFreqU - v * tiltSlope + Math.cos(u * Math.PI * 4) * 0.10) * Math.PI * 2;
 
-      const strandA = Math.pow(Math.abs(Math.sin(diagA)), 0.62);
-      const strandB = Math.pow(Math.abs(Math.sin(diagB)), 0.62);
-      const crossWeight = 0.5 + 0.5 * Math.sin(u * Math.PI * 6 + v * Math.PI * 5);
-      const bundleRidge = Math.max(
-        strandA * (0.72 + 0.28 * crossWeight),
-        strandB * (0.72 + 0.28 * (1 - crossWeight)),
-      );
+        const strandA = Math.pow(Math.abs(Math.sin(diagA)), 0.62);
+        const strandB = Math.pow(Math.abs(Math.sin(diagB)), 0.62);
+        const crossWeight = 0.5 + 0.5 * Math.sin(u * Math.PI * 6 + v * Math.PI * 5);
+        const bundleRidge = Math.max(
+          strandA * (0.72 + 0.28 * crossWeight),
+          strandB * (0.72 + 0.28 * (1 - crossWeight)),
+        );
 
-      // Fine multi-ply twist creases inside each strand + longitudinal brushed wool filaments
-      const subTwist = Math.pow(Math.abs(Math.sin((u * 52 + v * 16) * Math.PI * plySubFreq)), 0.68);
-      const filament = (hash(Math.floor(u * 380 + v * 52), Math.floor(v * 220)) - 0.5) * fuzzAmp * 2;
+        const subTwist = Math.pow(Math.abs(Math.sin((u * 52 + v * 16) * Math.PI * plySubFreq)), 0.68);
+        const filament = (hash(Math.floor(u * 380 + v * 52), Math.floor(v * 220)) - 0.5) * fuzzAmp * 2;
 
-      const combinedRelief = bundleRidge * 0.72 + subTwist * 0.28 + filament * 0.38;
-      const heightVal = Math.max(0, Math.min(255, Math.round(combinedRelief * 255)));
-      bData[idx] = heightVal;
-      bData[idx + 1] = heightVal;
-      bData[idx + 2] = heightVal;
-      bData[idx + 3] = 255;
+        const combinedRelief = bundleRidge * 0.72 + subTwist * 0.28 + filament * 0.38;
+        const heightVal = Math.max(0, Math.min(255, Math.round(combinedRelief * 255)));
+        bData[idx] = heightVal;
+        bData[idx + 1] = heightVal;
+        bData[idx + 2] = heightVal;
+        bData[idx + 3] = 255;
 
-      // Realistic inter-strand ambient occlusion (darker inside waist fold & pole pinches)
-      const poleShade = 1.0 - Math.pow(distFromWaist, 4.5) * 0.22;
-      const creaseAo = 0.58 + bundleRidge * 0.30 + subTwist * 0.12 + filament * 0.12;
-      const lum = Math.max(0, Math.min(255, Math.round(creaseAo * poleShade * 255)));
-      aData[idx] = lum;
-      aData[idx + 1] = lum;
-      aData[idx + 2] = lum;
-      aData[idx + 3] = 255;
+        const poleShade = 1.0 - Math.pow(distFromWaist, 4.5) * 0.22;
+        const creaseAo = 0.58 + bundleRidge * 0.30 + subTwist * 0.12 + filament * 0.12;
+        const lum = Math.max(0, Math.min(255, Math.round(creaseAo * poleShade * 255)));
+        aData[idx] = lum;
+        aData[idx + 1] = lum;
+        aData[idx + 2] = lum;
+        aData[idx + 3] = 255;
+      }
     }
+
+    aCtx.putImageData(aImg, 0, 0);
+    bCtx.putImageData(bImg, 0, 0);
+    cached = { albedoCanvas, bumpCanvas };
+    skeinCanvasCache.set(finish, cached);
   }
 
-  aCtx.putImageData(aImg, 0, 0);
-  bCtx.putImageData(bImg, 0, 0);
-
-  const albedoMap = new THREE.CanvasTexture(albedoCanvas);
+  const albedoMap = new THREE.CanvasTexture(cached.albedoCanvas);
   albedoMap.wrapS = THREE.RepeatWrapping;
   albedoMap.wrapT = THREE.ClampToEdgeWrapping;
   albedoMap.colorSpace = THREE.SRGBColorSpace;
   albedoMap.anisotropy = 4;
 
-  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  const bumpMap = new THREE.CanvasTexture(cached.bumpCanvas);
   bumpMap.wrapS = THREE.RepeatWrapping;
   bumpMap.wrapT = THREE.ClampToEdgeWrapping;
   bumpMap.anisotropy = 4;
@@ -157,6 +165,8 @@ interface BellyBandTheme {
 function resolveBandTheme(finish: YarnFinish, collectionName?: string, shadeCode?: string): BellyBandTheme {
   const nameLower = (collectionName ?? "").toLowerCase();
   const isPlush = finish === "chenille" || nameLower.includes("plush");
+  const isCottonCandy = nameLower.includes("cotton candy");
+  const isMilkCotton = nameLower.includes("milk cotton");
   const isSouffle = finish === "chunky-puff" || nameLower.includes("souff");
   const isMilka = finish === "cotton" || nameLower.includes("milka");
 
@@ -171,6 +181,32 @@ function resolveBandTheme(finish: YarnFinish, collectionName?: string, shadeCode
       isItalicScript: false,
       specLine: `GLITTER CHENILLE · ${shadeCode ?? "PLX003"}`,
       defaultCode: "PLX003",
+    };
+  }
+  if (isCottonCandy) {
+    return {
+      bg: "#FCE4EE",
+      bandAccent: "#F5CEDF",
+      titleColor: "#5A1231",
+      brandColor: "#4A1024",
+      subColor: "#7A233E",
+      collectionTitle: "Cotton Candy",
+      isItalicScript: true,
+      specLine: `SPUN PASTEL YARN · ${shadeCode ?? "CCD001"}`,
+      defaultCode: "CCD001",
+    };
+  }
+  if (isMilkCotton) {
+    return {
+      bg: "#E3F2EB",
+      bandAccent: "#CCE5D9",
+      titleColor: "#17382C",
+      brandColor: "#17382C",
+      subColor: "#2F6652",
+      collectionTitle: "Milk Cotton",
+      isItalicScript: false,
+      specLine: `5-PLY AMIGURUMI COTTON · ${shadeCode ?? "IMC001"}`,
+      defaultCode: "IMC001",
     };
   }
   if (isSouffle) {
@@ -472,6 +508,7 @@ export default function ProceduralYarnCanvas({
   colorHex,
   variant = "skein",
   finish = "merino-silk",
+  lighting = "daylight",
   collectionName,
   shadeCode,
   reducedMotion = false,
@@ -480,10 +517,37 @@ export default function ProceduralYarnCanvas({
 }: ProceduralYarnCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const targetColorRef = useRef(new THREE.Color(colorHex));
+  const targetKeyLightRef = useRef(new THREE.Color(lighting === "warm" ? 0xffcb8a : 0xfffaf3));
+  const targetRimLightRef = useRef(new THREE.Color(lighting === "warm" ? 0xffe4b8 : 0xfff1f4));
+  const onWebGLErrorRef = useRef(onWebGLError);
+  const bandMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  const bandTexRef = useRef<THREE.CanvasTexture | null>(null);
+  const latestBandRef = useRef({ collectionName, shadeCode });
+
+  useEffect(() => {
+    onWebGLErrorRef.current = onWebGLError;
+  }, [onWebGLError]);
+
+  useEffect(() => {
+    latestBandRef.current = { collectionName, shadeCode };
+    const mat = bandMatRef.current;
+    if (!mat) return;
+    const nextTex = createBellyBandTexture(finish, collectionName, shadeCode);
+    const prevTex = bandTexRef.current;
+    mat.map = nextTex;
+    mat.needsUpdate = true;
+    bandTexRef.current = nextTex;
+    prevTex?.dispose();
+  }, [finish, collectionName, shadeCode]);
 
   useEffect(() => {
     targetColorRef.current.set(colorHex);
   }, [colorHex]);
+
+  useEffect(() => {
+    targetKeyLightRef.current.set(lighting === "warm" ? 0xffcb8a : 0xfffaf3);
+    targetRimLightRef.current.set(lighting === "warm" ? 0xffe4b8 : 0xfff1f4);
+  }, [lighting]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -497,13 +561,13 @@ export default function ProceduralYarnCanvas({
         powerPreference: "high-performance",
       });
     } catch {
-      onWebGLError?.();
+      onWebGLErrorRef.current?.();
       return;
     }
 
     const width = container.clientWidth || 360;
     const height = container.clientHeight || 360;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -516,7 +580,7 @@ export default function ProceduralYarnCanvas({
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
-      onWebGLError?.();
+      onWebGLErrorRef.current?.();
     };
     canvas.addEventListener("webglcontextlost", handleContextLost);
 
@@ -578,6 +642,25 @@ export default function ProceduralYarnCanvas({
       sheenColor: sheenTint,
       vertexColors: true,
     });
+    const fuzzRimStrength =
+      finish === "chenille" ? 0.34 : finish === "chunky-puff" ? 0.24 : finish === "merino-silk" ? 0.18 : 0.09;
+    yarnMat.customProgramCacheKey = () => `yarn-fresnel-${finish}`;
+    yarnMat.onBeforeCompile = (shader) => {
+      shader.uniforms.uFuzzRim = { value: fuzzRimStrength };
+      shader.uniforms.uRimTint = { value: sheenTint.clone() };
+      yarnMat.userData.shader = shader;
+      shader.fragmentShader =
+        "uniform float uFuzzRim;\nuniform vec3 uRimTint;\n" + shader.fragmentShader;
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `
+        vec3 yViewDir = normalize(vViewPosition);
+        float yFresnel = pow(1.0 - max(dot(normalize(normal), yViewDir), 0.0), 3.0);
+        outgoingLight += uRimTint * yFresnel * uFuzzRim;
+        #include <opaque_fragment>
+        `,
+      );
+    };
     materials.push(yarnMat);
 
     const group = new THREE.Group();
@@ -648,14 +731,19 @@ export default function ProceduralYarnCanvas({
       }
 
       // 3) Wrapped Studio Paper Belly Band ("THE YARN HOOK · Desire / Milka / Souffle / PLUSH Luxe")
-      const bandTex = createBellyBandTexture(finish, collectionName, shadeCode);
-      textures.push(bandTex);
+      const bandTex = createBellyBandTexture(
+        finish,
+        latestBandRef.current.collectionName,
+        latestBandRef.current.shadeCode,
+      );
+      bandTexRef.current = bandTex;
       const bandMat = new THREE.MeshStandardMaterial({
         map: bandTex,
         roughness: 0.72,
         metalness: 0.02,
         side: THREE.DoubleSide,
       });
+      bandMatRef.current = bandMat;
       materials.push(bandMat);
       const bandGeo = buildBellyBandGeometry(plumpFactor);
       geometries.push(bandGeo);
@@ -727,14 +815,22 @@ export default function ProceduralYarnCanvas({
     timer.connect(document);
 
     const whiteCol = new THREE.Color(0xffffff);
+    let inView = true;
 
     const renderFrame = () => {
+      if (!inView || document.hidden) return;
       timer.update();
       const elapsed = timer.getElapsed();
 
       yarnMat.color.lerp(targetColorRef.current, 0.14);
       const desiredSheen = targetColorRef.current.clone().lerp(whiteCol, 0.42);
       yarnMat.sheenColor?.lerp(desiredSheen, 0.14);
+      keyLight.color.lerp(targetKeyLightRef.current, 0.1);
+      rimLight.color.lerp(targetRimLightRef.current, 0.1);
+      const compiledShader = yarnMat.userData.shader as
+        | { uniforms?: { uRimTint?: { value: THREE.Color } } }
+        | undefined;
+      compiledShader?.uniforms?.uRimTint?.value.lerp(desiredSheen, 0.14);
 
       pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * 0.08;
       pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * 0.08;
@@ -758,6 +854,14 @@ export default function ProceduralYarnCanvas({
       renderer?.render(scene, camera);
     };
 
+    const io = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.02 },
+    );
+    io.observe(container);
+
     if (reducedMotion) {
       renderFrame();
     } else {
@@ -765,6 +869,7 @@ export default function ProceduralYarnCanvas({
     }
 
     return () => {
+      io.disconnect();
       renderer?.setAnimationLoop(null);
       timer.dispose();
       ro.disconnect();
@@ -773,6 +878,9 @@ export default function ProceduralYarnCanvas({
       window.removeEventListener("pointerup", handlePointerUp);
       container.removeEventListener("pointerleave", handlePointerLeave);
       canvas.removeEventListener("webglcontextlost", handleContextLost);
+      bandTexRef.current?.dispose();
+      bandTexRef.current = null;
+      bandMatRef.current = null;
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
       textures.forEach((t) => t.dispose());
@@ -781,7 +889,7 @@ export default function ProceduralYarnCanvas({
         container.removeChild(canvas);
       }
     };
-  }, [variant, finish, collectionName, shadeCode, reducedMotion, onWebGLError]);
+  }, [variant, finish, reducedMotion]);
 
   return <div ref={containerRef} className={`h-full w-full ${className}`} />;
 }

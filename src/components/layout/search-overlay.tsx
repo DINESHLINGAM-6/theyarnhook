@@ -72,11 +72,11 @@ export function SearchOverlay() {
           <motion.button
             type="button"
             aria-label="Close search"
-            className="absolute inset-0 cursor-default bg-ink/45 backdrop-blur-[2px]"
+            className="absolute inset-0 cursor-default bg-ink/45"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.15 }}
             onClick={close}
             tabIndex={-1}
           />
@@ -89,7 +89,7 @@ export function SearchOverlay() {
             initial={reduce ? false : { y: "-100%" }}
             animate={{ y: 0 }}
             exit={reduce ? undefined : { y: "-100%" }}
-            transition={{ type: "tween", ease: [0.22, 1, 0.36, 1], duration: 0.38 }}
+            transition={{ type: "tween", ease: [0.22, 1, 0.36, 1], duration: 0.22 }}
           >
             <div className="container-x py-4">
               <form onSubmit={submit} className="flex items-center gap-3 border-b border-line pb-3">

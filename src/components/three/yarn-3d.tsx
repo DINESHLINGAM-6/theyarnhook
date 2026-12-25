@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import React, { Component, useState } from "react";
+import React, { Component, useCallback, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import type { Yarn3DVariant, YarnFinish } from "./procedural-yarn-canvas";
 
@@ -108,6 +108,7 @@ export function Yarn3D({
 }: Yarn3DProps) {
   const reduce = useReducedMotion();
   const [webglFailed, setWebglFailed] = useState(false);
+  const handleWebGLError = useCallback(() => setWebglFailed(true), []);
 
   const fallback = (
     <SVGYarnFallback
@@ -133,7 +134,7 @@ export function Yarn3D({
             collectionName={collectionName}
             shadeCode={shadeCode}
             reducedMotion={Boolean(reduce)}
-            onWebGLError={() => setWebglFailed(true)}
+            onWebGLError={handleWebGLError}
           />
         </WebGLErrorBoundary>
       )}

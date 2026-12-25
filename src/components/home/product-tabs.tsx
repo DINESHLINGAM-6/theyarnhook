@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { getAccessoryProducts, getBestsellers, getNewArrivals, getSaleProducts } from "@/lib/commerce/provider";
 import { ProductGrid } from "@/components/commerce/product-grid";
@@ -93,20 +93,13 @@ export function ProductTabs() {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={active}
-          role="tabpanel"
-          id={`panel-${active}`}
-          aria-labelledby={`tab-${active}`}
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -6 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <ProductGrid products={activeProducts} />
-        </motion.div>
-      </AnimatePresence>
+      <div
+        role="tabpanel"
+        id={`panel-${active}`}
+        aria-labelledby={`tab-${active}`}
+      >
+        <ProductGrid products={activeProducts} />
+      </div>
     </section>
   );
 }

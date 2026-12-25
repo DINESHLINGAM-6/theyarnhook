@@ -63,7 +63,7 @@ export function CartDrawer() {
                 <span className="tabular-nums text-muted">{progress}%</span>
               </div>
               <div
-                className="h-2 overflow-hidden rounded-full border border-espresso/20 bg-oat"
+                className="h-1.5 overflow-hidden rounded-full bg-oat"
                 role="progressbar"
                 aria-label="Free shipping progress"
                 aria-valuemin={0}
@@ -71,7 +71,7 @@ export function CartDrawer() {
                 aria-valuenow={progress}
               >
                 <motion.div
-                  className="h-full rounded-full bg-ball-coral"
+                  className="h-full rounded-full bg-crimson"
                   initial={{ width: 0 }}
                   animate={{ width: `${progress}%` }}
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -79,9 +79,9 @@ export function CartDrawer() {
               </div>
             </div>
             {quickAccessory ? (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-espresso/20 bg-[#FFF7EC] p-2.5">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-ivory p-2.5">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-espresso/15 bg-white">
+                  <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-line bg-white">
                     <Image
                       src={quickAccessory.image ?? getPlaceholderCollectionImage(quickAccessory.collectionId)}
                       alt=""
@@ -91,14 +91,14 @@ export function CartDrawer() {
                     />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate font-pop text-xs font-bold text-ink">{quickAccessory.name}</p>
+                    <p className="truncate text-xs font-semibold text-ink">{quickAccessory.name}</p>
                     <p className="font-mono text-[10px] text-crimson">{formatINR(quickAccessory.price)}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => addLine(quickAccessory.id, quickAccessory.colours[0].id, 1)}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-espresso bg-[#F2C879] px-2.5 py-1 text-[11px] font-bold text-espresso transition hover:bg-ball-coral hover:text-white"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-espresso px-3 py-1.5 text-[11px] font-semibold text-ivory transition hover:bg-crimson"
                 >
                   <Plus size={11} aria-hidden /> Add
                 </button>
@@ -106,20 +106,20 @@ export function CartDrawer() {
             ) : null}
             <div className="flex items-center justify-between text-sm">
               <span className="text-ink-soft">Subtotal</span>
-              <span className="font-semibold tabular-nums text-ink">{formatINR(subtotal)}</span>
+              <span className="font-mono font-semibold tabular-nums text-ink">{formatINR(subtotal)}</span>
             </div>
             <Link
               href="/checkout"
               onClick={close}
-              className="pop-button flex w-full items-center justify-center gap-2 rounded-full bg-[#F2C879] px-6 py-3 font-pop text-sm font-bold text-espresso hover:bg-ball-coral hover:text-white"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-espresso px-6 py-3 text-sm font-semibold text-ivory shadow-soft transition-all hover:bg-crimson hover:shadow-card"
             >
-              Checkout with UPI / Razorpay
+              Checkout with UPI
             </Link>
             <div className="flex items-center justify-between text-xs">
               <Link href="/cart" onClick={close} className="text-ink-soft underline decoration-line underline-offset-4 hover:text-ink">
                 View bag
               </Link>
-              <span className="text-muted">Taxes included · COD available</span>
+              <span className="text-muted">Taxes included · Tracked Speed Post</span>
             </div>
           </div>
         ) : undefined

@@ -9,7 +9,7 @@ const LOOKBOOK = [
     title: "Amigurumi & Bouquets",
     blurb: "5-ply Imported Milk Cotton & safety eyes.",
     href: "/collections/imported-milk-cotton",
-    image: "/placeholders/milk-cotton-imc001.jpg",
+    image: "/placeholders/milk-cotton-imc001.webp",
     colour: "#E3F2EB",
   },
   {
@@ -31,9 +31,9 @@ const LOOKBOOK = [
   {
     id: "accessories" as const,
     title: "Bench Ready Kits",
-    blurb: "Soft-grip hooks, markers & project totes.",
+    blurb: "Soft-grip hooks, case kits & winders.",
     href: "/collections/crochet-accessories",
-    image: "/placeholders/acc-tote.jpg",
+    image: "/placeholders/acc-kit.jpg",
     colour: "#FFF0C7",
   },
 ];

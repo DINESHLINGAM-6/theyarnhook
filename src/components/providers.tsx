@@ -3,11 +3,13 @@
 import { useEffect } from "react";
 import { useCartStore } from "@/lib/store/cart";
 import { useWishlistStore } from "@/lib/store/wishlist";
+import { useOrdersStore } from "@/lib/store/orders";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     void useCartStore.persist.rehydrate();
     void useWishlistStore.persist.rehydrate();
+    void useOrdersStore.persist.rehydrate();
 
     // Auto-recover once if a stale browser tab requests an outdated Next.js chunk after rebuild
     const recoverChunk = (reason: unknown) => {
